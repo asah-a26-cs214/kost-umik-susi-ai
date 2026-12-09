@@ -1,0 +1,167 @@
+[runner] mulai sesi dari 2297/9501...
+Target batch: 2000 URL | sudah selesai sebelumnya: 2297
+Output: data/raw_details.jsonl
+Failures: data/failures.jsonl
+[50/2000] ok=50 fail=0 dup=0 rate=1.27/s ETA=25.5 menit
+[100/2000] ok=100 fail=0 dup=0 rate=1.05/s ETA=30.0 menit
+[150/2000] ok=149 fail=1 dup=0 rate=1.02/s ETA=30.3 menit
+[200/2000] ok=199 fail=1 dup=0 rate=0.99/s ETA=30.3 menit
+[250/2000] ok=249 fail=1 dup=0 rate=0.97/s ETA=30.0 menit
+[300/2000] ok=299 fail=1 dup=0 rate=1.01/s ETA=28.0 menit
+[350/2000] ok=349 fail=1 dup=0 rate=0.99/s ETA=27.8 menit
+[400/2000] ok=399 fail=1 dup=0 rate=0.97/s ETA=27.4 menit
+[450/2000] ok=449 fail=1 dup=0 rate=0.96/s ETA=26.9 menit
+[500/2000] ok=499 fail=1 dup=0 rate=0.96/s ETA=26.1 menit
+[550/2000] ok=549 fail=1 dup=0 rate=0.95/s ETA=25.5 menit
+[600/2000] ok=599 fail=1 dup=0 rate=0.97/s ETA=24.1 menit
+[650/2000] ok=649 fail=1 dup=0 rate=0.96/s ETA=23.3 menit
+[700/2000] ok=699 fail=1 dup=0 rate=0.95/s ETA=22.8 menit
+[750/2000] ok=749 fail=1 dup=0 rate=0.96/s ETA=21.8 menit
+[800/2000] ok=799 fail=1 dup=0 rate=0.95/s ETA=21.0 menit
+[850/2000] ok=849 fail=1 dup=0 rate=0.95/s ETA=20.1 menit
+[900/2000] ok=899 fail=1 dup=0 rate=0.96/s ETA=19.0 menit
+[950/2000] ok=949 fail=1 dup=0 rate=0.96/s ETA=18.2 menit
+[1000/2000] ok=999 fail=1 dup=0 rate=0.95/s ETA=17.6 menit
+[1050/2000] ok=1049 fail=1 dup=0 rate=0.96/s ETA=16.5 menit
+[1100/2000] ok=1099 fail=1 dup=0 rate=0.96/s ETA=15.7 menit
+[1150/2000] ok=1149 fail=1 dup=0 rate=0.95/s ETA=14.9 menit
+[1200/2000] ok=1199 fail=1 dup=0 rate=0.96/s ETA=13.8 menit
+[1250/2000] ok=1249 fail=1 dup=0 rate=0.96/s ETA=13.0 menit
+[1300/2000] ok=1299 fail=1 dup=0 rate=0.96/s ETA=12.2 menit
+[1350/2000] ok=1349 fail=1 dup=0 rate=0.96/s ETA=11.3 menit
+[1400/2000] ok=1399 fail=1 dup=0 rate=0.95/s ETA=10.5 menit
+[1450/2000] ok=1449 fail=1 dup=0 rate=0.95/s ETA=9.6 menit
+[1500/2000] ok=1499 fail=1 dup=0 rate=0.96/s ETA=8.7 menit
+[1550/2000] ok=1549 fail=1 dup=0 rate=0.96/s ETA=7.8 menit
+[1600/2000] ok=1599 fail=1 dup=0 rate=0.96/s ETA=7.0 menit
+[1650/2000] ok=1649 fail=1 dup=0 rate=0.96/s ETA=6.1 menit
+[1700/2000] ok=1699 fail=1 dup=0 rate=0.95/s ETA=5.2 menit
+[1750/2000] ok=1749 fail=1 dup=0 rate=0.95/s ETA=4.4 menit
+[1800/2000] ok=1799 fail=1 dup=0 rate=0.96/s ETA=3.5 menit
+[1850/2000] ok=1849 fail=1 dup=0 rate=0.96/s ETA=2.6 menit
+[1900/2000] ok=1899 fail=1 dup=0 rate=0.96/s ETA=1.7 menit
+[1950/2000] ok=1949 fail=1 dup=0 rate=0.95/s ETA=0.9 menit
+[2000/2000] ok=1999 fail=1 dup=0 rate=0.95/s ETA=0.0 menit
+
+Selesai: ok=1999 fail=1 duplicate=0 dalam 35.0 menit.
+Data: data/raw_details.jsonl
+Gagal: data/failures.jsonl
+Retry yang gagal: python3 scraper/scrape_details.py --retry-failed --limit 2000
+[runner] sesi selesai dengan exit=0.
+[runner] mulai sesi dari 4296/9501...
+Target batch: 2000 URL | sudah selesai sebelumnya: 4296
+Output: data/raw_details.jsonl
+Failures: data/failures.jsonl
+[50/2000] ok=50 fail=0 dup=0 rate=0.92/s ETA=35.2 menit
+[100/2000] ok=100 fail=0 dup=0 rate=1.08/s ETA=29.3 menit
+[150/2000] ok=150 fail=0 dup=0 rate=0.98/s ETA=31.4 menit
+[200/2000] ok=200 fail=0 dup=0 rate=0.95/s ETA=31.6 menit
+[250/2000] ok=250 fail=0 dup=0 rate=0.94/s ETA=31.1 menit
+[300/2000] ok=300 fail=0 dup=0 rate=0.94/s ETA=30.3 menit
+[350/2000] ok=350 fail=0 dup=0 rate=0.92/s ETA=29.8 menit
+[400/2000] ok=400 fail=0 dup=0 rate=0.96/s ETA=27.9 menit
+[450/2000] ok=450 fail=0 dup=0 rate=0.93/s ETA=27.6 menit
+[500/2000] ok=500 fail=0 dup=0 rate=0.95/s ETA=26.4 menit
+[550/2000] ok=550 fail=0 dup=0 rate=0.94/s ETA=25.6 menit
+[600/2000] ok=600 fail=0 dup=0 rate=0.94/s ETA=24.8 menit
+[650/2000] ok=650 fail=0 dup=0 rate=0.94/s ETA=24.0 menit
+[700/2000] ok=700 fail=0 dup=0 rate=0.95/s ETA=22.7 menit
+[750/2000] ok=750 fail=0 dup=0 rate=0.95/s ETA=21.9 menit
+[800/2000] ok=800 fail=0 dup=0 rate=0.95/s ETA=21.1 menit
+[850/2000] ok=850 fail=0 dup=0 rate=0.95/s ETA=20.3 menit
+[900/2000] ok=900 fail=0 dup=0 rate=0.94/s ETA=19.4 menit
+[950/2000] ok=950 fail=0 dup=0 rate=0.94/s ETA=18.6 menit
+[1000/2000] ok=1000 fail=0 dup=0 rate=0.96/s ETA=17.5 menit
+[1050/2000] ok=1050 fail=0 dup=0 rate=0.95/s ETA=16.6 menit
+[1100/2000] ok=1100 fail=0 dup=0 rate=0.95/s ETA=15.8 menit
+[1150/2000] ok=1150 fail=0 dup=0 rate=0.95/s ETA=14.9 menit
+[1200/2000] ok=1200 fail=0 dup=0 rate=0.95/s ETA=14.1 menit
+[1250/2000] ok=1250 fail=0 dup=0 rate=0.95/s ETA=13.2 menit
+[1300/2000] ok=1300 fail=0 dup=0 rate=0.95/s ETA=12.2 menit
+[1350/2000] ok=1350 fail=0 dup=0 rate=0.95/s ETA=11.4 menit
+[1400/2000] ok=1400 fail=0 dup=0 rate=0.95/s ETA=10.5 menit
+[1450/2000] ok=1450 fail=0 dup=0 rate=0.95/s ETA=9.6 menit
+[1500/2000] ok=1500 fail=0 dup=0 rate=0.95/s ETA=8.8 menit
+[1550/2000] ok=1550 fail=0 dup=0 rate=0.95/s ETA=7.9 menit
+[1600/2000] ok=1600 fail=0 dup=0 rate=0.95/s ETA=7.0 menit
+[1650/2000] ok=1650 fail=0 dup=0 rate=0.95/s ETA=6.1 menit
+[1700/2000] ok=1700 fail=0 dup=0 rate=0.95/s ETA=5.3 menit
+[1750/2000] ok=1750 fail=0 dup=0 rate=0.95/s ETA=4.4 menit
+[1800/2000] ok=1800 fail=0 dup=0 rate=0.95/s ETA=3.5 menit
+[1850/2000] ok=1850 fail=0 dup=0 rate=0.95/s ETA=2.6 menit
+[1900/2000] ok=1900 fail=0 dup=0 rate=0.94/s ETA=1.8 menit
+[1950/2000] ok=1950 fail=0 dup=0 rate=0.95/s ETA=0.9 menit
+[2000/2000] ok=2000 fail=0 dup=0 rate=0.95/s ETA=0.0 menit
+
+Selesai: ok=2000 fail=0 duplicate=0 dalam 35.1 menit.
+Data: data/raw_details.jsonl
+Gagal: data/failures.jsonl
+[runner] sesi selesai dengan exit=0.
+[runner] mulai sesi dari 6296/9501...
+Target batch: 2000 URL | sudah selesai sebelumnya: 6296
+Output: data/raw_details.jsonl
+Failures: data/failures.jsonl
+[50/2000] ok=50 fail=0 dup=0 rate=0.92/s ETA=35.2 menit
+[100/2000] ok=100 fail=0 dup=0 rate=0.91/s ETA=34.8 menit
+[150/2000] ok=150 fail=0 dup=0 rate=0.91/s ETA=33.9 menit
+[200/2000] ok=200 fail=0 dup=0 rate=0.92/s ETA=32.8 menit
+[250/2000] ok=250 fail=0 dup=0 rate=0.96/s ETA=30.4 menit
+[300/2000] ok=300 fail=0 dup=0 rate=0.95/s ETA=29.8 menit
+[350/2000] ok=350 fail=0 dup=0 rate=0.94/s ETA=29.2 menit
+[400/2000] ok=400 fail=0 dup=0 rate=0.93/s ETA=28.8 menit
+[450/2000] ok=450 fail=0 dup=0 rate=0.93/s ETA=27.9 menit
+[500/2000] ok=500 fail=0 dup=0 rate=0.92/s ETA=27.0 menit
+[550/2000] ok=550 fail=0 dup=0 rate=0.95/s ETA=25.5 menit
+[600/2000] ok=600 fail=0 dup=0 rate=0.94/s ETA=24.7 menit
+[650/2000] ok=650 fail=0 dup=0 rate=0.94/s ETA=23.9 menit
+[700/2000] ok=700 fail=0 dup=0 rate=0.94/s ETA=23.1 menit
+[750/2000] ok=750 fail=0 dup=0 rate=0.94/s ETA=22.2 menit
+[800/2000] ok=800 fail=0 dup=0 rate=0.93/s ETA=21.4 menit
+[850/2000] ok=850 fail=0 dup=0 rate=0.95/s ETA=20.2 menit
+[900/2000] ok=900 fail=0 dup=0 rate=0.95/s ETA=19.3 menit
+[950/2000] ok=950 fail=0 dup=0 rate=0.94/s ETA=18.5 menit
+[1000/2000] ok=1000 fail=0 dup=0 rate=0.94/s ETA=17.7 menit
+[1050/2000] ok=1050 fail=0 dup=0 rate=0.94/s ETA=16.8 menit
+[1100/2000] ok=1100 fail=0 dup=0 rate=0.94/s ETA=16.0 menit
+[1150/2000] ok=1150 fail=0 dup=0 rate=0.95/s ETA=14.9 menit
+[1200/2000] ok=1200 fail=0 dup=0 rate=0.95/s ETA=14.1 menit
+[1250/2000] ok=1250 fail=0 dup=0 rate=0.95/s ETA=13.2 menit
+[1300/2000] ok=1300 fail=0 dup=0 rate=0.94/s ETA=12.3 menit
+[1350/2000] ok=1350 fail=0 dup=0 rate=0.94/s ETA=11.5 menit
+[1400/2000] ok=1400 fail=0 dup=0 rate=0.94/s ETA=10.6 menit
+[1450/2000] ok=1450 fail=0 dup=0 rate=0.95/s ETA=9.7 menit
+[1500/2000] ok=1500 fail=0 dup=0 rate=0.95/s ETA=8.8 menit
+[1550/2000] ok=1550 fail=0 dup=0 rate=0.95/s ETA=7.9 menit
+[1600/2000] ok=1600 fail=0 dup=0 rate=0.95/s ETA=7.1 menit
+[1650/2000] ok=1650 fail=0 dup=0 rate=0.94/s ETA=6.2 menit
+[1700/2000] ok=1700 fail=0 dup=0 rate=0.94/s ETA=5.3 menit
+[1750/2000] ok=1750 fail=0 dup=0 rate=0.95/s ETA=4.4 menit
+[1800/2000] ok=1800 fail=0 dup=0 rate=0.95/s ETA=3.5 menit
+[1850/2000] ok=1850 fail=0 dup=0 rate=0.95/s ETA=2.6 menit
+[1900/2000] ok=1900 fail=0 dup=0 rate=0.95/s ETA=1.8 menit
+[1950/2000] ok=1950 fail=0 dup=0 rate=0.95/s ETA=0.9 menit
+[2000/2000] ok=2000 fail=0 dup=0 rate=0.95/s ETA=0.0 menit
+
+Selesai: ok=2000 fail=0 duplicate=0 dalam 35.2 menit.
+Data: data/raw_details.jsonl
+Gagal: data/failures.jsonl
+[runner] sesi selesai dengan exit=0.
+[runner] mulai sesi dari 8296/9501...
+Target batch: 1205 URL | sudah selesai sebelumnya: 8296
+Output: data/raw_details.jsonl
+Failures: data/failures.jsonl
+[50/1205] ok=50 fail=0 dup=0 rate=1.26/s ETA=15.2 menit
+[100/1205] ok=100 fail=0 dup=0 rate=1.03/s ETA=17.8 menit
+[150/1205] ok=150 fail=0 dup=0 rate=1.00/s ETA=17.6 menit
+[200/1205] ok=200 fail=0 dup=0 rate=0.97/s ETA=17.2 menit
+[250/1205] ok=249 fail=1 dup=0 rate=0.99/s ETA=16.1 menit
+
+Circuit breaker aktif: terlalu banyak kegagalan/limit. Batch dihentikan agar tidak membebani situs & mesin.
+[300/1205] ok=290 fail=10 dup=0 rate=0.92/s ETA=16.4 menit
+
+Selesai: ok=290 fail=11 duplicate=0 dalam 5.5 menit.
+Data: data/raw_details.jsonl
+Gagal: data/failures.jsonl
+Retry yang gagal: python3 scraper/scrape_details.py --retry-failed --limit 2000
+[runner] sesi selesai dengan exit=2.
+[runner] berhenti karena exit code 2.

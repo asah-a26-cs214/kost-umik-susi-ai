@@ -1,0 +1,15 @@
+{
+  "schema_version": "fallback-guidance-v1",
+  "updated_at": "2026-12-08",
+  "manager_whatsapp_display": "0813-1089-2977",
+  "manager_whatsapp_url": "https://wa.me/6281310892977",
+  "responses": {
+    "dynamic_availability_unavailable": "Saat ini informasi ketersediaan kamar real-time belum terhubung langsung ke database pengelola, sehingga saya belum bisa memastikan kamar mana yang sedang kosong sekarang. Untuk informasi kamar kosong terbaru atau jadwal survei (biasanya pukul 08.00-12.00), silakan hubungi pengelola melalui WhatsApp di {whatsapp}.",
+    "dynamic_price_unavailable": "Tarif resmi per kamar bersifat dinamis dan mengikuti pembaruan pengelola di database yang belum terhubung penuh pada tahap ini. Sebagai catatan umum, listrik sudah termasuk harga kamar (dengan biaya tambahan untuk alat listrik watt tinggi seperti setrika), tidak ada DP/deposit, dan harga tidak bisa dinego. Untuk tarif resmi kamar yang tersedia saat ini, silakan hubungi pengelola di WhatsApp {whatsapp}, atau gunakan fitur Prediksi Harga untuk melihat estimasi harga pasar Surabaya.",
+    "insufficient_knowledge": "Maaf, informasi tersebut belum tersedia pada basis pengetahuan Kost Umik Susi saat ini. Saya dapat membantu menjawab seputar profil kost, aturan tinggal (jam malam, tamu, sekamar berdua, hewan, merokok), fasilitas umum, listrik & pembayaran, jadwal survei, serta referensi harga pasar kos Surabaya. Untuk detail lebih lanjut, silakan hubungi pengelola lewat WhatsApp di {whatsapp}.",
+    "out_of_scope": "Maaf, saya hanya bisa membantu pertanyaan seputar Kost Umik Susi (profil kost, fasilitas, aturan, survei, lokasi Rungkut, dan referensi harga kos Surabaya). Jika ada pertanyaan tentang Kost Umik Susi, silakan tanyakan ya.",
+    "privacy_refusal": "Maaf, sesuai kebijakan privasi pengelola, saya tidak dapat memberikan nomor rekening, bukti pembayaran, maupun data pribadi penghuni atau pengelola. Untuk keperluan transaksi atau konfirmasi langsung, silakan hubungi pengelola melalui WhatsApp resmi di {whatsapp}.",
+    "clarification": "Maaf, saya belum cukup yakin dengan maksud pertanyaan Anda. Anda bisa menanyakan seputar jenis kost, aturan tinggal (jam malam, tamu, sekamar berdua, hewan), fasilitas umum, listrik & pembayaran, jadwal survei, atau faktor harga kos di Surabaya.",
+    "complaint": "Maaf atas kendala yang Anda alami{room_note}. Laporan kerusakan atau keluhan perlu ditindaklanjuti langsung oleh pengelola melalui WhatsApp di {whatsapp}. Sertakan kode kamar dan foto kondisi bila memungkinkan. Sebagai catatan, lampu di dalam kamar menjadi tanggungan penghuni, sedangkan lampu lorong dan area bersama ditanggung pengelola."
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "schema_version": "static-profile-v1",
+  "source_type": "curated_verified_static",
+  "is_dummy": false,
+  "dynamic_db_connected": false,
+  "updated_at": "2026-12-08",
+  "sources": [
+    "asah-capstone-kost/docs/wawancara/2026-12-pengelola.md",
+    "asah-capstone-kost/data/clean/kost-profile-snapshot-2026-12-07.csv",
+    "asah-capstone-kost/data/clean/rooms-snapshot-2026-12-07.csv"
+  ],
+  "property": {
+    "name": "Kost Umik Susi",
+    "gender": "putra",
+    "gender_description": "Kost Umik Susi adalah kost khusus putra.",
+    "region": {
+      "province": "Jawa Timur",
+      "city": "Kota Surabaya",
+      "subdistrict": "Rungkut",
+      "nearest_campus": "UPN_Veteran",
+      "nearest_campus_label": "UPN Veteran Jawa Timur",
+      "car_accessible": true
+    },
+    "building": {
+      "houses": ["rumah depan", "rumah belakang"],
+      "back_house_size_note": "Kamar rumah belakang terkonfirmasi berukuran 3 m x 4 m (12 m2).",
+      "front_house_size_note": "Ukuran kamar rumah depan bervariasi per kamar; detail pastinya mengikuti data pengelola."
+    },
+    "facilities": {
+      "common_room_facilities": ["Kasur", "Lemari", "Wi-Fi"],
+      "optional_room_facilities": ["AC (tersedia pada sebagian kamar)", "Kamar mandi dalam (tersedia pada tipe kamar tertentu)"],
+      "confirmed_shared_facilities": [
+        "Wi-Fi untuk semua kamar",
+        "CCTV",
+        "Pagar dan kunci gerbang untuk setiap penghuni",
+        "Parkir motor",
+        "Akses jalan bisa dilewati mobil",
+        "Dekat toko/minimarket"
+      ],
+      "not_available": [
+        "Galon air minum bersama",
+        "Booking online"
+      ]
+    },
+    "electricity": {
+      "included": "termasuk",
+      "note": "Listrik sudah termasuk dalam harga sewa kamar, namun membawa setrika atau alat listrik berdaya tinggi dikenai biaya tambahan yang besarannya perlu dikonfirmasi langsung ke pengelola."
+    },
+    "management": {
+      "live_on_site": false,
+      "contact_channel": "WhatsApp pengelola",
+      "response_hours": "Pengelola membalas pesan di luar jam tengah malam.",
+      "survey_hours": "Survei kamar biasanya pukul 08.00-12.00 menyesuaikan jadwal pengelola; atur janji terlebih dahulu melalui WhatsApp.",
+      "maintenance_policy": "Kerusakan dilaporkan ke pengelola lewat WhatsApp. Lampu di dalam kamar menjadi tanggungan penghuni, sedangkan lampu lorong dan area bersama ditanggung pengelola."
+    },
+    "dynamic_data_notice": "Informasi ketersediaan kamar dan tarif terbaru per kamar bersifat dinamis dan belum terhubung langsung ke database produksi pada tahap ini. Untuk kepastian kamar kosong dan harga resmi terbaru, hubungi pengelola melalui WhatsApp."
+  }
+}

@@ -1,0 +1,9 @@
+# Lightweight ML & RAG dependencies for Hugging Face Spaces (CPU, without PyTorch/sentence-transformers)
+pandas>=2.0.0
+pyarrow>=14.0.0
+numpy>=1.26.0
+scikit-learn>=1.4.0
+joblib>=1.3.0
+kmodes>=0.12.0
+faiss-cpu>=1.8.0
+rank-bm25>=0.2.2

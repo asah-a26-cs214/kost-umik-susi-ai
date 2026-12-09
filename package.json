@@ -1,0 +1,12 @@
+{
+  "name": "kost-umik-susi-ai",
+  "private": true,
+  "scripts": {
+    "build:ui": "tailwindcss -i ai/src/serving/ui/static/css/input.css -o ai/src/serving/ui/static/css/app.css --minify"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "playwright": "^1.65.1",
+    "tailwindcss": "^4.3.5"
+  }
+}

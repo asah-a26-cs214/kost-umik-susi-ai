@@ -1,0 +1,25 @@
+Target batch: 915 URL | sudah selesai sebelumnya: 8586
+Output: data/raw_details.jsonl
+Failures: data/failures.jsonl
+[50/915] ok=50 fail=0 dup=0 rate=0.89/s ETA=16.3 menit
+[100/915] ok=100 fail=0 dup=0 rate=0.88/s ETA=15.4 menit
+[150/915] ok=150 fail=0 dup=0 rate=0.89/s ETA=14.4 menit
+[200/915] ok=200 fail=0 dup=0 rate=0.88/s ETA=13.5 menit
+[250/915] ok=250 fail=0 dup=0 rate=0.88/s ETA=12.6 menit
+[300/915] ok=300 fail=0 dup=0 rate=0.88/s ETA=11.7 menit
+[350/915] ok=350 fail=0 dup=0 rate=0.87/s ETA=10.8 menit
+[400/915] ok=400 fail=0 dup=0 rate=0.87/s ETA=9.8 menit
+[450/915] ok=450 fail=0 dup=0 rate=0.87/s ETA=8.9 menit
+[500/915] ok=500 fail=0 dup=0 rate=0.87/s ETA=7.9 menit
+[550/915] ok=550 fail=0 dup=0 rate=0.87/s ETA=7.0 menit
+[600/915] ok=600 fail=0 dup=0 rate=0.87/s ETA=6.0 menit
+[650/915] ok=650 fail=0 dup=0 rate=0.87/s ETA=5.1 menit
+[700/915] ok=700 fail=0 dup=0 rate=0.87/s ETA=4.1 menit
+[750/915] ok=750 fail=0 dup=0 rate=0.87/s ETA=3.2 menit
+[800/915] ok=800 fail=0 dup=0 rate=0.87/s ETA=2.2 menit
+[850/915] ok=850 fail=0 dup=0 rate=0.87/s ETA=1.2 menit
+[900/915] ok=900 fail=0 dup=0 rate=0.87/s ETA=0.3 menit
+
+Selesai: ok=915 fail=0 duplicate=0 dalam 17.4 menit.
+Data: data/raw_details.jsonl
+Gagal: data/failures.jsonl

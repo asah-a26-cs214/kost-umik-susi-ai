@@ -1,0 +1,31 @@
+VALIDATION REPORT
+Total baris raw         : 9501
+Listing unik            : 9501
+Duplikat dihapus        : 0
+Missing price_monthly   : 0
+Missing koordinat       : 0
+Missing subdistrict     : 0
+Tanpa fasilitas         : 0
+Gender                  : {'putri': 4294, 'campur': 2969, 'putra': 2238}
+Parse status            : {'ok': 9501}
+Judul vs gender mismatch: 7
+
+price_monthly count     : 9501
+price_monthly min       : 125,000
+price_monthly median    : 1,000,000
+price_monthly p95       : 2,200,000
+price_monthly max       : 19,000,000
+Harga < 100rb           : 0
+Harga > 50jt            : 0
+
+Top 10 kecamatan:
+  Sukolilo: 1289
+  Gubeng: 1231
+  Rungkut: 898
+  Mulyorejo: 555
+  Wonokromo: 513
+  Wonocolo: 482
+  Tambaksari: 444
+  Sawahan: 441
+  Dukuh Pakis: 383
+  Gunung Anyar: 334

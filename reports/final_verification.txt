@@ -1,0 +1,61 @@
+FINAL VERIFICATION
+Generated: 2026-12-09 (refresh)
+
+=== pytest ===
+58 passed, 4918 warnings in 2.30s
+
+=== dataset validation ===
+TOTAL: 56 checks, 0 failed
+
+=== health ===
+{
+  "status": "ok",
+  "service": "kost-umik-susi-ai",
+  "version": "1.0.0",
+  "price_model_version": "price-hgb-v1",
+  "intent_model_version": "intent-tfidf-linearsvc-v1",
+  "cluster_model_version": "cluster-d-k4-v1",
+  "index_version": "rag-index-v1-7f8ca5ef93ee",
+  "gemini_configured": true,
+  "rooms_total": 20,
+  "rooms_available": 12,
+  "corpus_docs": 62,
+  "checks": {
+    "price_model": true,
+    "intent_model": true,
+    "cluster_model": true,
+    "rag_index": true
+  }
+}
+
+=== chatbot metrics (Config B) ===
+{
+  "factual_accuracy": 1.0,
+  "refusal_accuracy": 1.0,
+  "complaint_routing_accuracy": 1.0,
+  "clarification_rate": 1.0,
+  "citation_rate": 1.0,
+  "hallucinated_price_replies": 0,
+  "latency": {
+    "mean_ms": 3.238,
+    "median_ms": 1.714,
+    "p95_ms": 2.46,
+    "min_ms": 1.674,
+    "max_ms": 49.562
+  }
+}
+
+=== e2e ===
+tests: 38 failed: 0 console_errors: 0
+
+=== intent ===
+accuracy 0.736842 macro_f1 0.743612
+
+=== RAG ===
+best C queries 83 target_met True
+
+=== UI detail feature ===
+ooc_detail True chat_reset True
+
+=== Gemini smoke test ===
+intent=tanya_harga fallback=false mode=rag sources=6 reply=Halo! Harga untuk Kamar A1 adalah Rp1.500.000 [S1].

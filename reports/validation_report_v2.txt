@@ -1,0 +1,58 @@
+[PASS] raw row count is 9,501 — raw=9501
+[PASS] clean row count equals raw (no rows dropped) — clean=9501
+[PASS] listing_id is unique
+[PASS] ID set equals raw ID set
+[PASS] parse_status is ok for all rows
+[PASS] price_monthly has no missing values
+[PASS] price range is 125,000–19,000,000 — min=125000, max=19000000
+[PASS] flag_price_out_of_range follows 100k–50M rule
+[PASS] flag_price_per_m2_extreme is populated — count=28
+[PASS] title/price mismatch flags all >1% monthly differences — count=424
+[PASS] city counts match raw (Waru retained) — {'Kota Surabaya': 9500, 'Kabupaten Sidoarjo': 1}
+[PASS] Waru/Sidoarjo row retained and flagged out of scope
+[PASS] MJS normalized to Tenggilis Mejoyo with trace flag
+[PASS] normalized subdistrict count is 32 — count=32
+[PASS] 8 duplicate title pairs are present — pairs=8
+[PASS] all duplicate title pairs share one property_group — groups={'Kost Gubeng Kertajaya Surabaya': 1, 'Kost Gubeng Kertajaya Tipe A Gubeng Surabaya': 1, 'Kost Manyar Tipe A Sukolilo Surabaya': 1, 'Kost Nginden Tipe A Sukolilo Surabaya': 1, 'Kost Pagesangan Jambangan Surabaya': 1, 'Kost Putri Nginden Sukolilo Surabaya': 1, 'Kost Putri OMAHkoe Tipe B Sukolilo Surabaya': 1, 'Kost Rumah Ayu Kedung Baruk Rungkut Surabaya': 1}
+[PASS] 411 exact coordinate groups exist — groups=411
+[PASS] all exact coordinate groups share one property_group — ok=411/411
+[PASS] largest property_group is at most 20 rows — max=9
+[PASS] no property_group spans more than 3 subdistricts — max=2
+[PASS] 23 invalid coordinates are flagged and blanked — count=23
+[PASS] 12 far-from-subdistrict coordinates are flagged — count=12
+[PASS] invalid coordinates preserve raw latitude/longitude
+[PASS] size parser accepts 4*5
+[PASS] size parser accepts 4*4
+[PASS] size_m2 missing count is at most 5 — missing=5
+[PASS] size_m2 source is documented — {'raw': 9489, 'parsed_size_raw': 7, 'missing': 5}
+[PASS] building_year invalid values are blanked
+[PASS] building_year_missing count is 1,309 — missing=1309
+[PASS] building_age is consistent
+[PASS] kost_type_missing is consistent
+[PASS] kost_type buckets are within the documented set — {'unknown': 4782, 'other': 3505, 'standar': 459, 'executive': 326, 'vip': 249, 'premium': 94, 'non_ac': 75, 'ekonomi': 11}
+[PASS] room_type_clean is removed
+[PASS] room_tier is removed
+[PASS] facility_total equals raw facility_total
+[PASS] facility_count equals feature + near counts
+[PASS] facility_total >= facility_unique_count
+[PASS] has_ac matches facility flag
+[PASS] has_wifi matches room/shared WiFi flags
+[PASS] is_furnished matches kasur + lemari flags
+[PASS] electricity example 97020030 is termasuk — actual=termasuk
+[PASS] electricity example 54710487 is tidak — actual=tidak
+[PASS] electricity example 60893373 is tidak — actual=tidak
+[PASS] electricity example 81673449 is tidak — actual=tidak
+[PASS] electricity example 92197208 is termasuk — actual=termasuk
+[PASS] rows with no electricity evidence are unknown — {'tidak_diketahui': 217}
+[PASS] all binary columns are boolean — non-bool=[]
+[PASS] price feature list has no leakage/target/id columns — overlap=[]
+[PASS] price feature columns exist — missing=[]
+[PASS] parquet shape equals CSV shape — parquet=(9501, 177), csv=(9501, 177)
+[PASS] parquet key columns match CSV
+[PASS] old clean dropped one row — old=9500
+[PASS] v2 restores the missing Waru row
+[PASS] coordinate invalid IDs match old audit — old=23, new=23
+[PASS] coordinate far IDs match old audit — old=12, new=12
+[PASS] all previously flagged price mismatches remain flagged — missing=[]
+
+TOTAL: 56 checks, 0 failed

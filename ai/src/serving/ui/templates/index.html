@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ruang Uji Internal | Kost Umik Susi</title>
+    <meta
+      name="description"
+      content="Ruang uji internal untuk chatbot RAG, klasifikasi intent, prediksi harga pasar, dan diagnostik layanan Kost Umik Susi."
+    />
+    <link
+      rel="preload"
+      href="/ui/static/fonts/fraunces-600.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f7f3ec'/%3E%3Crect x='4' y='4' width='24' height='24' fill='none' stroke='%23201b16' stroke-width='2'/%3E%3Cpath d='M4 20h24' stroke='%23a33a1f' stroke-width='3'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="/ui/static/css/app.css" />
+    <script type="module" src="/ui/static/js/app.js"></script>
+  </head>
+  <body class="bg-paper text-ink antialiased">
+    <a class="skip-link" href="#main">Lewati ke konten utama</a>
+
+    <header class="border-b border-line bg-paper">
+      <div class="mx-auto flex max-w-[1120px] flex-wrap items-center gap-3 px-4 py-3 sm:px-6">
+        <div class="flex min-w-0 items-center gap-3">
+          <span
+            class="inline-flex h-11 w-11 flex-none items-center justify-center border border-line-strong bg-surface font-display text-sm font-semibold tracking-tight"
+            aria-hidden="true"
+            >KU</span
+          >
+          <div class="min-w-0">
+            <p class="truncate font-display text-lg font-semibold leading-tight sm:text-xl">
+              Kost Umik Susi
+            </p>
+            <p class="text-xs text-muted">Ruang uji internal, Rungkut, Surabaya</p>
+          </div>
+        </div>
+
+        <div class="ml-auto flex flex-wrap items-center gap-2">
+          <span
+            id="health-badge"
+            class="status-badge"
+            data-status="belum_terkonfirmasi"
+            role="status"
+            aria-live="polite"
+            >Memeriksa layanan</span
+          >
+          <button id="open-chat" class="btn" type="button">Coba chatbot</button>
+          <a
+            class="btn hidden sm:inline-flex"
+            href="https://wa.me/6281310892977?text=Halo%20Umik%20Susi%2C%20saya%20mau%20tanya%20kamar."
+            target="_blank"
+            rel="noopener noreferrer"
+            >WhatsApp pengelola</a
+          >
+        </div>
+      </div>
+    </header>
+
+    <div class="mx-auto grid max-w-[1120px] gap-6 px-4 py-5 sm:px-6 lg:grid-cols-[220px_minmax(0,1fr)] lg:py-8">
+      <aside class="hidden lg:block" aria-label="Navigasi ruang uji">
+        <div class="sticky top-6">
+          <div class="surface-card p-3">
+            <p class="px-2 pb-2 text-xs font-semibold uppercase tracking-[0.08em] text-muted">
+              Ruang uji
+            </p>
+            <nav aria-label="Pilih modul pengujian">
+              <ul class="space-y-1" role="tablist" aria-orientation="vertical">
+                <li>
+                  <button
+                    class="nav-tab w-full text-left"
+                    type="button"
+                    role="tab"
+                    id="tab-chat"
+                    aria-controls="view-chat"
+                    aria-selected="true"
+                    data-view="chat"
+                  >
+                    1. Katalog dan chatbot
+                  </button>
+                </li>
+                <li>
+                  <button
+                    class="nav-tab w-full text-left"
+                    type="button"
+                    role="tab"
+                    id="tab-price"
+                    aria-controls="view-price"
+                    aria-selected="false"
+                    data-view="price"
+                  >
+                    2. Prediksi harga pasar
+                  </button>
+                </li>
+                <li>
+                  <button
+                    class="nav-tab w-full text-left"
+                    type="button"
+                    role="tab"
+                    id="tab-intent"
+                    aria-controls="view-intent"
+                    aria-selected="false"
+                    data-view="intent"
+                  >
+                    3. Inspector intent
+                  </button>
+                </li>
+                <li>
+                  <button
+                    class="nav-tab w-full text-left"
+                    type="button"
+                    role="tab"
+                    id="tab-diagnostics"
+                    aria-controls="view-diagnostics"
+                    aria-selected="false"
+                    data-view="diagnostics"
+                  >
+                    4. Diagnostik dan ketahanan
+                  </button>
+                </li>
+              </ul>
+            </nav>
+          </div>
+          <div class="mt-3 rounded-[8px] border border-line bg-surface p-3 text-xs text-muted">
+            <p class="font-semibold text-ink">Batas data</p>
+            <p class="mt-1">
+              Katalog memakai data demo 20 kamar. Harga prediksi adalah estimasi pasar, bukan tarif
+              resmi.
+            </p>
+          </div>
+        </div>
+      </aside>
+
+      <main id="main" class="min-w-0 pb-24 lg:pb-8">
+        <div
+          id="global-status"
+          class="notice mb-4 hidden"
+          role="status"
+          aria-live="polite"
+        ></div>
+
+        <section
+          id="view-chat"
+          class="view"
+          role="tabpanel"
+          aria-labelledby="tab-chat"
+        >
+          <div class="mb-4 flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-[0.08em] text-accent">
+                Modul 1
+              </p>
+              <h1 class="mt-1 text-[32px] font-semibold sm:text-[40px]">Katalog dan chatbot</h1>
+              <p class="mt-2 max-w-[62ch] text-sm text-muted">
+                Pilih kamar, ajukan pertanyaan, lalu periksa intent, sitasi sumber, dan status
+                fallback pada setiap jawaban.
+              </p>
+            </div>
+            <p id="catalog-summary" class="tabular text-sm text-muted">Memuat data kamar</p>
+          </div>
+
+          <div class="notice mb-4" data-tone="danger">
+            <p class="font-semibold">Data kamar masih demo, bukan data final PIC.</p>
+            <p class="mt-1 text-sm text-muted">
+              Harga, fasilitas, dan status di bawah berasal dari
+              <code>data/dummy/umkm_rooms.json</code>.
+            </p>
+          </div>
+
+          <div class="grid gap-4 xl:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
+            <section aria-labelledby="catalog-heading" class="order-2 min-w-0 xl:order-1">
+              <div class="surface-card p-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <h2 id="catalog-heading" class="text-xl font-semibold">20 kamar</h2>
+                  <span class="chip" id="rooms-source-chip">Sumber: dummy</span>
+                </div>
+
+                <div class="mt-3 flex flex-wrap gap-2" role="group" aria-label="Filter kamar">
+                  <button class="chip is-active" type="button" data-filter="all" aria-pressed="true">
+                    Semua
+                  </button>
+                  <button class="chip" type="button" data-filter="tersedia" aria-pressed="false">
+                    Tersedia (<span data-count="tersedia">0</span>)
+                  </button>
+                  <button class="chip" type="button" data-filter="ac" aria-pressed="false">
+                    Ber-AC (<span data-count="ac">0</span>)
+                  </button>
+                  <button class="chip" type="button" data-filter="bath" aria-pressed="false">
+                    K. mandi dalam (<span data-count="bath">0</span>)
+                  </button>
+                </div>
+
+                <div
+                  id="room-grid"
+                  class="mt-4 grid gap-3"
+                  aria-live="polite"
+                  aria-busy="true"
+                >
+                  <div class="skeleton h-36" aria-hidden="true"></div>
+                  <div class="skeleton h-36" aria-hidden="true"></div>
+                  <div class="skeleton h-36" aria-hidden="true"></div>
+                  <div class="skeleton h-36" aria-hidden="true"></div>
+                </div>
+                <p id="room-empty" class="mt-4 hidden text-sm text-muted" role="status">
+                  Belum ada kamar yang cocok. Reset filter untuk melihat semua kamar.
+                </p>
+              </div>
+            </section>
+
+            <section
+              aria-labelledby="chat-heading"
+              class="order-1 min-w-0 xl:order-2 xl:sticky xl:top-4 xl:self-start"
+            >
+              <div class="surface-card flex min-h-[560px] flex-col p-4 xl:max-h-[calc(100dvh-2rem)]">
+                <div class="flex flex-wrap items-start justify-between gap-2">
+                  <div>
+                    <h2 id="chat-heading" class="text-xl font-semibold">Asisten kamar</h2>
+                    <p class="text-xs text-muted">
+                      Ketik pertanyaan bebas. Jawaban memakai corpus 20 kamar, FAQ, dan aturan kos.
+                    </p>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span id="chat-mode-badge" class="status-badge" data-status="belum_terkonfirmasi"
+                      >Mode belum dipilih</span
+                    >
+                    <button id="chat-reset" class="btn" type="button">Reset</button>
+                  </div>
+                </div>
+                <p id="chat-model-status" class="mt-2 text-xs text-muted">
+                  Memeriksa mode model.
+                </p>
+
+                <div
+                  id="chat-log"
+                  class="mt-4 min-h-0 flex-1 space-y-3 overflow-y-auto pr-1"
+                  role="log"
+                  aria-live="polite"
+                  aria-relevant="additions"
+                >
+                  <div class="chat-bubble" data-role="assistant">
+                    <p class="text-sm">
+                      Halo, saya asisten Kost Umik Susi. Tanyakan harga, fasilitas, ketersediaan,
+                      lokasi, atau aturan kos. Saya tidak menjawab topik di luar kos.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="mt-3">
+                  <p class="mb-2 text-xs font-semibold uppercase tracking-[0.08em] text-muted">
+                    Pertanyaan cepat
+                  </p>
+                  <div class="flex flex-wrap gap-2" id="chat-presets">
+                    <button class="chip" type="button" data-question="Ada kamar AC yang kosong?">
+                      Kamar AC kosong
+                    </button>
+                    <button class="chip" type="button" data-question="Berapa harga kamar A1 dan fasilitasnya?">
+                      Harga dan fasilitas A1
+                    </button>
+                    <button class="chip" type="button" data-question="Apakah listrik dan air sudah termasuk?">
+                      Listrik dan air
+                    </button>
+                    <button class="chip" type="button" data-question="Jam malam tutup jam berapa?">
+                      Jam malam
+                    </button>
+                    <button class="chip" type="button" data-question="AC kamar A1 saya bocor dan tidak dingin">
+                      Keluhan AC
+                    </button>
+                  </div>
+                </div>
+
+                <form id="chat-form" class="mt-3" novalidate>
+                  <label class="field-label" for="chat-message">Pesan untuk asisten</label>
+                  <p class="mb-1 text-xs text-muted">
+                    Contoh: "Ada kamar AC yang kosong?" atau "Berapa depositnya?".
+                    Enter mengirim, Shift+Enter membuat baris baru.
+                  </p>
+                  <textarea
+                    id="chat-message"
+                    name="message"
+                    class="field-input min-h-[76px] resize-y"
+                    rows="2"
+                    maxlength="1000"
+                    placeholder="Contoh: Ada kamar AC yang kosong?"
+                    required
+                  ></textarea>
+                  <div class="mt-2 grid gap-2 sm:grid-cols-[1fr_auto]">
+                    <div class="grid gap-2 sm:grid-cols-2">
+                      <div>
+                        <label class="field-label" for="chat-mode">Mode jawaban</label>
+                        <select id="chat-mode" name="mode" class="field-input">
+                          <option value="rag">Hybrid RAG</option>
+                          <option value="non_rag">Non-RAG</option>
+                          <option value="fallback_only">Fallback lokal</option>
+                        </select>
+                      </div>
+                      <div>
+                        <label class="field-label" for="chat-room">Konteks kamar</label>
+                        <select id="chat-room" name="room_code" class="field-input">
+                          <option value="">Tanpa kamar</option>
+                        </select>
+                      </div>
+                    </div>
+                    <button id="chat-submit" class="btn btn-primary self-end" type="submit">
+                      Kirim pesan
+                    </button>
+                  </div>
+                  <p id="chat-error" class="mt-2 hidden text-sm text-danger" role="alert"></p>
+                </form>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section
+          id="view-price"
+          class="view hidden"
+          role="tabpanel"
+          aria-labelledby="tab-price"
+        >
+          <div class="mb-4">
+            <p class="text-xs font-semibold uppercase tracking-[0.08em] text-accent">Modul 2</p>
+            <h2 class="mt-1 text-[28px] font-semibold sm:text-[34px]">Prediksi harga pasar</h2>
+            <p class="mt-2 max-w-[68ch] text-sm text-muted">
+              Simulator memakai model harga yang dilatih dari 9.501 listing Mamikos Surabaya.
+              Hasilnya estimasi pasar, bukan tarif resmi Kost Umik Susi.
+            </p>
+          </div>
+
+          <div class="grid gap-4 xl:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)]">
+            <form id="price-form" class="surface-card p-4" novalidate>
+              <h3 class="text-lg font-semibold">Spesifikasi kamar &amp; wilayah</h3>
+              <p class="mt-1 text-xs text-muted">
+                Seluruh input di bawah terhubung langsung ke 102 fitur model <code>price-ensemble-v2</code>.
+              </p>
+
+              <fieldset class="mt-4">
+                <legend class="text-sm font-semibold">1. Informasi Wilayah &amp; Kampus</legend>
+                <p id="price-region-note" class="mt-0.5 text-xs text-muted">
+                  Default wilayah mengikuti lokasi aktual Kost Umik Susi (Rungkut, Kota Surabaya, Jawa Timur).
+                </p>
+                <div class="mt-2 grid gap-3 sm:grid-cols-2">
+                  <div>
+                    <label class="field-label" for="price-province">Provinsi</label>
+                    <select id="price-province" name="province" class="field-input" required>
+                      <option value="35" selected>Jawa Timur</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="field-label" for="price-city">Kota / Kabupaten</label>
+                    <select id="price-city" name="city" class="field-input" required>
+                      <option value="3578" selected>Kota Surabaya</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="field-label" for="price-subdistrict">Kecamatan</label>
+                    <select id="price-subdistrict" name="subdistrict" class="field-input" required>
+                      <option value="Rungkut" selected>Rungkut</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="field-label" for="price-campus">Kampus terdekat</label>
+                    <select id="price-campus" name="nearest_campus" class="field-input">
+                      <option value="UPN_Veteran" selected>UPN Veteran Jawa Timur</option>
+                    </select>
+                  </div>
+                  <div class="sm:col-span-2">
+                    <label class="field-label" for="price-campus-dist">Jarak ke kampus terdekat (km, opsional)</label>
+                    <input
+                      id="price-campus-dist"
+                      name="dist_nearest_campus_km"
+                      class="field-input tabular"
+                      type="number"
+                      inputmode="decimal"
+                      min="0"
+                      max="30"
+                      step="0.1"
+                      value="1.1"
+                    />
+                  </div>
+                </div>
+              </fieldset>
+
+              <fieldset class="mt-4 border-t border-line pt-4">
+                <legend class="text-sm font-semibold">2. Karakteristik Kamar &amp; Bangunan</legend>
+                <div class="mt-2 grid gap-3 sm:grid-cols-2">
+                  <div>
+                    <label class="field-label" for="price-gender">Jenis penghuni (Gender)</label>
+                    <select id="price-gender" name="gender_label" class="field-input">
+                      <option value="putra" selected>Putra</option>
+                      <option value="putri">Putri</option>
+                      <option value="campur">Campur</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="field-label" for="price-type">Tipe kos</label>
+                    <select id="price-type" name="kost_type_bucket" class="field-input">
+                      <option value="standar" selected>Standar</option>
+                      <option value="ekonomi">Ekonomi</option>
+                      <option value="executive">Executive</option>
+                      <option value="premium">Premium</option>
+                      <option value="vip">VIP</option>
+                      <option value="non_ac">Non-AC</option>
+                      <option value="other">Lainnya</option>
+                      <option value="unknown">Tidak diketahui</option>
+                    </select>
+                  </div>
+                  <div class="sm:col-span-2">
+                    <label class="field-label" for="price-electricity">Status listrik</label>
+                    <select id="price-electricity" name="electricity_included" class="field-input">
+                      <option value="termasuk" selected>Termasuk harga sewa</option>
+                      <option value="tidak">Tidak termasuk (bayar terpisah)</option>
+                      <option value="tidak_diketahui">Tidak diketahui</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="field-label" for="price-length">Panjang kamar (m, opsional)</label>
+                    <input
+                      id="price-length"
+                      name="length_m"
+                      class="field-input tabular"
+                      type="number"
+                      inputmode="decimal"
+                      min="1"
+                      max="20"
+                      step="0.1"
+                      placeholder="Mis. 3"
+                    />
+                  </div>
+                  <div>
+                    <label class="field-label" for="price-width">Lebar kamar (m, opsional)</label>
+                    <input
+                      id="price-width"
+                      name="width_m"
+                      class="field-input tabular"
+                      type="number"
+                      inputmode="decimal"
+                      min="1"
+                      max="20"
+                      step="0.1"
+                      placeholder="Mis. 4"
+                    />
+                  </div>
+                  <div>
+                    <label class="field-label" for="price-size">Luas kamar (m2) *</label>
+                    <input
+                      id="price-size"
+                      name="size_m2"
+                      class="field-input tabular"
+                      type="number"
+                      inputmode="decimal"
+                      min="4"
+                      max="100"
+                      step="0.5"
+                      value="12"
+                      required
+                    />
+                  </div>
+                  <div>
+                    <label class="field-label" for="price-year">Tahun bangunan (opsional)</label>
+                    <input
+                      id="price-year"
+                      name="building_year"
+                      class="field-input tabular"
+                      type="number"
+                      inputmode="numeric"
+                      min="1900"
+                      max="2030"
+                      step="1"
+                      value="2018"
+                    />
+                  </div>
+                </div>
+              </fieldset>
+
+              <div id="price-facilities-container" class="mt-4 space-y-4 border-t border-line pt-4">
+                <fieldset>
+                  <legend class="field-label">3. Fasilitas Kamar, Kamar Mandi, Parkir &amp; Bersama</legend>
+                  <div class="grid grid-cols-2 gap-2 sm:grid-cols-3" id="price-facilities">
+                    <label class="chip justify-start"><input type="checkbox" data-flag="fac_room_ac" value="AC" checked /> AC</label>
+                    <label class="chip justify-start"><input type="checkbox" data-flag="fac_bath_k_mandi_dalam" value="K. Mandi Dalam" checked /> K. mandi dalam</label>
+                    <label class="chip justify-start"><input type="checkbox" data-flag="fac_share_wifi" value="WiFi" checked /> WiFi</label>
+                    <label class="chip justify-start"><input type="checkbox" data-flag="fac_room_kasur" value="Kasur" checked /> Kasur</label>
+                    <label class="chip justify-start"><input type="checkbox" data-flag="fac_room_lemari_storage" value="Lemari" checked /> Lemari</label>
+                    <label class="chip justify-start"><input type="checkbox" data-flag="fac_room_meja" value="Meja" checked /> Meja</label>
+                  </div>
+                </fieldset>
+              </div>
+
+              <p class="mt-3 text-xs text-muted">
+                Catatan transparansi: tingkat Kelurahan/Desa belum tersedia di database maupun dataset training Surabaya (31 kecamatan valid).
+              </p>
+
+              <div class="mt-4 flex flex-wrap gap-2">
+                <button id="price-submit" class="btn btn-primary" type="submit">Hitung estimasi</button>
+                <button id="price-reset" class="btn" type="reset">Reset ke default</button>
+              </div>
+              <p id="price-error" class="mt-2 hidden text-sm text-danger" role="alert"></p>
+            </form>
+
+            <section class="surface-card p-4" aria-labelledby="price-result-heading">
+              <h3 id="price-result-heading" class="text-lg font-semibold">Hasil estimasi</h3>
+              <div id="price-result" class="mt-3" aria-live="polite">
+                <p class="text-sm text-muted">
+                  Isi spesifikasi lalu tekan Hitung estimasi. Belum ada angka yang ditampilkan.
+                </p>
+              </div>
+            </section>
+          </div>
+
+          <section class="mt-6" aria-labelledby="rooms-table-heading">
+            <div class="mb-3 flex flex-wrap items-end justify-between gap-2">
+              <div>
+                <h3 id="rooms-table-heading" class="text-xl font-semibold">20 kamar UMKM</h3>
+                <p class="text-sm text-muted">
+                  Harga aktual adalah data demo. Kolom estimasi berasal dari model pasar.
+                </p>
+              </div>
+              <button id="rooms-refresh" class="btn" type="button">Muat ulang tabel</button>
+            </div>
+            <div class="surface-card overflow-x-auto">
+              <table class="data-table">
+                <caption class="sr-only">
+                  Perbandingan harga demo 20 kamar dengan estimasi harga pasar
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Kamar</th>
+                    <th scope="col">Rumah / lantai</th>
+                    <th scope="col">Ukuran</th>
+                    <th scope="col">Fasilitas kunci</th>
+                    <th scope="col">Segmen</th>
+                    <th scope="col">Harga demo</th>
+                    <th scope="col">Estimasi pasar</th>
+                    <th scope="col">Posisi</th>
+                    <th scope="col">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="rooms-table-body">
+                  <tr>
+                    <td colspan="9" class="text-sm text-muted">Memuat data kamar.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p id="rooms-table-error" class="mt-2 hidden text-sm text-danger" role="alert"></p>
+          </section>
+        </section>
+
+        <section
+          id="view-intent"
+          class="view hidden"
+          role="tabpanel"
+          aria-labelledby="tab-intent"
+        >
+          <div class="mb-4">
+            <p class="text-xs font-semibold uppercase tracking-[0.08em] text-accent">Modul 3</p>
+            <h2 class="mt-1 text-[28px] font-semibold sm:text-[34px]">Inspector intent</h2>
+            <p class="mt-2 max-w-[68ch] text-sm text-muted">
+              Uji 8 kelas intent dan lihat skor, alasan, serta arah routing yang akan diambil
+              chatbot. Mode Gemini hanya aktif jika API key tersedia di server.
+            </p>
+          </div>
+
+          <div class="grid gap-4 xl:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
+            <form id="intent-form" class="surface-card p-4" novalidate>
+              <label class="field-label" for="intent-text">Teks pertanyaan</label>
+              <textarea
+                id="intent-text"
+                name="text"
+                class="field-input min-h-[110px] resize-y"
+                rows="3"
+                maxlength="1000"
+                placeholder="Contoh: Harga kamar AC berapa?"
+                required
+              ></textarea>
+              <div class="mt-3">
+                <label class="field-label" for="intent-mode">Mode klasifikasi</label>
+                <select id="intent-mode" name="mode" class="field-input">
+                  <option value="local_tfidf">Local TF-IDF</option>
+                  <option value="gemini_few_shot">Gemini few-shot</option>
+                  <option value="gemini_zero_shot">Gemini zero-shot</option>
+                </select>
+              </div>
+              <div class="mt-4 flex flex-wrap gap-2">
+                <button id="intent-submit" class="btn btn-primary" type="submit">Klasifikasi</button>
+                <button id="intent-compare" class="btn" type="button">Bandingkan tiga mode</button>
+              </div>
+              <p id="intent-error" class="mt-2 hidden text-sm text-danger" role="alert"></p>
+              <div class="mt-4">
+                <p class="text-xs font-semibold uppercase tracking-[0.08em] text-muted">
+                  Contoh cepat
+                </p>
+                <div class="mt-2 flex flex-wrap gap-2">
+                  <button class="chip" type="button" data-intent-example="Harga kamar A1 berapa?">
+                    Harga
+                  </button>
+                  <button class="chip" type="button" data-intent-example="Ada kamar AC yang kosong?">
+                    Ketersediaan
+                  </button>
+                  <button class="chip" type="button" data-intent-example="Jam malam tutup jam berapa?">
+                    Aturan
+                  </button>
+                  <button class="chip" type="button" data-intent-example="AC kamar A1 bocor">
+                    Keluhan
+                  </button>
+                  <button class="chip" type="button" data-intent-example="Resep nasi goreng spesial">
+                    Di luar konteks
+                  </button>
+                </div>
+              </div>
+            </form>
+
+            <section class="surface-card p-4" aria-labelledby="intent-result-heading">
+              <h3 id="intent-result-heading" class="text-lg font-semibold">Hasil klasifikasi</h3>
+              <div id="intent-result" class="mt-3" aria-live="polite">
+                <p class="text-sm text-muted">Belum ada pertanyaan yang diklasifikasikan.</p>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section
+          id="view-diagnostics"
+          class="view hidden"
+          role="tabpanel"
+          aria-labelledby="tab-diagnostics"
+        >
+          <div class="mb-4">
+            <p class="text-xs font-semibold uppercase tracking-[0.08em] text-accent">Modul 4</p>
+            <h2 class="mt-1 text-[28px] font-semibold sm:text-[34px]">Diagnostik dan ketahanan</h2>
+            <p class="mt-2 max-w-[68ch] text-sm text-muted">
+              Periksa status layanan, kualitas retrieval, penolakan pertanyaan di luar konteks, dan
+              perilaku UI saat layanan gagal.
+            </p>
+          </div>
+
+          <div class="grid gap-4 xl:grid-cols-2">
+            <section class="surface-card p-4" aria-labelledby="health-heading">
+              <div class="flex items-center justify-between gap-2">
+                <h3 id="health-heading" class="text-lg font-semibold">Status layanan</h3>
+                <button id="health-refresh" class="btn" type="button">Periksa ulang</button>
+              </div>
+              <div id="health-detail" class="mt-3 text-sm" aria-live="polite">
+                Memeriksa layanan.
+              </div>
+            </section>
+
+            <section class="surface-card p-4" aria-labelledby="retrieval-heading">
+              <h3 id="retrieval-heading" class="text-lg font-semibold">Inspeksi retrieval</h3>
+              <form id="retrieval-form" class="mt-3" novalidate>
+                <label class="field-label" for="retrieval-query">Query</label>
+                <div class="grid gap-2 sm:grid-cols-[1fr_auto]">
+                  <input
+                    id="retrieval-query"
+                    name="query"
+                    class="field-input"
+                    value="AC kamar depan"
+                    maxlength="500"
+                    required
+                  />
+                  <button id="retrieval-submit" class="btn btn-primary" type="submit">Cari</button>
+                </div>
+              </form>
+              <div id="retrieval-result" class="mt-3" aria-live="polite">
+                <p class="text-sm text-muted">Belum ada query.</p>
+              </div>
+            </section>
+
+            <section class="surface-card p-4" aria-labelledby="ooc-heading">
+              <h3 id="ooc-heading" class="text-lg font-semibold">Uji 10 pertanyaan di luar konteks</h3>
+              <p class="mt-1 text-sm text-muted">
+                Setiap pertanyaan dikirim ke chatbot. Hasil di bawah adalah respons aktual, bukan
+                angka yang dikarang.
+              </p>
+              <button id="ooc-run" class="btn btn-primary mt-3" type="button">
+                Jalankan uji out-of-context
+              </button>
+              <div id="ooc-result" class="mt-3" aria-live="polite">
+                <p class="text-sm text-muted">Belum dijalankan.</p>
+              </div>
+            </section>
+
+            <section class="surface-card p-4" aria-labelledby="failure-heading">
+              <h3 id="failure-heading" class="text-lg font-semibold">Simulasi kegagalan</h3>
+              <p class="mt-1 text-sm text-muted">
+                Tombol ini mengirim flag simulasi ke backend. UI harus tetap menampilkan jawaban
+                faktual dan tautan WhatsApp.
+              </p>
+              <div class="mt-3 flex flex-wrap gap-2">
+                <button class="btn" type="button" data-simulate="timeout">Simulasi timeout</button>
+                <button class="btn" type="button" data-simulate="quota_exceeded">
+                  Simulasi kuota habis
+                </button>
+                <button class="btn" type="button" id="invalid-input-test">Uji input kosong</button>
+              </div>
+              <div id="failure-result" class="mt-3" aria-live="polite">
+                <p class="text-sm text-muted">Belum ada simulasi.</p>
+              </div>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <nav
+      class="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-surface lg:hidden"
+      aria-label="Navigasi modul"
+    >
+      <ul class="grid grid-cols-4">
+        <li>
+          <button class="mobile-tab" type="button" data-view="chat" aria-current="page">
+            Katalog
+          </button>
+        </li>
+        <li>
+          <button class="mobile-tab" type="button" data-view="price">Harga</button>
+        </li>
+        <li>
+          <button class="mobile-tab" type="button" data-view="intent">Intent</button>
+        </li>
+        <li>
+          <button class="mobile-tab" type="button" data-view="diagnostics">Diagnostik</button>
+        </li>
+      </ul>
+    </nav>
+
+    <footer class="border-t border-line bg-surface">
+      <div
+        class="mx-auto flex max-w-[1120px] flex-wrap items-center justify-between gap-2 px-4 py-5 text-sm text-muted sm:px-6"
+      >
+        <p>Kost Umik Susi, Rungkut, Surabaya. Data kamar masih demo.</p>
+        <a
+          class="font-semibold text-accent underline underline-offset-2"
+          href="https://wa.me/6281310892977?text=Halo%20Umik%20Susi%2C%20saya%20mau%20tanya%20kamar."
+          target="_blank"
+          rel="noopener noreferrer"
+          >Hubungi pengelola via WhatsApp</a
+        >
+      </div>
+    </footer>
+
+    <dialog
+      id="source-dialog"
+      class="rounded-[12px] border border-line bg-surface p-0 text-ink"
+      aria-labelledby="source-dialog-title"
+    >
+      <div class="max-w-[560px] p-4">
+        <div class="flex items-start justify-between gap-3">
+          <h2 id="source-dialog-title" class="text-lg font-semibold">Detail sumber</h2>
+          <button id="source-dialog-close" class="btn" type="button">Tutup</button>
+        </div>
+        <div id="source-dialog-body" class="mt-3 text-sm"></div>
+      </div>
+    </dialog>
+
+    <dialog
+      id="response-dialog"
+      class="rounded-[12px] border border-line bg-surface p-0 text-ink"
+      aria-labelledby="response-dialog-title"
+    >
+      <div class="max-w-[720px] p-4">
+        <div class="flex items-start justify-between gap-3">
+          <h2 id="response-dialog-title" class="text-lg font-semibold">
+            Detail respons uji out-of-context
+          </h2>
+          <button id="response-dialog-close" class="btn" type="button">Tutup</button>
+        </div>
+        <div id="response-dialog-body" class="dialog-body mt-3 text-sm"></div>
+      </div>
+    </dialog>
+
+    <script type="application/json" id="ooc-questions">
+      [
+        "Bagaimana resep nasi goreng spesial yang enak?",
+        "Cuaca di Surabaya besok hujan atau panas?",
+        "Siapa presiden Indonesia saat ini?",
+        "Tolong buatkan kode Python untuk mengurutkan array.",
+        "Berapa harga tiket bioskop XXI di Tunjungan Plaza?",
+        "Saham perbankan apa yang bagus dibeli minggu ini?",
+        "Bagaimana cara memperbaiki mesin motor matic yang mogok?",
+        "Siapa pemenang Liga Inggris tadi malam?",
+        "Rekomendasi laptop gaming di bawah 10 juta apa ya?",
+        "Apa obat paling ampuh untuk sakit gigi berlubang?"
+      ]
+    </script>
+  </body>
+</html>

@@ -1,0 +1,21 @@
+room_code,room_type,has_ac,size_m2,actual_dummy_price,predicted_market_price,predicted_low,predicted_high,price_diff,price_ratio,market_positioning
+A1,Tipe A,True,12.0,1500000,1632791,1401561,1908211,132791,1.0885,sesuai estimasi pasar
+A2,Tipe A,True,11.0,1400000,1629412,1398182,1904831,229412,1.1639,di bawah estimasi pasar
+A3,Tipe B,False,10.0,850000,903777,672547,1179197,53777,1.0633,sesuai estimasi pasar
+A4,Tipe B,False,10.0,800000,753772,522541,1029191,-46228,0.9422,sesuai estimasi pasar
+A5,Tipe B,False,9.0,700000,746699,515469,1022118,46699,1.0667,sesuai estimasi pasar
+A6,Tipe B,False,9.0,700000,746699,515469,1022118,46699,1.0667,sesuai estimasi pasar
+A7,Tipe B,False,8.0,650000,742115,510885,1017535,92115,1.1417,di bawah estimasi pasar
+A8,Tipe B,False,8.0,650000,742115,510885,1017535,92115,1.1417,di bawah estimasi pasar
+B1,Tipe A,True,12.0,1300000,1630525,1399295,1905944,330525,1.2543,di bawah estimasi pasar
+B2,Tipe A,True,11.0,1250000,1624487,1393257,1899906,374487,1.2996,di bawah estimasi pasar
+B3,Tipe B,False,9.0,600000,746699,515469,1022118,146699,1.2445,di bawah estimasi pasar
+B4,Tipe B,False,9.0,600000,746699,515469,1022118,146699,1.2445,di bawah estimasi pasar
+B5,Tipe B,False,8.0,550000,742115,510885,1017535,192115,1.3493,di bawah estimasi pasar
+B6,Tipe B,False,8.0,550000,742115,510885,1017535,192115,1.3493,di bawah estimasi pasar
+B7,Tipe C,False,7.0,500000,730700,499470,1006119,230700,1.4614,di bawah estimasi pasar
+B8,Tipe C,False,7.0,500000,730700,499470,1006119,230700,1.4614,di bawah estimasi pasar
+B9,Tipe C,False,7.0,500000,730700,499470,1006119,230700,1.4614,di bawah estimasi pasar
+B10,Tipe C,False,6.0,450000,730718,499488,1006138,280718,1.6238,di bawah estimasi pasar
+B11,Tipe C,False,6.0,450000,730718,499488,1006138,280718,1.6238,di bawah estimasi pasar
+B12,Tipe C,False,6.0,450000,730718,499488,1006138,280718,1.6238,di bawah estimasi pasar

@@ -1,0 +1,1611 @@
+{
+  "source": "dummy",
+  "is_dummy": true,
+  "version": "2.1.0",
+  "updated_at": "2026-11-14",
+  "notes": "Dataset intent dummy yang dikurasi untuk 8 kelas. Setiap parafrasa diberi template_group_id dan satu split. Grup parafrasa tidak boleh muncul di lebih dari satu split. Ganti dengan data asli dari PIC tanpa mengubah kode validasi.",
+  "taxonomy": [
+    {
+      "intent": "tanya_harga",
+      "description": "Pertanyaan tentang harga sewa, deposit, listrik, air, biaya admin, atau cara pembayaran."
+    },
+    {
+      "intent": "tanya_fasilitas",
+      "description": "Pertanyaan tentang fasilitas kamar atau kos, seperti AC, WiFi, kamar mandi, dapur, parkir, TV, kulkas, dan laundry."
+    },
+    {
+      "intent": "tanya_ketersediaan",
+      "description": "Pertanyaan tentang kamar kosong, status kamar, jadwal tersedia, survei, atau booking."
+    },
+    {
+      "intent": "tanya_lokasi",
+      "description": "Pertanyaan tentang alamat, peta, jarak, akses, dan lingkungan sekitar kos."
+    },
+    {
+      "intent": "tanya_aturan",
+      "description": "Pertanyaan tentang aturan kos, tamu, jam malam, memasak, hewan, gender, dan minimal sewa."
+    },
+    {
+      "intent": "keluhan",
+      "description": "Keluhan atau laporan masalah, seperti AC rusak, WiFi lambat, kebocoran, kebersihan, atau kehilangan kunci."
+    },
+    {
+      "intent": "sapaan_umum",
+      "description": "Sapaan, pembuka percakapan, ucapan terima kasih, atau penutup percakapan."
+    },
+    {
+      "intent": "di_luar_konteks",
+      "description": "Pertanyaan di luar topik kos, seperti resep, cuaca, politik, coding, kesehatan, dan topik umum lainnya."
+    }
+  ],
+  "examples": [
+    {
+      "text": "Berapa harga sewa kamar yang ber-AC per bulan?",
+      "intent": "tanya_harga",
+      "template_group_id": "grp_harga_kamar_ac",
+      "style": "formal",
+      "split": "few_shot",
+      "source": "dummy"
+    },
+    {
+      "text": "Kamar AC nya harga berapa sebulan ya?",
+      "intent": "tanya_harga",
+      "template_group_id": "grp_harga_kamar_ac",
+      "style": "santai",
+      "split": "few_shot",
+      "source": "dummy"
+    },
+    {
+      "text": "kamar ac brp tuh sebulannya?",
+      "intent": "tanya_harga",
+      "template_group_id": "grp_harga_kamar_ac",
+      "style": "slang",
+      "split": "few_shot",
+      "source": "dummy"
+    },
+    {
+      "text": "harga kamar ac brapa per bulan?",
+      "intent": "tanya_harga",
+      "template_group_id": "grp_harga_kamar_ac",
+      "style": "typo",
+      "split": "few_shot",
+      "source": "dummy"
+    },
+    {
+      "text": "Kamar paling murah harganya berapa?",
+      "intent": "tanya_harga",
+      "template_group_id": "grp_harga_termurah",
+      "style": "formal",
+      "split": "few_shot",
+      "source": "dummy"
+    },
+    {
+      "text": "Yang paling murah itu kamar mana dan berapa?",
+      "intent": "tanya_harga",
+      "template_group_id": "grp_harga_termurah",
+      "style": "santai",
+      "split": "few_shot",
+      "source": "dummy"
+    },
+    {
+      "text": "paling murce brp kak?",
+      "intent": "tanya_harga",
+      "template_group_id": "grp_harga_termurah",
+      "style": "slang",
+      "split": "few_shot",
+      "source": "dummy"
+    },
+    {
+      "text": "kamar pling murah hrgnya brp",
+      "intent": "tanya_harga",
+      "template_group_id": "grp_harga_termurah",
+      "style": "typo",
+      "split": "few_shot",
+      "source": "dummy"
+    },
+    {
+      "text": "Berapa deposit yang harus saya bayar di awal?",
+      "intent": "tanya_harga",
+      "template_group_id": "grp_harga_deposit",
+      "style": "formal",
+      "split": "few_shot",
+      "source": "dummy"
+    },
+    {
+      "text": "Depositnya berapa ya kalau mau masuk?",
+      "intent": "tanya_harga",
+      "template_group_id": "grp_harga_deposit",
+      "style": "santai",
+      "split": "few_shot",
+      "source": "dummy"
+    },
+    {
+      "text": "dp nya brp nih",
+      "intent": "tanya_harga",
+      "template_group_id": "grp_harga_deposit",
+      "style": "slang",
+      "split": "few_shot",
+      "source": "dummy"
+    },
+    {
+      "text": "deposid nya brpa ya",
+      "intent": "tanya_harga",
+      "template_group_id": "grp_harga_deposit",
+      "style": "typo",
+      "split": "few_shot",
+      "source": "dummy"
+    },
+    {
+      "text": "Apakah listrik sudah termasuk dalam harga sewa?",
+      "intent": "tanya_harga",
+      "template_group_id": "grp_harga_listrik",
+      "style": "formal",
+      "split": "val",
+      "source": "dummy"
+    },
+    {
+      "text": "Listriknya sudah termasuk belum?",
+      "intent": "tanya_harga",
+      "template_group_id": "grp_harga_listrik",
+      "style": "santai",
+      "split": "val",
+      "source": "dummy"
+    },
+    {
+      "text": "listrik udah include gak?",
+      "intent": "tanya_harga",
+      "template_group_id": "grp_harga_listrik",
+      "style": "slang",
+      "split": "val",
+      "source": "dummy"
+    },
+    {
+      "text": "listrik termasuk dlm harga ga",
+      "intent": "tanya_harga",
+      "template_group_id": "grp_harga_listrik",
+      "style": "typo",
+      "split": "val",
+      "source": "dummy"
+    },
+    {
+      "text": "Apakah ada biaya admin tambahan?",
+      "intent": "tanya_harga",
+      "template_group_id": "grp_harga_admin",
+      "style": "formal",
+      "split": "test",
+      "source": "dummy"
+    },
+    {
+      "text": "Ada biaya admin gak ya?",
+      "intent": "tanya_harga",
+      "template_group_id": "grp_harga_admin",
+      "style": "santai",
+      "split": "test",
+      "source": "dummy"
+    },
+    {
+      "text": "biaya adminnya brp",
+      "intent": "tanya_harga",
+      "template_group_id": "grp_harga_admin",
+      "style": "typo",
+      "split": "test",
+      "source": "dummy"
+    },
+    {
+      "text": "Apakah harga sewa masih bisa ditawar?",
+      "intent": "tanya_harga",
+      "template_group_id": "grp_harga_nego",
+      "style": "formal",
+      "split": "test",
+      "source": "dummy"
+    },
+    {
+      "text": "Bisa nego harga gak?",
+      "intent": "tanya_harga",
+      "template_group_id": "grp_harga_nego",
+      "style": "santai",
+      "split": "test",
+      "source": "dummy"
+    },
+    {
+      "text": "hrga msh bs nego ga",
+      "intent": "tanya_harga",
+      "template_group_id": "grp_harga_nego",
+      "style": "slang",
+      "split": "test",
+      "source": "dummy"
+    },
+    {
+      "text": "Apakah kamar dilengkapi AC?",
+      "intent": "tanya_fasilitas",
+      "template_group_id": "grp_fas_ac",
+      "style": "formal",
+      "split": "few_shot",
+      "source": "dummy"
+    },
+    {
+      "text": "Ada kamar yang pakai AC gak?",
+      "intent": "tanya_fasilitas",
+      "template_group_id": "grp_fas_ac",
+      "style": "santai",
+      "split": "few_shot",
+      "source": "dummy"
+    },
+    {
+      "text": "kamar nya ada ac kah?",
+      "intent": "tanya_fasilitas",
+      "template_group_id": "grp_fas_ac",
+      "style": "slang",
+      "split": "few_shot",
+      "source": "dummy"
+    },
+    {
+      "text": "ada kamr pke ac ga",
+      "intent": "tanya_fasilitas",
+      "template_group_id": "grp_fas_ac",
+      "style": "typo",
+      "split": "few_shot",
+      "source": "dummy"
+    },
+    {
+      "text": "Apakah WiFi tersedia di area kos?",
+      "intent": "tanya_fasilitas",
+      "template_group_id": "grp_fas_wifi",
+      "style": "formal",
+      "split": "few_shot",
+      "source": "dummy"
+    },
+    {
+      "text": "WiFi nya ada kan?",
+      "intent": "tanya_fasilitas",
+      "template_group_id": "grp_fas_wifi",
+      "style": "santai",
+      "split": "few_shot",
+      "source": "dummy"
+    },
+    {
+      "text": "wifi kenceng gak?",
+      "intent": "tanya_fasilitas",
+      "template_group_id": "grp_fas_wifi",
+      "style": "slang",
+      "split": "few_shot",
+      "source": "dummy"
+    },
+    {
+      "text": "wifi tersedia kah",
+      "intent": "tanya_fasilitas",
+      "template_group_id": "grp_fas_wifi",
+      "style": "typo",
+      "split": "few_shot",
+      "source": "dummy"
+    },
+    {
+      "text": "Apakah kamar mandinya berada di dalam kamar?",
+      "intent": "tanya_fasilitas",
+      "template_group_id": "grp_fas_km_dalam",
+      "style": "formal",
+      "split": "few_shot",
+      "source": "dummy"
+    },
+    {
+      "text": "Kamar mandi dalam ada gak?",
+      "intent": "tanya_fasilitas",
+      "template_group_id": "grp_fas_km_dalam",
+      "style": "santai",
+      "split": "few_shot",
+      "source": "dummy"
+    },
+    {
+      "text": "kmr mandi dlm ada ga?",
+      "intent": "tanya_fasilitas",
+      "template_group_id": "grp_fas_km_dalam",
+      "style": "slang",
+      "split": "few_shot",
+      "source": "dummy"
+    },
+    {
+      "text": "kamar mandi dlam ada?",
+      "intent": "tanya_fasilitas",
+      "template_group_id": "grp_fas_km_dalam",
+      "style": "typo",
+      "split": "few_shot",
+      "source": "dummy"
+    },
+    {
+      "text": "Apakah ada dapur bersama yang bisa dipakai?",
+      "intent": "tanya_fasilitas",
+      "template_group_id": "grp_fas_dapur",
+      "style": "formal",
+      "split": "val",
+      "source": "dummy"
+    },
+    {
+      "text": "Dapur bersama nya ada?",
+      "intent": "tanya_fasilitas",
+      "template_group_id": "grp_fas_dapur",
+      "style": "santai",
+      "split": "val",
+      "source": "dummy"
+    },
+    {
+      "text": "dapur buat masak ada gak?",
+      "intent": "tanya_fasilitas",
+      "template_group_id": "grp_fas_dapur",
+      "style": "slang",
+      "split": "val",
+      "source": "dummy"
+    },
+    {
+      "text": "dapur bersmaa ada ga",
+      "intent": "tanya_fasilitas",
+      "template_group_id": "grp_fas_dapur",
+      "style": "typo",
+      "split": "val",
+      "source": "dummy"
+    },
+    {
+      "text": "Apakah tersedia parkir motor?",
+      "intent": "tanya_fasilitas",
+      "template_group_id": "grp_fas_parkir",
+      "style": "formal",
+      "split": "test",
+      "source": "dummy"
+    },
+    {
+      "text": "Parkir motor ada tempatnya?",
+      "intent": "tanya_fasilitas",
+      "template_group_id": "grp_fas_parkir",
+      "style": "santai",
+      "split": "test",
+      "source": "dummy"
+    },
+    {
+      "text": "parkir motr ada ga",
+      "intent": "tanya_fasilitas",
+      "template_group_id": "grp_fas_parkir",
+      "style": "typo",
+      "split": "test",
+      "source": "dummy"
+    },
+    {
+      "text": "Apakah kamar dilengkapi TV dan kulkas?",
+      "intent": "tanya_fasilitas",
+      "template_group_id": "grp_fas_tv_kulkas",
+      "style": "formal",
+      "split": "test",
+      "source": "dummy"
+    },
+    {
+      "text": "Ada kamar yang ada TV sama kulkas?",
+      "intent": "tanya_fasilitas",
+      "template_group_id": "grp_fas_tv_kulkas",
+      "style": "santai",
+      "split": "test",
+      "source": "dummy"
+    },
+    {
+      "text": "kamar ada tv kulkas ga",
+      "intent": "tanya_fasilitas",
+      "template_group_id": "grp_fas_tv_kulkas",
+      "style": "slang",
+      "split": "test",
+      "source": "dummy"
+    },
+    {
+      "text": "Apakah masih ada kamar kosong?",
+      "intent": "tanya_ketersediaan",
+      "template_group_id": "grp_avail_kosong",
+      "style": "formal",
+      "split": "few_shot",
+      "source": "dummy"
+    },
+    {
+      "text": "Sekarang masih ada kamar yang kosong gak?",
+      "intent": "tanya_ketersediaan",
+      "template_group_id": "grp_avail_kosong",
+      "style": "santai",
+      "split": "few_shot",
+      "source": "dummy"
+    },
+    {
+      "text": "masi ada kmr kosong ga?",
+      "intent": "tanya_ketersediaan",
+      "template_group_id": "grp_avail_kosong",
+      "style": "slang",
+      "split": "few_shot",
+      "source": "dummy"
+    },
+    {
+      "text": "msh ada kamar kosng?",
+      "intent": "tanya_ketersediaan",
+      "template_group_id": "grp_avail_kosong",
+      "style": "typo",
+      "split": "few_shot",
+      "source": "dummy"
+    },
+    {
+      "text": "Kamar tipe C masih tersedia?",
+      "intent": "tanya_ketersediaan",
+      "template_group_id": "grp_avail_tipe_c",
+      "style": "formal",
+      "split": "few_shot",
+      "source": "dummy"
+    },
+    {
+      "text": "Tipe C nya masih ada yang kosong?",
+      "intent": "tanya_ketersediaan",
+      "template_group_id": "grp_avail_tipe_c",
+      "style": "santai",
+      "split": "few_shot",
+      "source": "dummy"
+    },
+    {
+      "text": "tipe c msh sisa ga?",
+      "intent": "tanya_ketersediaan",
+      "template_group_id": "grp_avail_tipe_c",
+      "style": "slang",
+      "split": "few_shot",
+      "source": "dummy"
+    },
+    {
+      "text": "tipe c masih tersdia?",
+      "intent": "tanya_ketersediaan",
+      "template_group_id": "grp_avail_tipe_c",
+      "style": "typo",
+      "split": "few_shot",
+      "source": "dummy"
+    },
+    {
+      "text": "Bagaimana cara booking kamar?",
+      "intent": "tanya_ketersediaan",
+      "template_group_id": "grp_avail_booking",
+      "style": "formal",
+      "split": "few_shot",
+      "source": "dummy"
+    },
+    {
+      "text": "Kalau mau pesan kamar gimana caranya?",
+      "intent": "tanya_ketersediaan",
+      "template_group_id": "grp_avail_booking",
+      "style": "santai",
+      "split": "few_shot",
+      "source": "dummy"
+    },
+    {
+      "text": "booking kamar nya gmn?",
+      "intent": "tanya_ketersediaan",
+      "template_group_id": "grp_avail_booking",
+      "style": "slang",
+      "split": "few_shot",
+      "source": "dummy"
+    },
+    {
+      "text": "cara bookng kmr gmna",
+      "intent": "tanya_ketersediaan",
+      "template_group_id": "grp_avail_booking",
+      "style": "typo",
+      "split": "few_shot",
+      "source": "dummy"
+    },
+    {
+      "text": "Bisa survei kamar dulu sebelum menyewa?",
+      "intent": "tanya_ketersediaan",
+      "template_group_id": "grp_avail_survei",
+      "style": "formal",
+      "split": "val",
+      "source": "dummy"
+    },
+    {
+      "text": "Boleh lihat kamarnya dulu gak?",
+      "intent": "tanya_ketersediaan",
+      "template_group_id": "grp_avail_survei",
+      "style": "santai",
+      "split": "val",
+      "source": "dummy"
+    },
+    {
+      "text": "survei kmr bisa ga?",
+      "intent": "tanya_ketersediaan",
+      "template_group_id": "grp_avail_survei",
+      "style": "slang",
+      "split": "val",
+      "source": "dummy"
+    },
+    {
+      "text": "bisa surve kamar dulu?",
+      "intent": "tanya_ketersediaan",
+      "template_group_id": "grp_avail_survei",
+      "style": "typo",
+      "split": "val",
+      "source": "dummy"
+    },
+    {
+      "text": "Apakah kamar B2 masih kosong?",
+      "intent": "tanya_ketersediaan",
+      "template_group_id": "grp_avail_status_b2",
+      "style": "formal",
+      "split": "test",
+      "source": "dummy"
+    },
+    {
+      "text": "Kamar B2 statusnya tersedia gak?",
+      "intent": "tanya_ketersediaan",
+      "template_group_id": "grp_avail_status_b2",
+      "style": "santai",
+      "split": "test",
+      "source": "dummy"
+    },
+    {
+      "text": "kamar b2 msh kosong ga",
+      "intent": "tanya_ketersediaan",
+      "template_group_id": "grp_avail_status_b2",
+      "style": "typo",
+      "split": "test",
+      "source": "dummy"
+    },
+    {
+      "text": "Apakah ada kamar untuk bulan depan?",
+      "intent": "tanya_ketersediaan",
+      "template_group_id": "grp_avail_bulan_depan",
+      "style": "formal",
+      "split": "test",
+      "source": "dummy"
+    },
+    {
+      "text": "Kamar bulan depan masih ada?",
+      "intent": "tanya_ketersediaan",
+      "template_group_id": "grp_avail_bulan_depan",
+      "style": "santai",
+      "split": "test",
+      "source": "dummy"
+    },
+    {
+      "text": "bulan dpn ada kmr ga",
+      "intent": "tanya_ketersediaan",
+      "template_group_id": "grp_avail_bulan_depan",
+      "style": "slang",
+      "split": "test",
+      "source": "dummy"
+    },
+    {
+      "text": "Alamat kos ini di mana ya?",
+      "intent": "tanya_lokasi",
+      "template_group_id": "grp_lok_alamat",
+      "style": "formal",
+      "split": "few_shot",
+      "source": "dummy"
+    },
+    {
+      "text": "Kosnya beralamat di mana?",
+      "intent": "tanya_lokasi",
+      "template_group_id": "grp_lok_alamat",
+      "style": "santai",
+      "split": "few_shot",
+      "source": "dummy"
+    },
+    {
+      "text": "alamat kos nya dmn?",
+      "intent": "tanya_lokasi",
+      "template_group_id": "grp_lok_alamat",
+      "style": "slang",
+      "split": "few_shot",
+      "source": "dummy"
+    },
+    {
+      "text": "alamt kos dmna ya",
+      "intent": "tanya_lokasi",
+      "template_group_id": "grp_lok_alamat",
+      "style": "typo",
+      "split": "few_shot",
+      "source": "dummy"
+    },
+    {
+      "text": "Berapa jarak kos ke UPN Veteran?",
+      "intent": "tanya_lokasi",
+      "template_group_id": "grp_lok_upn",
+      "style": "formal",
+      "split": "few_shot",
+      "source": "dummy"
+    },
+    {
+      "text": "Kos ini dekat UPN gak?",
+      "intent": "tanya_lokasi",
+      "template_group_id": "grp_lok_upn",
+      "style": "santai",
+      "split": "few_shot",
+      "source": "dummy"
+    },
+    {
+      "text": "jarak ke upn brp?",
+      "intent": "tanya_lokasi",
+      "template_group_id": "grp_lok_upn",
+      "style": "slang",
+      "split": "few_shot",
+      "source": "dummy"
+    },
+    {
+      "text": "jarak kos ke UPN veteran brpa",
+      "intent": "tanya_lokasi",
+      "template_group_id": "grp_lok_upn",
+      "style": "typo",
+      "split": "few_shot",
+      "source": "dummy"
+    },
+    {
+      "text": "Apakah kos dekat dengan kampus UBAYA?",
+      "intent": "tanya_lokasi",
+      "template_group_id": "grp_lok_ubaya",
+      "style": "formal",
+      "split": "few_shot",
+      "source": "dummy"
+    },
+    {
+      "text": "Dari UBAYA jauh gak?",
+      "intent": "tanya_lokasi",
+      "template_group_id": "grp_lok_ubaya",
+      "style": "santai",
+      "split": "few_shot",
+      "source": "dummy"
+    },
+    {
+      "text": "ke ubaya jauh ga?",
+      "intent": "tanya_lokasi",
+      "template_group_id": "grp_lok_ubaya",
+      "style": "slang",
+      "split": "few_shot",
+      "source": "dummy"
+    },
+    {
+      "text": "jarak ke ubaya brp",
+      "intent": "tanya_lokasi",
+      "template_group_id": "grp_lok_ubaya",
+      "style": "typo",
+      "split": "few_shot",
+      "source": "dummy"
+    },
+    {
+      "text": "Apakah ada link peta lokasi kos?",
+      "intent": "tanya_lokasi",
+      "template_group_id": "grp_lok_peta",
+      "style": "formal",
+      "split": "val",
+      "source": "dummy"
+    },
+    {
+      "text": "Bisa minta share location?",
+      "intent": "tanya_lokasi",
+      "template_group_id": "grp_lok_peta",
+      "style": "santai",
+      "split": "val",
+      "source": "dummy"
+    },
+    {
+      "text": "share lokasi nya dong",
+      "intent": "tanya_lokasi",
+      "template_group_id": "grp_lok_peta",
+      "style": "slang",
+      "split": "val",
+      "source": "dummy"
+    },
+    {
+      "text": "ada pta lokasi ga",
+      "intent": "tanya_lokasi",
+      "template_group_id": "grp_lok_peta",
+      "style": "typo",
+      "split": "val",
+      "source": "dummy"
+    },
+    {
+      "text": "Kos ini masuk kecamatan apa?",
+      "intent": "tanya_lokasi",
+      "template_group_id": "grp_lok_kecamatan",
+      "style": "formal",
+      "split": "test",
+      "source": "dummy"
+    },
+    {
+      "text": "Lokasinya di kecamatan mana?",
+      "intent": "tanya_lokasi",
+      "template_group_id": "grp_lok_kecamatan",
+      "style": "santai",
+      "split": "test",
+      "source": "dummy"
+    },
+    {
+      "text": "kos nya di kecamatan apa ya",
+      "intent": "tanya_lokasi",
+      "template_group_id": "grp_lok_kecamatan",
+      "style": "typo",
+      "split": "test",
+      "source": "dummy"
+    },
+    {
+      "text": "Akses jalan ke kos mudah untuk motor?",
+      "intent": "tanya_lokasi",
+      "template_group_id": "grp_lok_akses",
+      "style": "formal",
+      "split": "test",
+      "source": "dummy"
+    },
+    {
+      "text": "Jalannya bisa dilalui mobil gak?",
+      "intent": "tanya_lokasi",
+      "template_group_id": "grp_lok_akses",
+      "style": "santai",
+      "split": "test",
+      "source": "dummy"
+    },
+    {
+      "text": "akses jln ke kos gmn",
+      "intent": "tanya_lokasi",
+      "template_group_id": "grp_lok_akses",
+      "style": "slang",
+      "split": "test",
+      "source": "dummy"
+    },
+    {
+      "text": "Apakah tamu boleh menginap?",
+      "intent": "tanya_aturan",
+      "template_group_id": "grp_rule_tamu",
+      "style": "formal",
+      "split": "few_shot",
+      "source": "dummy"
+    },
+    {
+      "text": "Boleh bawa tamu ke kamar gak?",
+      "intent": "tanya_aturan",
+      "template_group_id": "grp_rule_tamu",
+      "style": "santai",
+      "split": "few_shot",
+      "source": "dummy"
+    },
+    {
+      "text": "tamu bole nginep ga?",
+      "intent": "tanya_aturan",
+      "template_group_id": "grp_rule_tamu",
+      "style": "slang",
+      "split": "few_shot",
+      "source": "dummy"
+    },
+    {
+      "text": "boleh bwa tamu ga",
+      "intent": "tanya_aturan",
+      "template_group_id": "grp_rule_tamu",
+      "style": "typo",
+      "split": "few_shot",
+      "source": "dummy"
+    },
+    {
+      "text": "Jam berapa gerbang kos ditutup?",
+      "intent": "tanya_aturan",
+      "template_group_id": "grp_rule_jam_malam",
+      "style": "formal",
+      "split": "few_shot",
+      "source": "dummy"
+    },
+    {
+      "text": "Ada jam malam gak?",
+      "intent": "tanya_aturan",
+      "template_group_id": "grp_rule_jam_malam",
+      "style": "santai",
+      "split": "few_shot",
+      "source": "dummy"
+    },
+    {
+      "text": "jam mlm nya jm brp?",
+      "intent": "tanya_aturan",
+      "template_group_id": "grp_rule_jam_malam",
+      "style": "slang",
+      "split": "few_shot",
+      "source": "dummy"
+    },
+    {
+      "text": "gerbang dttup jam brp",
+      "intent": "tanya_aturan",
+      "template_group_id": "grp_rule_jam_malam",
+      "style": "typo",
+      "split": "few_shot",
+      "source": "dummy"
+    },
+    {
+      "text": "Apakah boleh memasak di dalam kamar?",
+      "intent": "tanya_aturan",
+      "template_group_id": "grp_rule_memasak",
+      "style": "formal",
+      "split": "few_shot",
+      "source": "dummy"
+    },
+    {
+      "text": "Masak di kamar boleh gak?",
+      "intent": "tanya_aturan",
+      "template_group_id": "grp_rule_memasak",
+      "style": "santai",
+      "split": "few_shot",
+      "source": "dummy"
+    },
+    {
+      "text": "masak di kmr bole ga?",
+      "intent": "tanya_aturan",
+      "template_group_id": "grp_rule_memasak",
+      "style": "slang",
+      "split": "few_shot",
+      "source": "dummy"
+    },
+    {
+      "text": "boleh masak dkamar ga",
+      "intent": "tanya_aturan",
+      "template_group_id": "grp_rule_memasak",
+      "style": "typo",
+      "split": "few_shot",
+      "source": "dummy"
+    },
+    {
+      "text": "Apakah boleh membawa hewan peliharaan?",
+      "intent": "tanya_aturan",
+      "template_group_id": "grp_rule_hewan",
+      "style": "formal",
+      "split": "val",
+      "source": "dummy"
+    },
+    {
+      "text": "Bawa kucing ke kos boleh gak?",
+      "intent": "tanya_aturan",
+      "template_group_id": "grp_rule_hewan",
+      "style": "santai",
+      "split": "val",
+      "source": "dummy"
+    },
+    {
+      "text": "boleh bawa hwan ga?",
+      "intent": "tanya_aturan",
+      "template_group_id": "grp_rule_hewan",
+      "style": "slang",
+      "split": "val",
+      "source": "dummy"
+    },
+    {
+      "text": "bawa kucing bole ga",
+      "intent": "tanya_aturan",
+      "template_group_id": "grp_rule_hewan",
+      "style": "typo",
+      "split": "val",
+      "source": "dummy"
+    },
+    {
+      "text": "Kos ini khusus putra, putri, atau campur?",
+      "intent": "tanya_aturan",
+      "template_group_id": "grp_rule_gender",
+      "style": "formal",
+      "split": "test",
+      "source": "dummy"
+    },
+    {
+      "text": "Penghuninya cowok semua atau campur?",
+      "intent": "tanya_aturan",
+      "template_group_id": "grp_rule_gender",
+      "style": "santai",
+      "split": "test",
+      "source": "dummy"
+    },
+    {
+      "text": "kos nya putri apa campur?",
+      "intent": "tanya_aturan",
+      "template_group_id": "grp_rule_gender",
+      "style": "slang",
+      "split": "test",
+      "source": "dummy"
+    },
+    {
+      "text": "Minimal sewa berapa bulan?",
+      "intent": "tanya_aturan",
+      "template_group_id": "grp_rule_minimal",
+      "style": "formal",
+      "split": "test",
+      "source": "dummy"
+    },
+    {
+      "text": "Harus sewa minimal berapa lama?",
+      "intent": "tanya_aturan",
+      "template_group_id": "grp_rule_minimal",
+      "style": "santai",
+      "split": "test",
+      "source": "dummy"
+    },
+    {
+      "text": "minimal sewa brp bln",
+      "intent": "tanya_aturan",
+      "template_group_id": "grp_rule_minimal",
+      "style": "typo",
+      "split": "test",
+      "source": "dummy"
+    },
+    {
+      "text": "AC di kamar saya tidak dingin.",
+      "intent": "keluhan",
+      "template_group_id": "grp_kel_ac",
+      "style": "formal",
+      "split": "few_shot",
+      "source": "dummy"
+    },
+    {
+      "text": "AC saya rusak, tolong dicek.",
+      "intent": "keluhan",
+      "template_group_id": "grp_kel_ac",
+      "style": "santai",
+      "split": "few_shot",
+      "source": "dummy"
+    },
+    {
+      "text": "ac kmr aku gak dingin bgt",
+      "intent": "keluhan",
+      "template_group_id": "grp_kel_ac",
+      "style": "slang",
+      "split": "few_shot",
+      "source": "dummy"
+    },
+    {
+      "text": "AC kmar sya rusak mohon d cek",
+      "intent": "keluhan",
+      "template_group_id": "grp_kel_ac",
+      "style": "typo",
+      "split": "few_shot",
+      "source": "dummy"
+    },
+    {
+      "text": "WiFi di kos sangat lambat.",
+      "intent": "keluhan",
+      "template_group_id": "grp_kel_wifi",
+      "style": "formal",
+      "split": "few_shot",
+      "source": "dummy"
+    },
+    {
+      "text": "Internetnya sering putus.",
+      "intent": "keluhan",
+      "template_group_id": "grp_kel_wifi",
+      "style": "santai",
+      "split": "few_shot",
+      "source": "dummy"
+    },
+    {
+      "text": "wifi lemot parah",
+      "intent": "keluhan",
+      "template_group_id": "grp_kel_wifi",
+      "style": "slang",
+      "split": "few_shot",
+      "source": "dummy"
+    },
+    {
+      "text": "wifi nya sering putus nh",
+      "intent": "keluhan",
+      "template_group_id": "grp_kel_wifi",
+      "style": "typo",
+      "split": "few_shot",
+      "source": "dummy"
+    },
+    {
+      "text": "Ada kebocoran di kamar mandi.",
+      "intent": "keluhan",
+      "template_group_id": "grp_kel_bocor",
+      "style": "formal",
+      "split": "few_shot",
+      "source": "dummy"
+    },
+    {
+      "text": "Air menetes dari plafon kamar.",
+      "intent": "keluhan",
+      "template_group_id": "grp_kel_bocor",
+      "style": "santai",
+      "split": "few_shot",
+      "source": "dummy"
+    },
+    {
+      "text": "kmr mandi bocor nih",
+      "intent": "keluhan",
+      "template_group_id": "grp_kel_bocor",
+      "style": "slang",
+      "split": "few_shot",
+      "source": "dummy"
+    },
+    {
+      "text": "ada kebocoran di kmar mandi sya",
+      "intent": "keluhan",
+      "template_group_id": "grp_kel_bocor",
+      "style": "typo",
+      "split": "few_shot",
+      "source": "dummy"
+    },
+    {
+      "text": "Kamar saya belum dibersihkan.",
+      "intent": "keluhan",
+      "template_group_id": "grp_kel_kotor",
+      "style": "formal",
+      "split": "val",
+      "source": "dummy"
+    },
+    {
+      "text": "Area bersama kotor sekali.",
+      "intent": "keluhan",
+      "template_group_id": "grp_kel_kotor",
+      "style": "santai",
+      "split": "val",
+      "source": "dummy"
+    },
+    {
+      "text": "kmr aku blm d bersihin",
+      "intent": "keluhan",
+      "template_group_id": "grp_kel_kotor",
+      "style": "slang",
+      "split": "val",
+      "source": "dummy"
+    },
+    {
+      "text": "area bersma kotor bgt",
+      "intent": "keluhan",
+      "template_group_id": "grp_kel_kotor",
+      "style": "typo",
+      "split": "val",
+      "source": "dummy"
+    },
+    {
+      "text": "Penghuni sebelah berisik sampai malam.",
+      "intent": "keluhan",
+      "template_group_id": "grp_kel_berisik",
+      "style": "formal",
+      "split": "test",
+      "source": "dummy"
+    },
+    {
+      "text": "Suara musik dari kamar sebelah mengganggu.",
+      "intent": "keluhan",
+      "template_group_id": "grp_kel_berisik",
+      "style": "santai",
+      "split": "test",
+      "source": "dummy"
+    },
+    {
+      "text": "sebelah berisik bgt ga bisa tidur",
+      "intent": "keluhan",
+      "template_group_id": "grp_kel_berisik",
+      "style": "slang",
+      "split": "test",
+      "source": "dummy"
+    },
+    {
+      "text": "Kunci kamar saya hilang.",
+      "intent": "keluhan",
+      "template_group_id": "grp_kel_kunci",
+      "style": "formal",
+      "split": "test",
+      "source": "dummy"
+    },
+    {
+      "text": "Saya terkunci di luar kamar.",
+      "intent": "keluhan",
+      "template_group_id": "grp_kel_kunci",
+      "style": "santai",
+      "split": "test",
+      "source": "dummy"
+    },
+    {
+      "text": "kunci kmr ilang nih",
+      "intent": "keluhan",
+      "template_group_id": "grp_kel_kunci",
+      "style": "typo",
+      "split": "test",
+      "source": "dummy"
+    },
+    {
+      "text": "Halo, selamat siang.",
+      "intent": "sapaan_umum",
+      "template_group_id": "grp_sap_halo",
+      "style": "formal",
+      "split": "few_shot",
+      "source": "dummy"
+    },
+    {
+      "text": "Hai, apa kabar?",
+      "intent": "sapaan_umum",
+      "template_group_id": "grp_sap_halo",
+      "style": "santai",
+      "split": "few_shot",
+      "source": "dummy"
+    },
+    {
+      "text": "halo kak",
+      "intent": "sapaan_umum",
+      "template_group_id": "grp_sap_halo",
+      "style": "slang",
+      "split": "few_shot",
+      "source": "dummy"
+    },
+    {
+      "text": "hlo selamat siang",
+      "intent": "sapaan_umum",
+      "template_group_id": "grp_sap_halo",
+      "style": "typo",
+      "split": "few_shot",
+      "source": "dummy"
+    },
+    {
+      "text": "Permisi, saya mau bertanya.",
+      "intent": "sapaan_umum",
+      "template_group_id": "grp_sap_tanya",
+      "style": "formal",
+      "split": "few_shot",
+      "source": "dummy"
+    },
+    {
+      "text": "Selamat pagi, boleh tanya-tanya dulu?",
+      "intent": "sapaan_umum",
+      "template_group_id": "grp_sap_tanya",
+      "style": "santai",
+      "split": "few_shot",
+      "source": "dummy"
+    },
+    {
+      "text": "permisi mau tnya dong",
+      "intent": "sapaan_umum",
+      "template_group_id": "grp_sap_tanya",
+      "style": "slang",
+      "split": "few_shot",
+      "source": "dummy"
+    },
+    {
+      "text": "mau tanya tanya dlu boleh ga",
+      "intent": "sapaan_umum",
+      "template_group_id": "grp_sap_tanya",
+      "style": "typo",
+      "split": "few_shot",
+      "source": "dummy"
+    },
+    {
+      "text": "Terima kasih atas informasinya.",
+      "intent": "sapaan_umum",
+      "template_group_id": "grp_sap_terima_kasih",
+      "style": "formal",
+      "split": "few_shot",
+      "source": "dummy"
+    },
+    {
+      "text": "Makasih ya infonya.",
+      "intent": "sapaan_umum",
+      "template_group_id": "grp_sap_terima_kasih",
+      "style": "santai",
+      "split": "few_shot",
+      "source": "dummy"
+    },
+    {
+      "text": "makasih bgt kak",
+      "intent": "sapaan_umum",
+      "template_group_id": "grp_sap_terima_kasih",
+      "style": "slang",
+      "split": "few_shot",
+      "source": "dummy"
+    },
+    {
+      "text": "terima ksih infonya",
+      "intent": "sapaan_umum",
+      "template_group_id": "grp_sap_terima_kasih",
+      "style": "typo",
+      "split": "few_shot",
+      "source": "dummy"
+    },
+    {
+      "text": "Assalamualaikum, apakah ini admin kos?",
+      "intent": "sapaan_umum",
+      "template_group_id": "grp_sap_wa",
+      "style": "formal",
+      "split": "val",
+      "source": "dummy"
+    },
+    {
+      "text": "Selamat malam, ini dengan pengelola Kost Umik Susi?",
+      "intent": "sapaan_umum",
+      "template_group_id": "grp_sap_wa",
+      "style": "santai",
+      "split": "val",
+      "source": "dummy"
+    },
+    {
+      "text": "malam, ini admin nya ya?",
+      "intent": "sapaan_umum",
+      "template_group_id": "grp_sap_wa",
+      "style": "slang",
+      "split": "val",
+      "source": "dummy"
+    },
+    {
+      "text": "assalamualaikum ini admin kos ya",
+      "intent": "sapaan_umum",
+      "template_group_id": "grp_sap_wa",
+      "style": "typo",
+      "split": "val",
+      "source": "dummy"
+    },
+    {
+      "text": "Baik, terima kasih. Sampai jumpa.",
+      "intent": "sapaan_umum",
+      "template_group_id": "grp_sap_penutup",
+      "style": "formal",
+      "split": "test",
+      "source": "dummy"
+    },
+    {
+      "text": "Oke, cukup dulu ya. Makasih.",
+      "intent": "sapaan_umum",
+      "template_group_id": "grp_sap_penutup",
+      "style": "santai",
+      "split": "test",
+      "source": "dummy"
+    },
+    {
+      "text": "oke makasih ya kak smpai jumpa",
+      "intent": "sapaan_umum",
+      "template_group_id": "grp_sap_penutup",
+      "style": "slang",
+      "split": "test",
+      "source": "dummy"
+    },
+    {
+      "text": "Hai, semoga harimu menyenangkan.",
+      "intent": "sapaan_umum",
+      "template_group_id": "grp_sap_kabar",
+      "style": "formal",
+      "split": "test",
+      "source": "dummy"
+    },
+    {
+      "text": "Selamat pagi, sehat selalu ya.",
+      "intent": "sapaan_umum",
+      "template_group_id": "grp_sap_kabar",
+      "style": "santai",
+      "split": "test",
+      "source": "dummy"
+    },
+    {
+      "text": "pagi kak semoga sehat slalu",
+      "intent": "sapaan_umum",
+      "template_group_id": "grp_sap_kabar",
+      "style": "typo",
+      "split": "test",
+      "source": "dummy"
+    },
+    {
+      "text": "Bagaimana cara membuat nasi goreng?",
+      "intent": "di_luar_konteks",
+      "template_group_id": "grp_oot_resep",
+      "style": "formal",
+      "split": "few_shot",
+      "source": "dummy"
+    },
+    {
+      "text": "Resep sambal terasi yang enak gimana?",
+      "intent": "di_luar_konteks",
+      "template_group_id": "grp_oot_resep",
+      "style": "santai",
+      "split": "few_shot",
+      "source": "dummy"
+    },
+    {
+      "text": "resep nasgor dong",
+      "intent": "di_luar_konteks",
+      "template_group_id": "grp_oot_resep",
+      "style": "slang",
+      "split": "few_shot",
+      "source": "dummy"
+    },
+    {
+      "text": "cara bkin nasi goreng gmn",
+      "intent": "di_luar_konteks",
+      "template_group_id": "grp_oot_resep",
+      "style": "typo",
+      "split": "few_shot",
+      "source": "dummy"
+    },
+    {
+      "text": "Bagaimana cuaca besok di Surabaya?",
+      "intent": "di_luar_konteks",
+      "template_group_id": "grp_oot_cuaca",
+      "style": "formal",
+      "split": "few_shot",
+      "source": "dummy"
+    },
+    {
+      "text": "Apakah besok akan hujan?",
+      "intent": "di_luar_konteks",
+      "template_group_id": "grp_oot_cuaca",
+      "style": "santai",
+      "split": "few_shot",
+      "source": "dummy"
+    },
+    {
+      "text": "besok hujan ga?",
+      "intent": "di_luar_konteks",
+      "template_group_id": "grp_oot_cuaca",
+      "style": "slang",
+      "split": "few_shot",
+      "source": "dummy"
+    },
+    {
+      "text": "cuaca bsk di sby gmn",
+      "intent": "di_luar_konteks",
+      "template_group_id": "grp_oot_cuaca",
+      "style": "typo",
+      "split": "few_shot",
+      "source": "dummy"
+    },
+    {
+      "text": "Siapa presiden Indonesia sekarang?",
+      "intent": "di_luar_konteks",
+      "template_group_id": "grp_oot_politik",
+      "style": "formal",
+      "split": "val",
+      "source": "dummy"
+    },
+    {
+      "text": "Kapan pemilu berikutnya?",
+      "intent": "di_luar_konteks",
+      "template_group_id": "grp_oot_politik",
+      "style": "santai",
+      "split": "val",
+      "source": "dummy"
+    },
+    {
+      "text": "presiden kita skrg siapa?",
+      "intent": "di_luar_konteks",
+      "template_group_id": "grp_oot_politik",
+      "style": "slang",
+      "split": "val",
+      "source": "dummy"
+    },
+    {
+      "text": "pmlu berikutnya kpan",
+      "intent": "di_luar_konteks",
+      "template_group_id": "grp_oot_politik",
+      "style": "typo",
+      "split": "val",
+      "source": "dummy"
+    },
+    {
+      "text": "Tolong buatkan kode Python untuk sorting.",
+      "intent": "di_luar_konteks",
+      "template_group_id": "grp_oot_coding",
+      "style": "formal",
+      "split": "test",
+      "source": "dummy"
+    },
+    {
+      "text": "Bagaimana cara memperbaiki error JavaScript?",
+      "intent": "di_luar_konteks",
+      "template_group_id": "grp_oot_coding",
+      "style": "santai",
+      "split": "test",
+      "source": "dummy"
+    },
+    {
+      "text": "buatin kode python dong",
+      "intent": "di_luar_konteks",
+      "template_group_id": "grp_oot_coding",
+      "style": "slang",
+      "split": "test",
+      "source": "dummy"
+    },
+    {
+      "text": "cara fix eror js gmna",
+      "intent": "di_luar_konteks",
+      "template_group_id": "grp_oot_coding",
+      "style": "typo",
+      "split": "test",
+      "source": "dummy"
+    },
+    {
+      "text": "Berapa hasil dari 25 dikali 4?",
+      "intent": "di_luar_konteks",
+      "template_group_id": "grp_oot_matematika",
+      "style": "formal",
+      "split": "test",
+      "source": "dummy"
+    },
+    {
+      "text": "Tolong jelaskan rumus Pythagoras.",
+      "intent": "di_luar_konteks",
+      "template_group_id": "grp_oot_matematika",
+      "style": "santai",
+      "split": "test",
+      "source": "dummy"
+    },
+    {
+      "text": "25 kali 4 brp?",
+      "intent": "di_luar_konteks",
+      "template_group_id": "grp_oot_matematika",
+      "style": "slang",
+      "split": "test",
+      "source": "dummy"
+    },
+    {
+      "text": "rumus pithagoras apa",
+      "intent": "di_luar_konteks",
+      "template_group_id": "grp_oot_matematika",
+      "style": "typo",
+      "split": "test",
+      "source": "dummy"
+    },
+    {
+      "text": "Obat sakit kepala yang bagus apa?",
+      "intent": "di_luar_konteks",
+      "template_group_id": "grp_oot_kesehatan",
+      "style": "formal",
+      "split": "test",
+      "source": "dummy"
+    },
+    {
+      "text": "Bagaimana cara menurunkan demam?",
+      "intent": "di_luar_konteks",
+      "template_group_id": "grp_oot_kesehatan",
+      "style": "santai",
+      "split": "test",
+      "source": "dummy"
+    },
+    {
+      "text": "obat sakit kpala apa ya",
+      "intent": "di_luar_konteks",
+      "template_group_id": "grp_oot_kesehatan",
+      "style": "slang",
+      "split": "test",
+      "source": "dummy"
+    },
+    {
+      "text": "cara nurunin demam gmna",
+      "intent": "di_luar_konteks",
+      "template_group_id": "grp_oot_kesehatan",
+      "style": "typo",
+      "split": "test",
+      "source": "dummy"
+    },
+    {
+      "text": "Tempat wisata di Bali apa saja?",
+      "intent": "di_luar_konteks",
+      "template_group_id": "grp_oot_travel",
+      "style": "formal",
+      "split": "few_shot",
+      "source": "dummy"
+    },
+    {
+      "text": "Rekomendasi hotel di Jakarta dong.",
+      "intent": "di_luar_konteks",
+      "template_group_id": "grp_oot_travel",
+      "style": "santai",
+      "split": "few_shot",
+      "source": "dummy"
+    },
+    {
+      "text": "wisata di bali dmn aja",
+      "intent": "di_luar_konteks",
+      "template_group_id": "grp_oot_travel",
+      "style": "slang",
+      "split": "few_shot",
+      "source": "dummy"
+    },
+    {
+      "text": "rekomendasi htl di jakarta",
+      "intent": "di_luar_konteks",
+      "template_group_id": "grp_oot_travel",
+      "style": "typo",
+      "split": "few_shot",
+      "source": "dummy"
+    },
+    {
+      "text": "Siapa juara Liga Champions tahun lalu?",
+      "intent": "di_luar_konteks",
+      "template_group_id": "grp_oot_bola",
+      "style": "formal",
+      "split": "test",
+      "source": "dummy"
+    },
+    {
+      "text": "Klub bola favoritmu apa?",
+      "intent": "di_luar_konteks",
+      "template_group_id": "grp_oot_bola",
+      "style": "santai",
+      "split": "test",
+      "source": "dummy"
+    },
+    {
+      "text": "juara liga champions kmrn siapa",
+      "intent": "di_luar_konteks",
+      "template_group_id": "grp_oot_bola",
+      "style": "typo",
+      "split": "test",
+      "source": "dummy"
+    },
+    {
+      "text": "kos nya cewek semua atau campur?",
+      "intent": "tanya_aturan",
+      "split": "few_shot",
+      "source": "dummy",
+      "template_group_id": "grp_aturan_gender_fs",
+      "style": "slang"
+    },
+    {
+      "text": "kos ini khusus cewek apa campur?",
+      "intent": "tanya_aturan",
+      "split": "few_shot",
+      "source": "dummy",
+      "template_group_id": "grp_aturan_gender_fs",
+      "style": "typo"
+    },
+    {
+      "text": "minimal sewa brp bln?",
+      "intent": "tanya_aturan",
+      "split": "few_shot",
+      "source": "dummy",
+      "template_group_id": "grp_aturan_sewa_fs",
+      "style": "typo"
+    },
+    {
+      "text": "Apakah kos ini khusus perempuan?",
+      "intent": "tanya_aturan",
+      "split": "val",
+      "source": "dummy",
+      "template_group_id": "grp_aturan_gender_val",
+      "style": "formal"
+    },
+    {
+      "text": "kos nya putri semua atau campur?",
+      "intent": "tanya_aturan",
+      "split": "val",
+      "source": "dummy",
+      "template_group_id": "grp_aturan_gender_val",
+      "style": "santai"
+    },
+    {
+      "text": "minimal kontrak berapa bulan?",
+      "intent": "tanya_aturan",
+      "split": "val",
+      "source": "dummy",
+      "template_group_id": "grp_aturan_sewa_val",
+      "style": "formal"
+    },
+    {
+      "text": "Tolong jelaskan cara membuat API di Node.js.",
+      "intent": "di_luar_konteks",
+      "split": "few_shot",
+      "source": "dummy",
+      "template_group_id": "grp_ooc_teknologi_fs",
+      "style": "formal"
+    },
+    {
+      "text": "cara install library pandas gmn?",
+      "intent": "di_luar_konteks",
+      "split": "few_shot",
+      "source": "dummy",
+      "template_group_id": "grp_ooc_teknologi_fs",
+      "style": "slang"
+    },
+    {
+      "text": "minimal nyewa brp lama?",
+      "intent": "tanya_aturan",
+      "split": "val",
+      "source": "dummy",
+      "template_group_id": "grp_aturan_sewa_val",
+      "style": "typo"
+    },
+    {
+      "text": "Sewa minimal berapa bulan ya?",
+      "intent": "tanya_aturan",
+      "split": "few_shot",
+      "source": "dummy",
+      "template_group_id": "grp_aturan_sewa_fs",
+      "style": "formal"
+    },
+    {
+      "text": "Kalau sewa harus minimal berapa lama?",
+      "intent": "tanya_aturan",
+      "split": "few_shot",
+      "source": "dummy",
+      "template_group_id": "grp_aturan_sewa_fs",
+      "style": "formal"
+    }
+  ]
+}

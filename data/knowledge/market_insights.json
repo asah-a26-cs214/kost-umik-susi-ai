@@ -1,0 +1,43 @@
+{
+  "schema_version": "market-insights-v1",
+  "source_type": "curated_market_aggregates",
+  "is_dummy": false,
+  "updated_at": "2026-12-08",
+  "sources": [
+    "asah-capstone-kost/data/clean/market-analysis/bq1-price-by-area-segment.csv",
+    "asah-capstone-kost/data/clean/market-analysis/bq2-ac-price-gap.csv",
+    "asah-capstone-kost/data/clean/market-analysis/bq3-facility-prevalence.csv",
+    "asah-capstone-kost/data/clean/market-analysis/bq4-chatbot-intent-distribution.csv"
+  ],
+  "disclaimer": "Statistik berikut adalah ringkasan agregat data pasar kos Kota Surabaya sebagai referensi umum, bukan tarif resmi Kost Umik Susi.",
+  "insights": [
+    {
+      "id": "market-01",
+      "topic": "kisaran_harga_pasar_rungkut",
+      "title": "Kisaran Harga Pasar Kos di Kecamatan Rungkut, Surabaya",
+      "text": "Berdasarkan analisis agregat pasar kos Surabaya di Kecamatan Rungkut (887 iklan kos bersih), median harga pasar bulanan berkisar dari sekitar Rp750.000 untuk kamar Non-AC dengan kamar mandi luar, Rp800.000 untuk kamar Non-AC dengan kamar mandi dalam, hingga Rp1.450.000 (kuartil P25 Rp1.250.000 sampai P75 Rp1.600.000) untuk kamar ber-AC dengan kamar mandi dalam. Angka ini adalah referensi pasar umum di Rungkut, bukan tarif resmi Kost Umik Susi.",
+      "tags": ["harga pasar", "rungkut", "kisaran harga", "surabaya", "referensi"]
+    },
+    {
+      "id": "market-02",
+      "topic": "faktor_penentu_harga",
+      "title": "Faktor Utama yang Memengaruhi Harga Kos di Surabaya",
+      "text": "Faktor yang paling kuat memengaruhi harga sewa kos bulanan di Surabaya adalah ketersediaan AC. Di Kecamatan Rungkut, selisih median harga kamar ber-AC dibanding Non-AC mencapai sekitar +Rp450.000 (+60,0%) pada kamar mandi luar dan +Rp650.000 (+81,2%) pada kamar mandi dalam. Selain AC, faktor lain yang memengaruhi harga meliputi luas kamar (m2), ketersediaan kamar mandi dalam, parkir mobil, air panas (water heater), tahun bangunan, serta kecamatan dan jarak ke kampus terdekat.",
+      "tags": ["faktor harga", "ac", "luas kamar", "kamar mandi dalam", "parkir mobil", "air panas"]
+    },
+    {
+      "id": "market-03",
+      "topic": "fasilitas_umum_pasar",
+      "title": "Fasilitas yang Paling Umum Tersedia di Kos Surabaya",
+      "text": "Pada data pasar kos di Kecamatan Rungkut dan Surabaya secara umum, fasilitas yang paling sering tersedia adalah parkir motor (95,6% di Rungkut), kasur (90,9%), lemari (85,6%), dan Wi-Fi (77,8%). Fasilitas seperti AC, kamar mandi dalam, air panas, dan parkir mobil lebih jarang tersedia sehingga menjadi pembeda segmen harga.",
+      "tags": ["fasilitas umum", "parkir motor", "kasur", "lemari", "wifi", "pasar surabaya"]
+    },
+    {
+      "id": "market-04",
+      "topic": "wilayah_surabaya_dan_kampus",
+      "title": "Cakupan Wilayah dan Area Kampus Sekitar Surabaya",
+      "text": "Data pasar kos Surabaya mencakup 31 kecamatan di Kota Surabaya, dengan Kecamatan Rungkut dan kecamatan tetangga terdekatnya meliputi Gunung Anyar, Sukolilo, Tenggilis Mejoyo, Wonocolo, dan Wonokromo. Area kampus utama yang menjadi acuan kedekatan lokasi di Surabaya antara lain UPN Veteran, ITS, UBAYA, UINSA, UK Petra, UNAIR Kampus B, UNAIR Kampus C, dan UNESA Ketintang.",
+      "tags": ["wilayah", "kecamatan", "surabaya", "kampus", "rungkut", "sukolilo", "gunung anyar"]
+    }
+  ]
+}

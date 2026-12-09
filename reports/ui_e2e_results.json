@@ -1,0 +1,199 @@
+{
+  "base": "http://127.0.0.1:8000",
+  "results": [
+    {
+      "name": "desktop load",
+      "ok": true,
+      "detail": "20 kartu kamar"
+    },
+    {
+      "name": "desktop no horizontal overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no em dash in UI text",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "all controls have accessible names",
+      "ok": true,
+      "detail": "0 tanpa nama"
+    },
+    {
+      "name": "all form fields have labels",
+      "ok": true,
+      "detail": "0 tanpa label"
+    },
+    {
+      "name": "all controls show pointer cursor",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no duplicate IDs",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "document metadata and landmarks",
+      "ok": true,
+      "detail": "{\"lang\":\"id\",\"title\":\"Ruang Uji Internal | Kost Umik Susi\",\"h1\":1,\"header\":1,\"nav\":2,\"main\":1,\"footer\":1}"
+    },
+    {
+      "name": "open chat focuses message input",
+      "ok": true,
+      "detail": "chat-message"
+    },
+    {
+      "name": "health badge",
+      "ok": true,
+      "detail": "Layanan online"
+    },
+    {
+      "name": "filter tersedia",
+      "ok": true,
+      "detail": "12 kartu"
+    },
+    {
+      "name": "room to chat",
+      "ok": true,
+      "detail": "Halo, saya mau tanya kamar A1. Apa harganya dan fasilitasnya"
+    },
+    {
+      "name": "chat answer",
+      "ok": true,
+      "detail": "Halo! Kamar A1 saat ini tersedia dengan harga Rp1.500.000 dan sudah dilengkapi dengan fasi"
+    },
+    {
+      "name": "chat sources rendered",
+      "ok": true,
+      "detail": "6 sumber"
+    },
+    {
+      "name": "source dialog opens",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "source dialog closes with Escape",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chat reset starts a new session",
+      "ok": true,
+      "detail": "Halo, saya asisten Kost Umik Susi. Tanyakan harga, fasilitas, ketersediaan, loka"
+    },
+    {
+      "name": "price prediction",
+      "ok": true,
+      "detail": "Rp 1.276.237"
+    },
+    {
+      "name": "load room to simulator",
+      "ok": true,
+      "detail": "12"
+    },
+    {
+      "name": "intent classification",
+      "ok": true,
+      "detail": "INTENT TERPILIH  tanya_aturan  Kepercayaan 76% | local_tfidf | 2,75 ms  Prediksi"
+    },
+    {
+      "name": "intent compare three modes",
+      "ok": true,
+      "detail": "local_tfidf  tanya_aturan  76% | fallback  Prediksi model fallback lokal TF-IDF + Calibrated LinearS"
+    },
+    {
+      "name": "health detail",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "retrieval inspector",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "out-of-context batch",
+      "ok": true,
+      "detail": "10 dari 10 pertanyaan ditolak dengan benar.\n\nTombol \"Lihat respons\" membuka jawa"
+    },
+    {
+      "name": "out-of-context detail shows actual response",
+      "ok": true,
+      "detail": "Pertanyaan Bagaimana resep nasi goreng spesial yang enak? Intent di_luar_konteks Kepercayaan 97% Mod"
+    },
+    {
+      "name": "OOC detail screenshot",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "response dialog closes with Escape",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "timeout simulation",
+      "ok": true,
+      "detail": "Fallback: aktif  Saat ini ada 12 kamar tersedia dari total 20 kamar. 6 terisi da"
+    },
+    {
+      "name": "invalid input test",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop screenshot",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile load",
+      "ok": true,
+      "detail": "20 kartu"
+    },
+    {
+      "name": "mobile no horizontal overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile bottom nav visible",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile screenshot",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "320px no horizontal overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "keyboard focus visible",
+      "ok": true,
+      "detail": "{\"tag\":\"BUTTON\",\"outlineStyle\":\"solid\",\"outlineWidth\":\"2px\"}"
+    },
+    {
+      "name": "no console errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "expected 400 from invalid input test",
+      "ok": true,
+      "detail": "1 respons validasi"
+    }
+  ],
+  "consoleErrors": [],
+  "expectedNetworkErrors": [
+    "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+  ]
+}

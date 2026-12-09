@@ -1,0 +1,14 @@
+# Model, RAG, dan analisis. Install terpisah agar core service tetap ringan.
+pandas>=2.0.0
+pyarrow>=14.0.0
+matplotlib>=3.7.0
+numpy>=1.26.0
+scikit-learn>=1.4.0
+joblib>=1.3.0
+kmodes>=0.12.0
+faiss-cpu>=1.8.0
+rank-bm25>=0.2.2
+sentence-transformers>=3.0.0
+
+# Opsional untuk eksperimen tambahan. Tidak dipakai oleh pipeline utama:
+# xgboost, lightgbm, shap, chromadb.

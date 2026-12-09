@@ -1,0 +1,105 @@
+{
+  "source": "dummy",
+  "is_dummy": true,
+  "version": "1.0.0",
+  "updated_at": "2026-11-13",
+  "notes": "Aturan dummy untuk menguji chatbot. Ganti dengan aturan asli Kost Umik Susi.",
+  "items": [
+    {
+      "topic": "deposit",
+      "rule": "Deposit 1 bulan sewa, dikembalikan saat keluar sesuai ketentuan pengelola.",
+      "source": "dummy",
+      "updated_at": "2026-11-13"
+    },
+    {
+      "topic": "pembayaran",
+      "rule": "Sewa dibayar bulanan di awal bulan melalui transfer bank.",
+      "source": "dummy",
+      "updated_at": "2026-11-13"
+    },
+    {
+      "topic": "listrik",
+      "rule": "Listrik menggunakan token dan ditanggung penghuni.",
+      "source": "dummy",
+      "updated_at": "2026-11-13"
+    },
+    {
+      "topic": "air",
+      "rule": "Air termasuk dalam harga sewa.",
+      "source": "dummy",
+      "updated_at": "2026-11-13"
+    },
+    {
+      "topic": "tamu",
+      "rule": "Tamu boleh berkunjung pada siang hari dan tidak menginap.",
+      "source": "dummy",
+      "updated_at": "2026-11-13"
+    },
+    {
+      "topic": "jam_malam",
+      "rule": "Gerbang kos ditutup pukul 22.00.",
+      "source": "dummy",
+      "updated_at": "2026-11-13"
+    },
+    {
+      "topic": "parkir",
+      "rule": "Parkir motor tersedia; parkir mobil terbatas dan perlu konfirmasi.",
+      "source": "dummy",
+      "updated_at": "2026-11-13"
+    },
+    {
+      "topic": "dapur",
+      "rule": "Dapur bersama boleh digunakan untuk memasak.",
+      "source": "dummy",
+      "updated_at": "2026-11-13"
+    },
+    {
+      "topic": "laundry",
+      "rule": "Laundry tidak termasuk; ada layanan laundry di sekitar kos.",
+      "source": "dummy",
+      "updated_at": "2026-11-13"
+    },
+    {
+      "topic": "kebersihan",
+      "rule": "Area bersama dibersihkan 2 kali seminggu.",
+      "source": "dummy",
+      "updated_at": "2026-11-13"
+    },
+    {
+      "topic": "keamanan",
+      "rule": "CCTV tersedia di area bersama; tidak ada penjaga 24 jam.",
+      "source": "dummy",
+      "updated_at": "2026-11-13"
+    },
+    {
+      "topic": "minimal_sewa",
+      "rule": "Minimal sewa 1 bulan.",
+      "source": "dummy",
+      "updated_at": "2026-11-13"
+    },
+    {
+      "topic": "booking",
+      "rule": "Booking dikonfirmasi setelah pembayaran deposit melalui pengelola.",
+      "source": "dummy",
+      "updated_at": "2026-11-13"
+    },
+    {
+      "topic": "survei",
+      "rule": "Survei kamar dilakukan dengan janji temu melalui pengelola.",
+      "source": "dummy",
+      "updated_at": "2026-11-13"
+    },
+    {
+      "topic": "biaya_admin",
+      "rule": "Tidak ada biaya admin.",
+      "source": "dummy",
+      "updated_at": "2026-11-13"
+    },
+    {
+      "topic": "pemberitahuan_keluar",
+      "rule": "Pemberitahuan keluar minimal 30 hari sebelumnya.",
+      "source": "dummy",
+      "updated_at": "2026-11-13"
+    }
+  ]
+}

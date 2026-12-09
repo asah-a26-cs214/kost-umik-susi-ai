@@ -1,0 +1,922 @@
+{
+  "model_version": "intent-tfidf-linearsvc-v1",
+  "trained_at": "2026-11-14T10:24:39.336544+00:00",
+  "model_type": "TF-IDF + CalibratedClassifierCV(LinearSVC)",
+  "artifact": "ai/models/intent_fallback.joblib",
+  "classes": [
+    "tanya_harga",
+    "tanya_fasilitas",
+    "tanya_ketersediaan",
+    "tanya_lokasi",
+    "tanya_aturan",
+    "keluhan",
+    "sapaan_umum",
+    "di_luar_konteks"
+  ],
+  "train_rows": 139,
+  "val_rows": 36,
+  "test_rows": 57,
+  "dataset": {
+    "path": "data/dummy/intent_examples.json",
+    "version": "2.1.0",
+    "is_dummy": true,
+    "total_examples": 196,
+    "sha256": "ca783a5b9cc9cf883d89a280af251f2cb32e3ebfe8da445189c9d0ed7dcbd5d6"
+  },
+  "hyperparameters": {
+    "tfidf": {
+      "ngram_range": [
+        1,
+        2
+      ],
+      "sublinear_tf": true,
+      "lowercase": true,
+      "min_df": 1
+    },
+    "classifier": {
+      "type": "CalibratedClassifierCV",
+      "estimator": "LinearSVC",
+      "class_weight": "balanced",
+      "cv": 5,
+      "method": "sigmoid"
+    }
+  },
+  "test_metrics": {
+    "n": 57,
+    "accuracy": 0.736842,
+    "precision_macro": 0.7625,
+    "recall_macro": 0.775,
+    "f1_macro": 0.743612,
+    "f1_weighted": 0.73604,
+    "mean_confidence_correct": 0.602802,
+    "mean_confidence_incorrect": 0.46662,
+    "per_class": {
+      "tanya_harga": {
+        "precision": 0.6,
+        "recall": 0.5,
+        "f1": 0.545455,
+        "support": 6
+      },
+      "tanya_fasilitas": {
+        "precision": 0.6,
+        "recall": 1.0,
+        "f1": 0.75,
+        "support": 6
+      },
+      "tanya_ketersediaan": {
+        "precision": 0.5,
+        "recall": 0.666667,
+        "f1": 0.571429,
+        "support": 6
+      },
+      "tanya_lokasi": {
+        "precision": 1.0,
+        "recall": 0.833333,
+        "f1": 0.909091,
+        "support": 6
+      },
+      "tanya_aturan": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 6
+      },
+      "keluhan": {
+        "precision": 0.8,
+        "recall": 0.666667,
+        "f1": 0.727273,
+        "support": 6
+      },
+      "sapaan_umum": {
+        "precision": 0.6,
+        "recall": 1.0,
+        "f1": 0.75,
+        "support": 6
+      },
+      "di_luar_konteks": {
+        "precision": 1.0,
+        "recall": 0.533333,
+        "f1": 0.695652,
+        "support": 15
+      }
+    },
+    "confusion_matrix": {
+      "labels": [
+        "tanya_harga",
+        "tanya_fasilitas",
+        "tanya_ketersediaan",
+        "tanya_lokasi",
+        "tanya_aturan",
+        "keluhan",
+        "sapaan_umum",
+        "di_luar_konteks"
+      ],
+      "matrix": [
+        [
+          3,
+          2,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          6,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          5,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          6,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          4,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          6,
+          0
+        ],
+        [
+          2,
+          0,
+          1,
+          0,
+          0,
+          1,
+          3,
+          8
+        ]
+      ]
+    },
+    "predictions": [
+      {
+        "text": "Apakah ada biaya admin tambahan?",
+        "true": "tanya_harga",
+        "predicted": "tanya_fasilitas",
+        "confidence": 0.530989
+      },
+      {
+        "text": "Ada biaya admin gak ya?",
+        "true": "tanya_harga",
+        "predicted": "tanya_fasilitas",
+        "confidence": 0.430121
+      },
+      {
+        "text": "biaya adminnya brp",
+        "true": "tanya_harga",
+        "predicted": "tanya_harga",
+        "confidence": 0.503473
+      },
+      {
+        "text": "Apakah harga sewa masih bisa ditawar?",
+        "true": "tanya_harga",
+        "predicted": "tanya_harga",
+        "confidence": 0.440995
+      },
+      {
+        "text": "Bisa nego harga gak?",
+        "true": "tanya_harga",
+        "predicted": "tanya_harga",
+        "confidence": 0.506151
+      },
+      {
+        "text": "hrga msh bs nego ga",
+        "true": "tanya_harga",
+        "predicted": "tanya_ketersediaan",
+        "confidence": 0.63505
+      },
+      {
+        "text": "Apakah tersedia parkir motor?",
+        "true": "tanya_fasilitas",
+        "predicted": "tanya_fasilitas",
+        "confidence": 0.611712
+      },
+      {
+        "text": "Parkir motor ada tempatnya?",
+        "true": "tanya_fasilitas",
+        "predicted": "tanya_fasilitas",
+        "confidence": 0.674942
+      },
+      {
+        "text": "parkir motr ada ga",
+        "true": "tanya_fasilitas",
+        "predicted": "tanya_fasilitas",
+        "confidence": 0.749307
+      },
+      {
+        "text": "Apakah kamar dilengkapi TV dan kulkas?",
+        "true": "tanya_fasilitas",
+        "predicted": "tanya_fasilitas",
+        "confidence": 0.67089
+      },
+      {
+        "text": "Ada kamar yang ada TV sama kulkas?",
+        "true": "tanya_fasilitas",
+        "predicted": "tanya_fasilitas",
+        "confidence": 0.523793
+      },
+      {
+        "text": "kamar ada tv kulkas ga",
+        "true": "tanya_fasilitas",
+        "predicted": "tanya_fasilitas",
+        "confidence": 0.530617
+      },
+      {
+        "text": "Apakah kamar B2 masih kosong?",
+        "true": "tanya_ketersediaan",
+        "predicted": "tanya_ketersediaan",
+        "confidence": 0.675196
+      },
+      {
+        "text": "Kamar B2 statusnya tersedia gak?",
+        "true": "tanya_ketersediaan",
+        "predicted": "tanya_fasilitas",
+        "confidence": 0.519492
+      },
+      {
+        "text": "kamar b2 msh kosong ga",
+        "true": "tanya_ketersediaan",
+        "predicted": "tanya_ketersediaan",
+        "confidence": 0.811998
+      },
+      {
+        "text": "Apakah ada kamar untuk bulan depan?",
+        "true": "tanya_ketersediaan",
+        "predicted": "tanya_fasilitas",
+        "confidence": 0.479691
+      },
+      {
+        "text": "Kamar bulan depan masih ada?",
+        "true": "tanya_ketersediaan",
+        "predicted": "tanya_ketersediaan",
+        "confidence": 0.741509
+      },
+      {
+        "text": "bulan dpn ada kmr ga",
+        "true": "tanya_ketersediaan",
+        "predicted": "tanya_ketersediaan",
+        "confidence": 0.486611
+      },
+      {
+        "text": "Kos ini masuk kecamatan apa?",
+        "true": "tanya_lokasi",
+        "predicted": "tanya_lokasi",
+        "confidence": 0.341325
+      },
+      {
+        "text": "Lokasinya di kecamatan mana?",
+        "true": "tanya_lokasi",
+        "predicted": "tanya_lokasi",
+        "confidence": 0.356683
+      },
+      {
+        "text": "kos nya di kecamatan apa ya",
+        "true": "tanya_lokasi",
+        "predicted": "tanya_lokasi",
+        "confidence": 0.404711
+      },
+      {
+        "text": "Akses jalan ke kos mudah untuk motor?",
+        "true": "tanya_lokasi",
+        "predicted": "tanya_lokasi",
+        "confidence": 0.534608
+      },
+      {
+        "text": "Jalannya bisa dilalui mobil gak?",
+        "true": "tanya_lokasi",
+        "predicted": "tanya_ketersediaan",
+        "confidence": 0.425922
+      },
+      {
+        "text": "akses jln ke kos gmn",
+        "true": "tanya_lokasi",
+        "predicted": "tanya_lokasi",
+        "confidence": 0.445834
+      },
+      {
+        "text": "Kos ini khusus putra, putri, atau campur?",
+        "true": "tanya_aturan",
+        "predicted": "tanya_aturan",
+        "confidence": 0.816775
+      },
+      {
+        "text": "Penghuninya cowok semua atau campur?",
+        "true": "tanya_aturan",
+        "predicted": "tanya_aturan",
+        "confidence": 0.786136
+      },
+      {
+        "text": "kos nya putri apa campur?",
+        "true": "tanya_aturan",
+        "predicted": "tanya_aturan",
+        "confidence": 0.719522
+      },
+      {
+        "text": "Minimal sewa berapa bulan?",
+        "true": "tanya_aturan",
+        "predicted": "tanya_aturan",
+        "confidence": 0.784323
+      },
+      {
+        "text": "Harus sewa minimal berapa lama?",
+        "true": "tanya_aturan",
+        "predicted": "tanya_aturan",
+        "confidence": 0.80639
+      },
+      {
+        "text": "minimal sewa brp bln",
+        "true": "tanya_aturan",
+        "predicted": "tanya_aturan",
+        "confidence": 0.78996
+      },
+      {
+        "text": "Penghuni sebelah berisik sampai malam.",
+        "true": "keluhan",
+        "predicted": "sapaan_umum",
+        "confidence": 0.468557
+      },
+      {
+        "text": "Suara musik dari kamar sebelah mengganggu.",
+        "true": "keluhan",
+        "predicted": "keluhan",
+        "confidence": 0.377628
+      },
+      {
+        "text": "sebelah berisik bgt ga bisa tidur",
+        "true": "keluhan",
+        "predicted": "tanya_ketersediaan",
+        "confidence": 0.420161
+      },
+      {
+        "text": "Kunci kamar saya hilang.",
+        "true": "keluhan",
+        "predicted": "keluhan",
+        "confidence": 0.716817
+      },
+      {
+        "text": "Saya terkunci di luar kamar.",
+        "true": "keluhan",
+        "predicted": "keluhan",
+        "confidence": 0.668705
+      },
+      {
+        "text": "kunci kmr ilang nih",
+        "true": "keluhan",
+        "predicted": "keluhan",
+        "confidence": 0.489251
+      },
+      {
+        "text": "Baik, terima kasih. Sampai jumpa.",
+        "true": "sapaan_umum",
+        "predicted": "sapaan_umum",
+        "confidence": 0.725542
+      },
+      {
+        "text": "Oke, cukup dulu ya. Makasih.",
+        "true": "sapaan_umum",
+        "predicted": "sapaan_umum",
+        "confidence": 0.626791
+      },
+      {
+        "text": "oke makasih ya kak smpai jumpa",
+        "true": "sapaan_umum",
+        "predicted": "sapaan_umum",
+        "confidence": 0.739067
+      },
+      {
+        "text": "Hai, semoga harimu menyenangkan.",
+        "true": "sapaan_umum",
+        "predicted": "sapaan_umum",
+        "confidence": 0.587065
+      },
+      {
+        "text": "Selamat pagi, sehat selalu ya.",
+        "true": "sapaan_umum",
+        "predicted": "sapaan_umum",
+        "confidence": 0.690272
+      },
+      {
+        "text": "pagi kak semoga sehat slalu",
+        "true": "sapaan_umum",
+        "predicted": "sapaan_umum",
+        "confidence": 0.661656
+      },
+      {
+        "text": "Tolong buatkan kode Python untuk sorting.",
+        "true": "di_luar_konteks",
+        "predicted": "keluhan",
+        "confidence": 0.363083
+      },
+      {
+        "text": "Bagaimana cara memperbaiki error JavaScript?",
+        "true": "di_luar_konteks",
+        "predicted": "di_luar_konteks",
+        "confidence": 0.531284
+      },
+      {
+        "text": "buatin kode python dong",
+        "true": "di_luar_konteks",
+        "predicted": "di_luar_konteks",
+        "confidence": 0.501206
+      },
+      {
+        "text": "cara fix eror js gmna",
+        "true": "di_luar_konteks",
+        "predicted": "di_luar_konteks",
+        "confidence": 0.476538
+      },
+      {
+        "text": "Berapa hasil dari 25 dikali 4?",
+        "true": "di_luar_konteks",
+        "predicted": "tanya_harga",
+        "confidence": 0.44718
+      },
+      {
+        "text": "Tolong jelaskan rumus Pythagoras.",
+        "true": "di_luar_konteks",
+        "predicted": "di_luar_konteks",
+        "confidence": 0.529174
+      },
+      {
+        "text": "25 kali 4 brp?",
+        "true": "di_luar_konteks",
+        "predicted": "tanya_harga",
+        "confidence": 0.503473
+      },
+      {
+        "text": "rumus pithagoras apa",
+        "true": "di_luar_konteks",
+        "predicted": "sapaan_umum",
+        "confidence": 0.410445
+      },
+      {
+        "text": "Obat sakit kepala yang bagus apa?",
+        "true": "di_luar_konteks",
+        "predicted": "di_luar_konteks",
+        "confidence": 0.270548
+      },
+      {
+        "text": "Bagaimana cara menurunkan demam?",
+        "true": "di_luar_konteks",
+        "predicted": "di_luar_konteks",
+        "confidence": 0.531284
+      },
+      {
+        "text": "obat sakit kpala apa ya",
+        "true": "di_luar_konteks",
+        "predicted": "sapaan_umum",
+        "confidence": 0.509376
+      },
+      {
+        "text": "cara nurunin demam gmna",
+        "true": "di_luar_konteks",
+        "predicted": "tanya_ketersediaan",
+        "confidence": 0.445321
+      },
+      {
+        "text": "Siapa juara Liga Champions tahun lalu?",
+        "true": "di_luar_konteks",
+        "predicted": "di_luar_konteks",
+        "confidence": 0.740703
+      },
+      {
+        "text": "Klub bola favoritmu apa?",
+        "true": "di_luar_konteks",
+        "predicted": "sapaan_umum",
+        "confidence": 0.410445
+      },
+      {
+        "text": "juara liga champions kmrn siapa",
+        "true": "di_luar_konteks",
+        "predicted": "di_luar_konteks",
+        "confidence": 0.740703
+      }
+    ]
+  },
+  "validation_metrics": {
+    "n": 36,
+    "accuracy": 1.0,
+    "precision_macro": 1.0,
+    "recall_macro": 1.0,
+    "f1_macro": 1.0,
+    "f1_weighted": 1.0,
+    "mean_confidence_correct": 0.787271,
+    "mean_confidence_incorrect": null,
+    "per_class": {
+      "tanya_harga": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 4
+      },
+      "tanya_fasilitas": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 4
+      },
+      "tanya_ketersediaan": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 4
+      },
+      "tanya_lokasi": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 4
+      },
+      "tanya_aturan": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 8
+      },
+      "keluhan": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 4
+      },
+      "sapaan_umum": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 4
+      },
+      "di_luar_konteks": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 4
+      }
+    },
+    "confusion_matrix": {
+      "labels": [
+        "tanya_harga",
+        "tanya_fasilitas",
+        "tanya_ketersediaan",
+        "tanya_lokasi",
+        "tanya_aturan",
+        "keluhan",
+        "sapaan_umum",
+        "di_luar_konteks"
+      ],
+      "matrix": [
+        [
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          8,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4
+        ]
+      ]
+    },
+    "predictions": [
+      {
+        "text": "Apakah listrik sudah termasuk dalam harga sewa?",
+        "true": "tanya_harga",
+        "predicted": "tanya_harga",
+        "confidence": 0.840886
+      },
+      {
+        "text": "Listriknya sudah termasuk belum?",
+        "true": "tanya_harga",
+        "predicted": "tanya_harga",
+        "confidence": 0.783736
+      },
+      {
+        "text": "listrik udah include gak?",
+        "true": "tanya_harga",
+        "predicted": "tanya_harga",
+        "confidence": 0.710328
+      },
+      {
+        "text": "listrik termasuk dlm harga ga",
+        "true": "tanya_harga",
+        "predicted": "tanya_harga",
+        "confidence": 0.817189
+      },
+      {
+        "text": "Apakah ada dapur bersama yang bisa dipakai?",
+        "true": "tanya_fasilitas",
+        "predicted": "tanya_fasilitas",
+        "confidence": 0.820184
+      },
+      {
+        "text": "Dapur bersama nya ada?",
+        "true": "tanya_fasilitas",
+        "predicted": "tanya_fasilitas",
+        "confidence": 0.85666
+      },
+      {
+        "text": "dapur buat masak ada gak?",
+        "true": "tanya_fasilitas",
+        "predicted": "tanya_fasilitas",
+        "confidence": 0.792315
+      },
+      {
+        "text": "dapur bersmaa ada ga",
+        "true": "tanya_fasilitas",
+        "predicted": "tanya_fasilitas",
+        "confidence": 0.815805
+      },
+      {
+        "text": "Bisa survei kamar dulu sebelum menyewa?",
+        "true": "tanya_ketersediaan",
+        "predicted": "tanya_ketersediaan",
+        "confidence": 0.836472
+      },
+      {
+        "text": "Boleh lihat kamarnya dulu gak?",
+        "true": "tanya_ketersediaan",
+        "predicted": "tanya_ketersediaan",
+        "confidence": 0.690949
+      },
+      {
+        "text": "survei kmr bisa ga?",
+        "true": "tanya_ketersediaan",
+        "predicted": "tanya_ketersediaan",
+        "confidence": 0.795608
+      },
+      {
+        "text": "bisa surve kamar dulu?",
+        "true": "tanya_ketersediaan",
+        "predicted": "tanya_ketersediaan",
+        "confidence": 0.818089
+      },
+      {
+        "text": "Apakah ada link peta lokasi kos?",
+        "true": "tanya_lokasi",
+        "predicted": "tanya_lokasi",
+        "confidence": 0.80027
+      },
+      {
+        "text": "Bisa minta share location?",
+        "true": "tanya_lokasi",
+        "predicted": "tanya_lokasi",
+        "confidence": 0.702168
+      },
+      {
+        "text": "share lokasi nya dong",
+        "true": "tanya_lokasi",
+        "predicted": "tanya_lokasi",
+        "confidence": 0.713598
+      },
+      {
+        "text": "ada pta lokasi ga",
+        "true": "tanya_lokasi",
+        "predicted": "tanya_lokasi",
+        "confidence": 0.719689
+      },
+      {
+        "text": "Apakah boleh membawa hewan peliharaan?",
+        "true": "tanya_aturan",
+        "predicted": "tanya_aturan",
+        "confidence": 0.802396
+      },
+      {
+        "text": "Bawa kucing ke kos boleh gak?",
+        "true": "tanya_aturan",
+        "predicted": "tanya_aturan",
+        "confidence": 0.805827
+      },
+      {
+        "text": "boleh bawa hwan ga?",
+        "true": "tanya_aturan",
+        "predicted": "tanya_aturan",
+        "confidence": 0.837516
+      },
+      {
+        "text": "bawa kucing bole ga",
+        "true": "tanya_aturan",
+        "predicted": "tanya_aturan",
+        "confidence": 0.844349
+      },
+      {
+        "text": "Kamar saya belum dibersihkan.",
+        "true": "keluhan",
+        "predicted": "keluhan",
+        "confidence": 0.791693
+      },
+      {
+        "text": "Area bersama kotor sekali.",
+        "true": "keluhan",
+        "predicted": "keluhan",
+        "confidence": 0.716411
+      },
+      {
+        "text": "kmr aku blm d bersihin",
+        "true": "keluhan",
+        "predicted": "keluhan",
+        "confidence": 0.811024
+      },
+      {
+        "text": "area bersma kotor bgt",
+        "true": "keluhan",
+        "predicted": "keluhan",
+        "confidence": 0.7471
+      },
+      {
+        "text": "Assalamualaikum, apakah ini admin kos?",
+        "true": "sapaan_umum",
+        "predicted": "sapaan_umum",
+        "confidence": 0.832861
+      },
+      {
+        "text": "Selamat malam, ini dengan pengelola Kost Umik Susi?",
+        "true": "sapaan_umum",
+        "predicted": "sapaan_umum",
+        "confidence": 0.764875
+      },
+      {
+        "text": "malam, ini admin nya ya?",
+        "true": "sapaan_umum",
+        "predicted": "sapaan_umum",
+        "confidence": 0.792767
+      },
+      {
+        "text": "assalamualaikum ini admin kos ya",
+        "true": "sapaan_umum",
+        "predicted": "sapaan_umum",
+        "confidence": 0.836124
+      },
+      {
+        "text": "Siapa presiden Indonesia sekarang?",
+        "true": "di_luar_konteks",
+        "predicted": "di_luar_konteks",
+        "confidence": 0.811507
+      },
+      {
+        "text": "Kapan pemilu berikutnya?",
+        "true": "di_luar_konteks",
+        "predicted": "di_luar_konteks",
+        "confidence": 0.73719
+      },
+      {
+        "text": "presiden kita skrg siapa?",
+        "true": "di_luar_konteks",
+        "predicted": "di_luar_konteks",
+        "confidence": 0.814405
+      },
+      {
+        "text": "pmlu berikutnya kpan",
+        "true": "di_luar_konteks",
+        "predicted": "di_luar_konteks",
+        "confidence": 0.73719
+      },
+      {
+        "text": "Apakah kos ini khusus perempuan?",
+        "true": "tanya_aturan",
+        "predicted": "tanya_aturan",
+        "confidence": 0.736207
+      },
+      {
+        "text": "kos nya putri semua atau campur?",
+        "true": "tanya_aturan",
+        "predicted": "tanya_aturan",
+        "confidence": 0.821624
+      },
+      {
+        "text": "minimal kontrak berapa bulan?",
+        "true": "tanya_aturan",
+        "predicted": "tanya_aturan",
+        "confidence": 0.796713
+      },
+      {
+        "text": "minimal nyewa brp lama?",
+        "true": "tanya_aturan",
+        "predicted": "tanya_aturan",
+        "confidence": 0.790018
+      }
+    ]
+  },
+  "gemini_status": "not executed (no API key)",
+  "limitations": [
+    "Dataset intent masih dummy dan kecil.",
+    "Test set hanya 57 contoh dengan 6 contoh untuk sebagian besar kelas.",
+    "Gemini zero-shot dan few-shot tidak dievaluasi karena API key tidak tersedia.",
+    "TF-IDF lokal tidak memakai normalisasi slang khusus.",
+    "Hasil tidak boleh diklaim sebagai performa produksi atau performa Gemini."
+  ]
+}

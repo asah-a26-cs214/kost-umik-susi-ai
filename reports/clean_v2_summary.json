@@ -1,0 +1,64 @@
+{
+  "schema_version": "v2",
+  "raw_rows": 9501,
+  "clean_rows": 9501,
+  "raw_columns": 48,
+  "clean_columns": 177,
+  "unique_listing_ids": 9501,
+  "subdistricts": 32,
+  "cities": {
+    "Kota Surabaya": 9500,
+    "Kabupaten Sidoarjo": 1
+  },
+  "flag_out_of_scope": 1,
+  "is_kontrakan": 102,
+  "duplicate_title_rows": 16,
+  "duplicate_title_pairs": 8,
+  "duplicate_title_pairs_in_one_group": 8,
+  "exact_coord_multi_groups": 411,
+  "exact_coord_groups_in_one_property_group": 411,
+  "property_groups": 8585,
+  "rows_in_multi_property_group": 1663,
+  "coord_invalid": 23,
+  "coord_far": 12,
+  "size_m2_missing": 5,
+  "size_m2_parsed": 7,
+  "building_year_missing": 1309,
+  "kost_type_missing": 4782,
+  "kost_type_buckets": {
+    "unknown": 4782,
+    "other": 3505,
+    "standar": 459,
+    "executive": 326,
+    "vip": 249,
+    "premium": 94,
+    "non_ac": 75,
+    "ekonomi": 11
+  },
+  "electricity": {
+    "tidak_diketahui": 4681,
+    "termasuk": 3238,
+    "tidak": 1582
+  },
+  "electricity_sources": {
+    "none": 4681,
+    "facilities_price": 3132,
+    "description": 732,
+    "facilities_price+text": 625,
+    "price_remark": 331
+  },
+  "price_min": 125000,
+  "price_median": 1000000.0,
+  "price_max": 19000000,
+  "flag_price_out_of_range": 0,
+  "flag_price_per_m2_extreme": 28,
+  "flag_price_title_mismatch": 424,
+  "flag_price_any": 451,
+  "facility_total_vs_raw": 9501,
+  "output_sha256": "c47523851d412c96c9a1c1accf31fc740bf0914fae6538db85b15e6b9fe174a7",
+  "outputs": {
+    "csv": "/Users/revzly/Desktop/dev/project/asah-capstone/data/kos_surabaya_clean_v2.csv",
+    "parquet": "/Users/revzly/Desktop/dev/project/asah-capstone/data/kos_surabaya_clean_v2.parquet",
+    "dictionary": "/Users/revzly/Desktop/dev/project/asah-capstone/reports/data_dictionary.csv"
+  }
+}

@@ -1,0 +1,178 @@
+column,dtype,role,source,description
+schema_version,str,metadata,derived,Versi schema dataset.
+listing_id,int64,id,raw,ID unik listing Mamikos.
+url,str,id,raw,"URL listing; identifier, bukan fitur."
+room_title,str,audit,raw,"Judul listing; dipakai untuk grouping, bukan fitur."
+city,str,filter,raw,Kota hasil normalisasi.
+subdistrict_raw,str,audit,raw,Kecamatan asli sebelum normalisasi.
+subdistrict,str,feature,raw,Kecamatan ternormalisasi (MJS -> Tenggilis Mejoyo).
+subdistrict_imputed,bool,audit,derived,True jika subdistrict diubah dari nilai asli.
+property_category,str,filter,derived,"kos atau kontrakan; filter-only, bukan fitur default."
+is_kontrakan,bool,filter,derived,True jika listing adalah kontrakan.
+flag_out_of_scope,bool,filter,derived,True jika city bukan Kota Surabaya (mis. Waru/Sidoarjo).
+latitude,float64,feature,raw,Latitude valid; NaN jika koordinat invalid.
+longitude,float64,feature,raw,Longitude valid; NaN jika koordinat invalid.
+latitude_raw,float64,audit,raw,Latitude asli sebelum validasi.
+longitude_raw,float64,audit,raw,Longitude asli sebelum validasi.
+flag_coord_invalid,bool,filter,derived,True jika koordinat di luar bbox Surabaya atau >15.7 km dari median kecamatan.
+coord_invalid_reason,object,audit,derived,"missing, outside_bbox, far_from_subdistrict, atau kosong."
+flag_coord_far_from_subdistrict,bool,filter,derived,True jika 8-15.7 km dari median kecamatan; koordinat dipertahankan.
+coord_dist_to_subdistrict_km,float64,audit,derived,Jarak haversine ke median koordinat kecamatan (km).
+dist_city_center_km,float64,feature,derived,"Jarak haversine ke Tugu Pahlawan (-7.2458, 112.7378) km."
+dist_nearest_campus_km,float64,feature,derived,Jarak haversine ke kampus terdekat (km).
+nearest_campus,object,feature,derived,Label kampus terdekat.
+gender,int64,audit,raw,Kode gender mentah.
+gender_label,str,feature,raw,"putra, putri, atau campur."
+kost_type,str,audit,raw,Tipe kamar mentah (409 nilai unik).
+kost_type_bucket,str,feature,derived,"Bucket: non_ac, ekonomi, standar, executive, vip, premium, other, unknown."
+kost_type_missing,bool,feature,derived,True jika kost_type kosong.
+size_raw,str,audit,raw,Ukuran mentah dari listing.
+size_length,float64,feature,derived,Panjang (m) dari size_raw atau raw.
+size_width,float64,feature,derived,Lebar (m) dari size_raw atau raw.
+size_m2,float64,feature,derived,Luas m2; NaN jika tidak bisa diparse. Tidak diimputasi di sini.
+size_m2_source,str,audit,derived,"raw, parsed_size_raw, atau missing."
+size_parse_status,str,audit,derived,"Status parser: raw, parsed_size_raw, parsed_size_raw_range, parsed_size_raw_area, missing, unparsed."
+size_m2_missing,bool,feature,derived,True jika size_m2 kosong.
+flag_size_invalid,bool,filter,derived,True jika size_m2 tidak bisa diparse.
+flag_size_outlier,bool,filter,derived,"True jika luas <4 atau >100 m2, atau dimensi >20 m."
+available_room,int64,leakage,raw,"Jumlah kamar tersedia; status, bukan driver harga."
+building_year,float64,feature,raw,Tahun bangun valid; NaN jika 0/tidak masuk akal.
+building_year_missing,bool,feature,derived,True jika building_year kosong/invalid.
+building_age,float64,feature,derived,CURRENT_YEAR - building_year.
+price_monthly,int64,target,raw,Target: harga bulanan IDR.
+price_monthly_source,str,leakage,raw,monthly atau hasil konversi periode lain.
+price_yearly,int64,leakage,raw,Harga tahunan; leakage.
+price_quarterly,int64,leakage,raw,Harga triwulanan; leakage.
+price_weekly,int64,leakage,raw,Harga mingguan; leakage.
+price_daily,int64,leakage,raw,Harga harian; leakage.
+price_semiannual,int64,leakage,raw,Harga 6 bulan; leakage.
+price_title_time,str,leakage,raw,Teks harga di judul; leakage.
+title_price,int64,leakage,derived,Harga hasil parse price_title_time; leakage.
+title_price_unit,str,leakage,derived,"Satuan harga judul: bulan, hari, 6 bulan."
+price_remark,str,leakage,raw,Catatan harga; leakage/teks.
+price_tag,str,leakage,raw,Tag harga (murah/eksklusif); leakage.
+price_per_m2,float64,leakage,derived,price_monthly / size_m2; leakage.
+offers_yearly,bool,leakage,derived,True jika price_yearly tersedia; leakage.
+offers_quarterly,bool,leakage,derived,True jika price_quarterly tersedia; leakage.
+offers_weekly,bool,leakage,derived,True jika price_weekly tersedia; leakage.
+offers_daily,bool,leakage,derived,True jika price_daily tersedia; leakage.
+offers_semiannual,bool,leakage,derived,True jika price_semiannual tersedia; leakage.
+flag_price_out_of_range,bool,filter,derived,True jika price_monthly <100rb atau >50jt (SCRAPPING.md).
+flag_price_per_m2_extreme,bool,filter,derived,True jika price_per_m2 <15rb atau >400rb.
+flag_price_title_mismatch,bool,filter,derived,True jika title_price beda >1% dan >50rb dari harga periode yang sesuai.
+flag_price_any,bool,filter,derived,Gabungan flag harga.
+electricity_included,str,feature_optional,derived,"termasuk, tidak, atau tidak_diketahui; gabungan facilities_price + teks."
+electricity_source,str,audit,derived,"facilities_price, price_remark, description, kombinasi, atau none."
+electricity_evidence,str,audit,derived,Cuplikan teks yang mendasari label listrik.
+facilities_room,str,audit,raw,Fasilitas kamar mentah.
+facilities_bath,str,audit,raw,Fasilitas kamar mandi mentah.
+facilities_share,str,audit,raw,Fasilitas bersama mentah.
+facilities_park,str,audit,raw,Fasilitas parkir mentah.
+facilities_near,str,audit,raw,Fasilitas sekitar mentah.
+facilities_price,str,audit,raw,Info listrik terstruktur dari Mamikos.
+facilities_all,str,audit,raw,Fasilitas unik non-near.
+facility_total,int64,feature,raw,Jumlah kemunculan fasilitas non-near (duplikat lintas kategori dihitung).
+facility_unique_count,int64,feature,derived,Jumlah fasilitas unik non-near (facilities_all).
+facility_feature_count,int64,feature,derived,Jumlah flag fac_* non-near yang bernilai 1.
+near_facility_count,int64,feature,derived,Jumlah flag fac_near_* yang bernilai 1.
+facility_count,int64,feature,derived,facility_feature_count + near_facility_count (termasuk near).
+has_paid_facility,bool,feature_optional,derived,Proxy teks: price_remark menyebut biaya/bayar/tambahan/deposit; audit-only.
+near_info_available,bool,audit,derived,True jika facilities_near tidak kosong.
+fac_bath_air_panas,bool,feature,derived,One-hot fasilitas bath air panas.
+fac_bath_bak_mandi,bool,feature,derived,One-hot fasilitas bath bak mandi.
+fac_bath_bathtub,bool,feature,derived,One-hot fasilitas bath bathtub.
+fac_bath_ember_mandi,bool,feature,derived,One-hot fasilitas bath ember mandi.
+fac_bath_k_mandi_dalam,bool,feature,derived,One-hot fasilitas bath k mandi dalam.
+fac_bath_k_mandi_luar,bool,feature,derived,One-hot fasilitas bath k mandi luar.
+fac_bath_kloset_duduk,bool,feature,derived,One-hot fasilitas bath kloset duduk.
+fac_bath_kloset_jongkok,bool,feature,derived,One-hot fasilitas bath kloset jongkok.
+fac_bath_shower,bool,feature,derived,One-hot fasilitas bath shower.
+fac_bath_wastafel,bool,feature,derived,One-hot fasilitas bath wastafel.
+fac_near_apotek_klinik,bool,feature,derived,One-hot fasilitas near apotek klinik.
+fac_near_atm_bank,bool,feature,derived,One-hot fasilitas near atm bank.
+fac_near_halte_bus_pos_ojek,bool,feature,derived,One-hot fasilitas near halte bus pos ojek.
+fac_near_kampus_sekolah,bool,feature,derived,One-hot fasilitas near kampus sekolah.
+fac_near_masjid,bool,feature,derived,One-hot fasilitas near masjid.
+fac_near_mini_market_warung_kelontong,bool,feature,derived,One-hot fasilitas near mini market warung kelontong.
+fac_near_pusat_belanja_mall,bool,feature,derived,One-hot fasilitas near pusat belanja mall.
+fac_near_warung_makan_rumah_makan,bool,feature,derived,One-hot fasilitas near warung makan rumah makan.
+fac_park_parkir_mobil,bool,feature,derived,One-hot fasilitas park parkir mobil.
+fac_park_parkir_motor,bool,feature,derived,One-hot fasilitas park parkir motor.
+fac_park_parkir_sepeda,bool,feature,derived,One-hot fasilitas park parkir sepeda.
+fac_room_ac,bool,feature,derived,One-hot fasilitas room ac.
+fac_room_bantal,bool,feature,derived,One-hot fasilitas room bantal.
+fac_room_cermin,bool,feature,derived,One-hot fasilitas room cermin.
+fac_room_cleaning_service,bool,feature,derived,One-hot fasilitas room cleaning service.
+fac_room_dapur_pribadi,bool,feature,derived,One-hot fasilitas room dapur pribadi.
+fac_room_dispenser,bool,feature,derived,One-hot fasilitas room dispenser.
+fac_room_guling,bool,feature,derived,One-hot fasilitas room guling.
+fac_room_jendela,bool,feature,derived,One-hot fasilitas room jendela.
+fac_room_kasur,bool,feature,derived,One-hot fasilitas room kasur.
+fac_room_kipas_angin,bool,feature,derived,One-hot fasilitas room kipas angin.
+fac_room_kulkas,bool,feature,derived,One-hot fasilitas room kulkas.
+fac_room_kursi,bool,feature,derived,One-hot fasilitas room kursi.
+fac_room_lemari_storage,bool,feature,derived,One-hot fasilitas room lemari storage.
+fac_room_meja,bool,feature,derived,One-hot fasilitas room meja.
+fac_room_meja_makan,bool,feature,derived,One-hot fasilitas room meja makan.
+fac_room_meja_rias,bool,feature,derived,One-hot fasilitas room meja rias.
+fac_room_microwave,bool,feature,derived,One-hot fasilitas room microwave.
+fac_room_sofa,bool,feature,derived,One-hot fasilitas room sofa.
+fac_room_tv,bool,feature,derived,One-hot fasilitas room tv.
+fac_room_ventilasi,bool,feature,derived,One-hot fasilitas room ventilasi.
+fac_room_wastafel,bool,feature,derived,One-hot fasilitas room wastafel.
+fac_room_water_heater,bool,feature,derived,One-hot fasilitas room water heater.
+fac_room_wifi,bool,feature,derived,One-hot fasilitas room wifi.
+fac_share_air_jernih,bool,feature,derived,One-hot fasilitas share air jernih.
+fac_share_balcon,bool,feature,derived,One-hot fasilitas share balcon.
+fac_share_bebas_banjir,bool,feature,derived,One-hot fasilitas share bebas banjir.
+fac_share_cctv,bool,feature,derived,One-hot fasilitas share cctv.
+fac_share_dapur,bool,feature,derived,One-hot fasilitas share dapur.
+fac_share_dispenser,bool,feature,derived,One-hot fasilitas share dispenser.
+fac_share_duplikat_gerbang_kos,bool,feature,derived,One-hot fasilitas share duplikat gerbang kos.
+fac_share_gazebo,bool,feature,derived,One-hot fasilitas share gazebo.
+fac_share_joglo,bool,feature,derived,One-hot fasilitas share joglo.
+fac_share_jual_makanan,bool,feature,derived,One-hot fasilitas share jual makanan.
+fac_share_k_mandi_luar,bool,feature,derived,One-hot fasilitas share k mandi luar.
+fac_share_kartu_akses_masuk,bool,feature,derived,One-hot fasilitas share kartu akses masuk.
+fac_share_kompor,bool,feature,derived,One-hot fasilitas share kompor.
+fac_share_kulkas,bool,feature,derived,One-hot fasilitas share kulkas.
+fac_share_kunci_gerbang,bool,feature,derived,One-hot fasilitas share kunci gerbang.
+fac_share_laundry,bool,feature,derived,One-hot fasilitas share laundry.
+fac_share_locker,bool,feature,derived,One-hot fasilitas share locker.
+fac_share_meja_umum,bool,feature,derived,One-hot fasilitas share meja umum.
+fac_share_mesin_cuci,bool,feature,derived,One-hot fasilitas share mesin cuci.
+fac_share_mushola,bool,feature,derived,One-hot fasilitas share mushola.
+fac_share_pengurus_kos,bool,feature,derived,One-hot fasilitas share pengurus kos.
+fac_share_penjaga_kos,bool,feature,derived,One-hot fasilitas share penjaga kos.
+fac_share_r_cuci,bool,feature,derived,One-hot fasilitas share r cuci.
+fac_share_r_jemur,bool,feature,derived,One-hot fasilitas share r jemur.
+fac_share_r_keluarga,bool,feature,derived,One-hot fasilitas share r keluarga.
+fac_share_r_makan,bool,feature,derived,One-hot fasilitas share r makan.
+fac_share_r_santai,bool,feature,derived,One-hot fasilitas share r santai.
+fac_share_r_tamu,bool,feature,derived,One-hot fasilitas share r tamu.
+fac_share_rice_cooker,bool,feature,derived,One-hot fasilitas share rice cooker.
+fac_share_rooftop,bool,feature,derived,One-hot fasilitas share rooftop.
+fac_share_taman,bool,feature,derived,One-hot fasilitas share taman.
+fac_share_tv,bool,feature,derived,One-hot fasilitas share tv.
+fac_share_wifi,bool,feature,derived,One-hot fasilitas share wifi.
+has_ac,bool,feature,derived,True jika ada AC.
+has_private_bathroom,bool,feature,derived,True jika ada kamar mandi dalam.
+has_wifi,bool,feature,derived,True jika ada WiFi kamar atau bersama.
+has_hot_water,bool,feature,derived,True jika ada water heater atau air panas.
+has_car_parking,bool,feature,derived,True jika ada parkir mobil.
+is_furnished,bool,feature,derived,True jika ada kasur DAN lemari/storage.
+booking_type,str,leakage,raw,Tipe booking; metadata.
+is_booking,bool,leakage,raw,Platform flag; leakage.
+is_mamirooms,bool,leakage,raw,Platform flag; leakage.
+goldplus_status,str,leakage,raw,Platform flag; leakage.
+level_name,str,leakage,raw,Platform flag; leakage.
+rating,float64,leakage,raw,Popularitas; leakage.
+review_count,int64,leakage,raw,Popularitas; leakage.
+view_count,float64,leakage,raw,Popularitas; leakage.
+love_count,int64,leakage,raw,Popularitas; leakage.
+scraped_at,str,metadata,raw,Waktu scraping; metadata.
+parse_status,str,audit,raw,Status parsing raw; audit.
+coord_group_exact,object,audit,derived,Grup koordinat exact; untuk split.
+coord_group_100m,object,audit,derived,Grup koordinat rounded 4 desimal (~11 m); untuk split.
+title_group,str,audit,derived,Grup judul ternormalisasi; untuk split.
+property_group,str,split,derived,Union coord exact + coord ~11m + judul ternormalisasi; pakai untuk GroupKFold.

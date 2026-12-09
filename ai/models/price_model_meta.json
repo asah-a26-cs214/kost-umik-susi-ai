@@ -1,0 +1,833 @@
+{
+  "model_version": "price-ensemble-v2",
+  "trained_at": "2026-12-09T14:59:27.664224+00:00",
+  "started_at": "2026-12-09T14:57:21.255308+00:00",
+  "target": "price_monthly",
+  "target_transform": "log1p",
+  "inverse_transform": "expm1",
+  "feature_schema_version": "price-features-v2",
+  "features": [
+    "size_m2",
+    "building_year",
+    "building_age",
+    "facility_total",
+    "facility_feature_count",
+    "near_facility_count",
+    "dist_city_center_km",
+    "dist_nearest_campus_km",
+    "coord_dist_to_subdistrict_km",
+    "latitude",
+    "longitude",
+    "subdistrict",
+    "gender_label",
+    "kost_type_bucket",
+    "nearest_campus",
+    "electricity_included",
+    "size_m2_missing",
+    "building_year_missing",
+    "kost_type_missing",
+    "has_ac",
+    "has_private_bathroom",
+    "has_wifi",
+    "has_hot_water",
+    "has_car_parking",
+    "is_furnished",
+    "fac_bath_air_panas",
+    "fac_bath_bak_mandi",
+    "fac_bath_bathtub",
+    "fac_bath_ember_mandi",
+    "fac_bath_k_mandi_dalam",
+    "fac_bath_k_mandi_luar",
+    "fac_bath_kloset_duduk",
+    "fac_bath_kloset_jongkok",
+    "fac_bath_shower",
+    "fac_bath_wastafel",
+    "fac_near_apotek_klinik",
+    "fac_near_atm_bank",
+    "fac_near_halte_bus_pos_ojek",
+    "fac_near_kampus_sekolah",
+    "fac_near_masjid",
+    "fac_near_mini_market_warung_kelontong",
+    "fac_near_pusat_belanja_mall",
+    "fac_near_warung_makan_rumah_makan",
+    "fac_park_parkir_mobil",
+    "fac_park_parkir_motor",
+    "fac_park_parkir_sepeda",
+    "fac_room_ac",
+    "fac_room_bantal",
+    "fac_room_cermin",
+    "fac_room_cleaning_service",
+    "fac_room_dapur_pribadi",
+    "fac_room_dispenser",
+    "fac_room_guling",
+    "fac_room_jendela",
+    "fac_room_kasur",
+    "fac_room_kipas_angin",
+    "fac_room_kulkas",
+    "fac_room_kursi",
+    "fac_room_lemari_storage",
+    "fac_room_meja",
+    "fac_room_meja_makan",
+    "fac_room_meja_rias",
+    "fac_room_microwave",
+    "fac_room_sofa",
+    "fac_room_tv",
+    "fac_room_ventilasi",
+    "fac_room_wastafel",
+    "fac_room_water_heater",
+    "fac_room_wifi",
+    "fac_share_air_jernih",
+    "fac_share_balcon",
+    "fac_share_bebas_banjir",
+    "fac_share_cctv",
+    "fac_share_dapur",
+    "fac_share_dispenser",
+    "fac_share_duplikat_gerbang_kos",
+    "fac_share_gazebo",
+    "fac_share_joglo",
+    "fac_share_jual_makanan",
+    "fac_share_k_mandi_luar",
+    "fac_share_kartu_akses_masuk",
+    "fac_share_kompor",
+    "fac_share_kulkas",
+    "fac_share_kunci_gerbang",
+    "fac_share_laundry",
+    "fac_share_locker",
+    "fac_share_meja_umum",
+    "fac_share_mesin_cuci",
+    "fac_share_mushola",
+    "fac_share_pengurus_kos",
+    "fac_share_penjaga_kos",
+    "fac_share_r_cuci",
+    "fac_share_r_jemur",
+    "fac_share_r_keluarga",
+    "fac_share_r_makan",
+    "fac_share_r_santai",
+    "fac_share_r_tamu",
+    "fac_share_rice_cooker",
+    "fac_share_rooftop",
+    "fac_share_taman",
+    "fac_share_tv",
+    "fac_share_wifi"
+  ],
+  "feature_count": 102,
+  "dataset": {
+    "path": "data/kos_surabaya_clean_v2.parquet",
+    "rows_total": 9501,
+    "rows_filtered": 9371,
+    "groups_filtered": 8462,
+    "building_year_missing": 1296,
+    "size_m2_missing": 0
+  },
+  "split": {
+    "strategy": "GroupShuffleSplit by property_group",
+    "test_fraction": 0.2,
+    "random_state": 42,
+    "train_rows": 7478,
+    "train_groups": 6769,
+    "test_rows": 1893,
+    "test_groups": 1693,
+    "group_overlap": 0,
+    "cv": "GroupKFold(n_splits=5) on property_group"
+  },
+  "selection_rule": "Model dengan CV RMSE log terendah pada 5-fold GroupKFold train-val. Holdout test tidak dipakai untuk seleksi atau tuning.",
+  "models": [
+    {
+      "name": "Baseline median",
+      "estimator": "DummyRegressor",
+      "cv_rmse_log": 0.481117,
+      "default_cv_rmse_log": 0.481117,
+      "best_params": {
+        "strategy": "median"
+      },
+      "fit_seconds": 0.14,
+      "holdout": {
+        "n": 1893,
+        "r2": -0.093718,
+        "mae": 429719.910724,
+        "rmse": 584874.297311,
+        "mape_pct": 39.617281,
+        "median_ae": 350000.0,
+        "rmse_log": 0.47272,
+        "r2_log": -0.013243
+      }
+    },
+    {
+      "name": "Ridge",
+      "estimator": "Ridge",
+      "cv_rmse_log": 0.27892,
+      "default_cv_rmse_log": 0.27892,
+      "best_params": {
+        "alpha": 1.0
+      },
+      "fit_seconds": 1.694,
+      "holdout": {
+        "n": 1893,
+        "r2": 0.69149,
+        "mae": 194621.445415,
+        "rmse": 310630.951581,
+        "mape_pct": 17.707453,
+        "median_ae": 130046.189536,
+        "rmse_log": 0.23259,
+        "r2_log": 0.754705
+      }
+    },
+    {
+      "name": "RandomForest",
+      "estimator": "RandomForestRegressor",
+      "cv_rmse_log": 0.239205,
+      "default_cv_rmse_log": 0.239205,
+      "best_params": {
+        "max_depth": null,
+        "max_features": "sqrt",
+        "min_samples_leaf": 1
+      },
+      "fit_seconds": 5.522,
+      "holdout": {
+        "n": 1893,
+        "r2": 0.719339,
+        "mae": 181813.74135,
+        "rmse": 296278.760395,
+        "mape_pct": 16.563202,
+        "median_ae": 118691.661997,
+        "rmse_log": 0.22058,
+        "r2_log": 0.779385
+      }
+    },
+    {
+      "name": "HistGradientBoosting",
+      "estimator": "HistGradientBoostingRegressor",
+      "cv_rmse_log": 0.23292,
+      "default_cv_rmse_log": 0.236574,
+      "best_params": {
+        "l2_regularization": 1.0,
+        "learning_rate": 0.05,
+        "max_leaf_nodes": 15
+      },
+      "fit_seconds": 17.05,
+      "holdout": {
+        "n": 1893,
+        "r2": 0.742388,
+        "mae": 177321.998933,
+        "rmse": 283852.563391,
+        "mape_pct": 16.154737,
+        "median_ae": 115624.029592,
+        "rmse_log": 0.216614,
+        "r2_log": 0.787246
+      }
+    },
+    {
+      "name": "VotingEnsemble",
+      "estimator": "VotingRegressor",
+      "cv_rmse_log": 0.231726,
+      "default_cv_rmse_log": 0.231726,
+      "best_params": {
+        "weights": [
+          3,
+          2,
+          2,
+          1
+        ],
+        "estimators": [
+          "hgb1",
+          "hgb2",
+          "et",
+          "rf"
+        ]
+      },
+      "fit_seconds": 41.929,
+      "holdout": {
+        "n": 1893,
+        "r2": 0.744798,
+        "mae": 175093.63314,
+        "rmse": 282521.73896,
+        "mape_pct": 15.955972,
+        "median_ae": 114968.801599,
+        "rmse_log": 0.214188,
+        "r2_log": 0.791985
+      }
+    }
+  ],
+  "best_model": {
+    "name": "VotingEnsemble",
+    "estimator": "VotingRegressor",
+    "params": {
+      "weights": [
+        3,
+        2,
+        2,
+        1
+      ],
+      "estimators": [
+        "hgb1",
+        "hgb2",
+        "et",
+        "rf"
+      ]
+    },
+    "cv_rmse_log": 0.231726,
+    "holdout": {
+      "n": 1893,
+      "r2": 0.744798,
+      "mae": 175093.63314,
+      "rmse": 282521.73896,
+      "mape_pct": 15.955972,
+      "median_ae": 114968.801599,
+      "rmse_log": 0.214188,
+      "r2_log": 0.791985
+    }
+  },
+  "prediction_interval": {
+    "method": "residual quantile holdout test",
+    "p10_residual": -231230.11220351933,
+    "p90_residual": 275419.22419232497,
+    "coverage_pct": 79.92604331748548
+  },
+  "permutation_importance": [
+    {
+      "feature": "has_ac",
+      "importance_mean": 0.14748836370964521,
+      "importance_std": 0.0008709716589547422
+    },
+    {
+      "feature": "fac_room_ac",
+      "importance_mean": 0.011803974853266314,
+      "importance_std": 0.0006017371479457764
+    },
+    {
+      "feature": "size_m2",
+      "importance_mean": 0.007645825703007166,
+      "importance_std": 0.0005181858357681293
+    },
+    {
+      "feature": "fac_bath_k_mandi_luar",
+      "importance_mean": 0.007055647380033114,
+      "importance_std": 0.0006589697338317852
+    },
+    {
+      "feature": "has_hot_water",
+      "importance_mean": 0.006799090280288152,
+      "importance_std": 0.0007261464633962941
+    },
+    {
+      "feature": "dist_nearest_campus_km",
+      "importance_mean": 0.00581130635947925,
+      "importance_std": 0.0004515354159591258
+    },
+    {
+      "feature": "has_car_parking",
+      "importance_mean": 0.005543566568820861,
+      "importance_std": 0.001011974000764643
+    },
+    {
+      "feature": "has_private_bathroom",
+      "importance_mean": 0.005409519643873299,
+      "importance_std": 0.0004767172115367748
+    },
+    {
+      "feature": "fac_bath_shower",
+      "importance_mean": 0.004163323183295246,
+      "importance_std": 0.0007127006920110267
+    },
+    {
+      "feature": "electricity_included",
+      "importance_mean": 0.003982744439776383,
+      "importance_std": 9.845691792931267e-05
+    },
+    {
+      "feature": "building_year",
+      "importance_mean": 0.003249999234164108,
+      "importance_std": 0.0002953220481985352
+    },
+    {
+      "feature": "gender_label",
+      "importance_mean": 0.0031544619861385015,
+      "importance_std": 0.00031014546434062336
+    },
+    {
+      "feature": "fac_bath_kloset_jongkok",
+      "importance_mean": 0.00287559575892866,
+      "importance_std": 0.00031936275345605044
+    },
+    {
+      "feature": "fac_room_tv",
+      "importance_mean": 0.0026176092334088594,
+      "importance_std": 0.0005115083692135437
+    },
+    {
+      "feature": "latitude",
+      "importance_mean": 0.002078260524827976,
+      "importance_std": 0.0003689551930012306
+    },
+    {
+      "feature": "dist_city_center_km",
+      "importance_mean": 0.0020276765323085644,
+      "importance_std": 0.00023302970556712257
+    },
+    {
+      "feature": "fac_room_kipas_angin",
+      "importance_mean": 0.0017506615273490123,
+      "importance_std": 0.00019983040781080332
+    },
+    {
+      "feature": "fac_share_k_mandi_luar",
+      "importance_mean": 0.0016268645527021213,
+      "importance_std": 0.00020927021125041238
+    },
+    {
+      "feature": "subdistrict",
+      "importance_mean": 0.0014094438822658262,
+      "importance_std": 0.0002932461080767093
+    },
+    {
+      "feature": "fac_bath_kloset_duduk",
+      "importance_mean": 0.0013775453812906642,
+      "importance_std": 0.0001943069074722397
+    },
+    {
+      "feature": "kost_type_bucket",
+      "importance_mean": 0.001354244400154044,
+      "importance_std": 0.0004717267484356182
+    },
+    {
+      "feature": "longitude",
+      "importance_mean": 0.0012739275801730194,
+      "importance_std": 0.0004124224824665433
+    },
+    {
+      "feature": "fac_room_kursi",
+      "importance_mean": 0.0010846342772793949,
+      "importance_std": 0.00031783972942972625
+    },
+    {
+      "feature": "fac_bath_bak_mandi",
+      "importance_mean": 0.0010457135831021442,
+      "importance_std": 5.167869026499384e-05
+    },
+    {
+      "feature": "fac_share_r_tamu",
+      "importance_mean": 0.001043596496630328,
+      "importance_std": 0.0004371305620673165
+    },
+    {
+      "feature": "fac_bath_ember_mandi",
+      "importance_mean": 0.0009430515692718244,
+      "importance_std": 0.00025380627474889955
+    },
+    {
+      "feature": "fac_share_dispenser",
+      "importance_mean": 0.0008851225514668881,
+      "importance_std": 7.96095942328563e-05
+    },
+    {
+      "feature": "building_age",
+      "importance_mean": 0.0007425180162304682,
+      "importance_std": 0.00019435179515511
+    },
+    {
+      "feature": "nearest_campus",
+      "importance_mean": 0.0006124610102182885,
+      "importance_std": 0.00012817690665318666
+    },
+    {
+      "feature": "coord_dist_to_subdistrict_km",
+      "importance_mean": 0.0006039394334593958,
+      "importance_std": 0.00022027034860085682
+    },
+    {
+      "feature": "fac_room_cermin",
+      "importance_mean": 0.0005654807238920367,
+      "importance_std": 0.00017202844484331077
+    },
+    {
+      "feature": "fac_share_r_keluarga",
+      "importance_mean": 0.0005541805254912399,
+      "importance_std": 0.0003030873508697724
+    },
+    {
+      "feature": "has_wifi",
+      "importance_mean": 0.0005242549341642477,
+      "importance_std": 9.970317967981816e-05
+    },
+    {
+      "feature": "fac_share_kulkas",
+      "importance_mean": 0.000517920444013581,
+      "importance_std": 0.00017766473216984812
+    },
+    {
+      "feature": "fac_share_r_jemur",
+      "importance_mean": 0.0005117965332693819,
+      "importance_std": 5.7006566828858125e-05
+    },
+    {
+      "feature": "fac_room_meja",
+      "importance_mean": 0.0005038084877952246,
+      "importance_std": 0.0001791562688499125
+    },
+    {
+      "feature": "fac_park_parkir_motor",
+      "importance_mean": 0.0004515979272421422,
+      "importance_std": 1.6353545609592873e-05
+    },
+    {
+      "feature": "fac_room_kasur",
+      "importance_mean": 0.0004357759247155442,
+      "importance_std": 0.00011306065260298912
+    },
+    {
+      "feature": "fac_bath_wastafel",
+      "importance_mean": 0.00040837436417043294,
+      "importance_std": 0.0003858520641115478
+    },
+    {
+      "feature": "fac_share_cctv",
+      "importance_mean": 0.00038711812328014644,
+      "importance_std": 0.00023666789393591615
+    },
+    {
+      "feature": "fac_room_cleaning_service",
+      "importance_mean": 0.00036480830574926276,
+      "importance_std": 4.947091392156514e-05
+    },
+    {
+      "feature": "fac_bath_air_panas",
+      "importance_mean": 0.0003589334716933105,
+      "importance_std": 0.00024897624723534606
+    },
+    {
+      "feature": "fac_park_parkir_sepeda",
+      "importance_mean": 0.0003529327094955366,
+      "importance_std": 5.078619224523917e-05
+    },
+    {
+      "feature": "fac_room_bantal",
+      "importance_mean": 0.0003431503879334867,
+      "importance_std": 0.0001364494272060602
+    },
+    {
+      "feature": "fac_bath_k_mandi_dalam",
+      "importance_mean": 0.00033346621291750295,
+      "importance_std": 0.0002002483930393328
+    },
+    {
+      "feature": "fac_share_pengurus_kos",
+      "importance_mean": 0.0003317073704860359,
+      "importance_std": 0.0002648547934141049
+    },
+    {
+      "feature": "fac_share_duplikat_gerbang_kos",
+      "importance_mean": 0.000280077468282199,
+      "importance_std": 6.526722050537178e-05
+    },
+    {
+      "feature": "fac_share_r_cuci",
+      "importance_mean": 0.00026548000988407816,
+      "importance_std": 7.64366487445678e-05
+    },
+    {
+      "feature": "fac_room_guling",
+      "importance_mean": 0.00024426256924594175,
+      "importance_std": 1.9503392084163262e-05
+    },
+    {
+      "feature": "facility_total",
+      "importance_mean": 0.0002435263032149008,
+      "importance_std": 8.252358129310956e-05
+    },
+    {
+      "feature": "fac_room_kulkas",
+      "importance_mean": 0.0002206795207033522,
+      "importance_std": 5.89325048165423e-06
+    },
+    {
+      "feature": "fac_room_dapur_pribadi",
+      "importance_mean": 0.0001997268629018075,
+      "importance_std": 0.00014504437248030432
+    },
+    {
+      "feature": "fac_room_wastafel",
+      "importance_mean": 0.00016675074626075018,
+      "importance_std": 0.0001420375586433849
+    },
+    {
+      "feature": "fac_share_laundry",
+      "importance_mean": 0.00014736977533826487,
+      "importance_std": 3.410976759585415e-05
+    },
+    {
+      "feature": "fac_share_r_makan",
+      "importance_mean": 0.00012275635805566085,
+      "importance_std": 0.00013867280151397867
+    },
+    {
+      "feature": "fac_share_bebas_banjir",
+      "importance_mean": 0.00011656407695896191,
+      "importance_std": 1.1960606436479896e-05
+    },
+    {
+      "feature": "fac_room_meja_rias",
+      "importance_mean": 0.00011089757280346076,
+      "importance_std": 4.754001154800188e-05
+    },
+    {
+      "feature": "kost_type_missing",
+      "importance_mean": 0.00010166740714491011,
+      "importance_std": 4.5471174363447365e-05
+    },
+    {
+      "feature": "fac_share_air_jernih",
+      "importance_mean": 0.00010069750954993147,
+      "importance_std": 2.4175605400000697e-05
+    },
+    {
+      "feature": "fac_near_pusat_belanja_mall",
+      "importance_mean": 0.00010041709721660592,
+      "importance_std": 5.062368105330521e-05
+    },
+    {
+      "feature": "fac_share_tv",
+      "importance_mean": 9.123143335176831e-05,
+      "importance_std": 0.00013033013457752662
+    },
+    {
+      "feature": "fac_share_dapur",
+      "importance_mean": 8.120204025621747e-05,
+      "importance_std": 0.0001766348972045006
+    },
+    {
+      "feature": "building_year_missing",
+      "importance_mean": 7.421060181042605e-05,
+      "importance_std": 4.232271419144643e-05
+    },
+    {
+      "feature": "fac_share_penjaga_kos",
+      "importance_mean": 7.351260873625365e-05,
+      "importance_std": 3.50934688780285e-05
+    },
+    {
+      "feature": "fac_share_kompor",
+      "importance_mean": 4.832218908961313e-05,
+      "importance_std": 3.2522699693671916e-05
+    },
+    {
+      "feature": "fac_near_apotek_klinik",
+      "importance_mean": 4.374434183164929e-05,
+      "importance_std": 2.753791280415645e-05
+    },
+    {
+      "feature": "fac_near_masjid",
+      "importance_mean": 4.318310034126527e-05,
+      "importance_std": 3.924575903658314e-05
+    },
+    {
+      "feature": "fac_room_meja_makan",
+      "importance_mean": 3.9719060698911735e-05,
+      "importance_std": 2.8267560203935936e-05
+    },
+    {
+      "feature": "fac_room_lemari_storage",
+      "importance_mean": 3.55575091800601e-05,
+      "importance_std": 0.00011149271801392835
+    },
+    {
+      "feature": "fac_room_water_heater",
+      "importance_mean": 3.0651174400283164e-05,
+      "importance_std": 3.188040900939929e-05
+    },
+    {
+      "feature": "fac_room_microwave",
+      "importance_mean": 3.0346672671442237e-05,
+      "importance_std": 3.943297461364059e-05
+    },
+    {
+      "feature": "fac_share_wifi",
+      "importance_mean": 2.723126321968472e-05,
+      "importance_std": 2.0851008202431597e-05
+    },
+    {
+      "feature": "fac_share_jual_makanan",
+      "importance_mean": 2.4993602258688297e-05,
+      "importance_std": 3.489624457805556e-05
+    },
+    {
+      "feature": "fac_share_mushola",
+      "importance_mean": 2.161772198433498e-05,
+      "importance_std": 6.991259280928777e-05
+    },
+    {
+      "feature": "near_facility_count",
+      "importance_mean": 1.9085197542456633e-05,
+      "importance_std": 4.516570000249202e-05
+    },
+    {
+      "feature": "fac_near_warung_makan_rumah_makan",
+      "importance_mean": 1.759079111744259e-05,
+      "importance_std": 1.0023794365507589e-05
+    },
+    {
+      "feature": "fac_near_halte_bus_pos_ojek",
+      "importance_mean": 1.554820062341089e-05,
+      "importance_std": 1.6154720855711584e-05
+    },
+    {
+      "feature": "fac_near_kampus_sekolah",
+      "importance_mean": 1.2335002586183474e-05,
+      "importance_std": 1.3004578879414614e-05
+    },
+    {
+      "feature": "fac_room_sofa",
+      "importance_mean": 1.122863010005748e-05,
+      "importance_std": 2.8917244108734438e-05
+    },
+    {
+      "feature": "fac_room_dispenser",
+      "importance_mean": 9.796339538672058e-06,
+      "importance_std": 1.0521304654538882e-05
+    },
+    {
+      "feature": "fac_share_kunci_gerbang",
+      "importance_mean": 7.553094879653166e-06,
+      "importance_std": 1.0756352775985704e-05
+    },
+    {
+      "feature": "fac_bath_bathtub",
+      "importance_mean": 1.9459869962934473e-06,
+      "importance_std": 4.0191408164691335e-06
+    },
+    {
+      "feature": "fac_share_mesin_cuci",
+      "importance_mean": 1.510675588622945e-06,
+      "importance_std": 3.833626928393523e-05
+    },
+    {
+      "feature": "fac_share_rice_cooker",
+      "importance_mean": 8.11577779600651e-07,
+      "importance_std": 2.8265213621580275e-05
+    },
+    {
+      "feature": "size_m2_missing",
+      "importance_mean": 2.7755575615628914e-17,
+      "importance_std": 2.2662332591841973e-17
+    },
+    {
+      "feature": "fac_room_wifi",
+      "importance_mean": 1.850371707708594e-17,
+      "importance_std": 5.233641528945917e-17
+    },
+    {
+      "feature": "fac_share_locker",
+      "importance_mean": -3.1173913972818803e-06,
+      "importance_std": 8.574744386598913e-06
+    },
+    {
+      "feature": "fac_room_jendela",
+      "importance_mean": -3.3601956096473984e-06,
+      "importance_std": 0.00014514529059478297
+    },
+    {
+      "feature": "fac_near_mini_market_warung_kelontong",
+      "importance_mean": -6.05381578195711e-06,
+      "importance_std": 3.396962218771175e-05
+    },
+    {
+      "feature": "fac_share_rooftop",
+      "importance_mean": -8.056039954074112e-06,
+      "importance_std": 3.825518202125643e-05
+    },
+    {
+      "feature": "fac_share_gazebo",
+      "importance_mean": -1.0612800195153316e-05,
+      "importance_std": 1.8266233601646044e-05
+    },
+    {
+      "feature": "fac_near_atm_bank",
+      "importance_mean": -1.3696371761897272e-05,
+      "importance_std": 9.201671970046693e-06
+    },
+    {
+      "feature": "fac_room_ventilasi",
+      "importance_mean": -3.274401780089161e-05,
+      "importance_std": 6.77749715750431e-05
+    },
+    {
+      "feature": "fac_share_balcon",
+      "importance_mean": -5.0898896163257636e-05,
+      "importance_std": 1.922884967502491e-05
+    },
+    {
+      "feature": "fac_share_kartu_akses_masuk",
+      "importance_mean": -6.360762279465175e-05,
+      "importance_std": 1.4409908763760822e-05
+    },
+    {
+      "feature": "fac_share_meja_umum",
+      "importance_mean": -6.530727093604731e-05,
+      "importance_std": 2.7784916898476432e-05
+    },
+    {
+      "feature": "fac_share_taman",
+      "importance_mean": -6.631540196190093e-05,
+      "importance_std": 8.603078312090756e-05
+    },
+    {
+      "feature": "fac_share_joglo",
+      "importance_mean": -8.483859479901008e-05,
+      "importance_std": 1.4184581958574792e-05
+    },
+    {
+      "feature": "is_furnished",
+      "importance_mean": -8.798011160783085e-05,
+      "importance_std": 0.00010777723058780422
+    },
+    {
+      "feature": "fac_share_r_santai",
+      "importance_mean": -0.00012871205626070284,
+      "importance_std": 0.00010388123262535453
+    },
+    {
+      "feature": "fac_park_parkir_mobil",
+      "importance_mean": -0.00014137947811812546,
+      "importance_std": 0.0001913328203505009
+    },
+    {
+      "feature": "facility_feature_count",
+      "importance_mean": -0.00018396408437550601,
+      "importance_std": 0.00019470774504208528
+    }
+  ],
+  "random_split_comparison": {
+    "protocol": "random row split 80/20, bukan group split, hanya pembanding",
+    "random_state": 42,
+    "n": 1875,
+    "r2": 0.657892,
+    "mae": 189522.50092,
+    "rmse": 358299.419029,
+    "mape_pct": 16.913754,
+    "median_ae": 114887.25967
+  },
+  "umkm_summary": {
+    "rows": 20,
+    "min_prediction": 730700,
+    "max_prediction": 1632791,
+    "position_counts": {
+      "di bawah estimasi pasar": 15,
+      "sesuai estimasi pasar": 5
+    },
+    "note": "Harga aktual 20 kamar adalah dummy, bukan data resmi UMKM."
+  },
+  "disclaimer": "Estimasi harga pasar berbasis listing Mamikos Surabaya. Ini bukan harga resmi Kost Umik Susi dan bukan jaminan harga sewa.",
+  "artifacts": {
+    "model": "ai/models/price_model.joblib",
+    "meta": "ai/models/price_model_meta.json",
+    "umkm_csv": "reports/umkm_20_rooms_price_predictions.csv",
+    "report": "reports/price_prediction.md"
+  },
+  "limitations": [
+    "Harga listing pasar tidak seragam dan dapat memuat biaya tersembunyi.",
+    "building_year hilang pada sebagian baris dan diimputasi median per fold.",
+    "Group split mengurangi building leakage, bukan jaminan generalisasi wilayah baru.",
+    "20 kamar UMKM masih dummy dan berada di satu lokasi.",
+    "Interval P10-P90 adalah interval residual, bukan interval kepercayaan formal.",
+    "Model hanya memprediksi harga bulanan."
+  ]
+}

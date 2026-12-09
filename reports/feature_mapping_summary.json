@@ -1,0 +1,56 @@
+{
+  "feature_schema_version": "price-features-v2",
+  "market_dataset": "data/kos_surabaya_clean_v2.parquet",
+  "market_rows_total": 9501,
+  "market_rows_training": 9371,
+  "price_feature_count": 102,
+  "price_numeric_features": 11,
+  "price_categorical_features": 5,
+  "price_boolean_features": 86,
+  "clustering_feature_count": 12,
+  "leakage_columns_checked": 37,
+  "market_transformed_dim": 150,
+  "umkm_rows": 20,
+  "umkm_transformed_dim": 150,
+  "umkm_columns_identical": true,
+  "umkm_room_codes": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "A6",
+    "A7",
+    "A8",
+    "B1",
+    "B2",
+    "B3",
+    "B4",
+    "B5",
+    "B6",
+    "B7",
+    "B8",
+    "B9",
+    "B10",
+    "B11",
+    "B12"
+  ],
+  "umkm_price_range": [
+    450000,
+    1500000
+  ],
+  "umkm_status_counts": {
+    "tersedia": 12,
+    "terisi": 6,
+    "belum_terkonfirmasi": 2
+  },
+  "umkm_missing_values": {
+    "building_year": 20,
+    "building_age": 20
+  },
+  "umkm_has_ac_count": 4,
+  "umkm_private_bathroom_count": 5,
+  "umkm_nearest_campus": "UBAYA",
+  "umkm_dist_city_center_km": 8.4442,
+  "umkm_dist_nearest_campus_km": 0.4167
+}

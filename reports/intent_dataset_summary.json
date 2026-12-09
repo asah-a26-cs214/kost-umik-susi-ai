@@ -1,0 +1,142 @@
+{
+  "dataset_version": "2.1.0",
+  "updated_at": "2026-11-14",
+  "is_dummy": true,
+  "total_examples": 196,
+  "total_groups": 55,
+  "class_counts": {
+    "tanya_harga": 22,
+    "tanya_fasilitas": 22,
+    "tanya_ketersediaan": 22,
+    "tanya_lokasi": 22,
+    "tanya_aturan": 31,
+    "keluhan": 22,
+    "sapaan_umum": 22,
+    "di_luar_konteks": 33
+  },
+  "split_counts": {
+    "few_shot": 103,
+    "val": 36,
+    "test": 57
+  },
+  "class_split_counts": {
+    "tanya_harga": {
+      "few_shot": 12,
+      "val": 4,
+      "test": 6
+    },
+    "tanya_fasilitas": {
+      "few_shot": 12,
+      "val": 4,
+      "test": 6
+    },
+    "tanya_ketersediaan": {
+      "few_shot": 12,
+      "val": 4,
+      "test": 6
+    },
+    "tanya_lokasi": {
+      "few_shot": 12,
+      "val": 4,
+      "test": 6
+    },
+    "tanya_aturan": {
+      "few_shot": 17,
+      "val": 8,
+      "test": 6
+    },
+    "keluhan": {
+      "few_shot": 12,
+      "val": 4,
+      "test": 6
+    },
+    "sapaan_umum": {
+      "few_shot": 12,
+      "val": 4,
+      "test": 6
+    },
+    "di_luar_konteks": {
+      "few_shot": 14,
+      "val": 4,
+      "test": 15
+    }
+  },
+  "style_counts": {
+    "formal": 55,
+    "santai": 51,
+    "slang": 44,
+    "typo": 46
+  },
+  "class_style_counts": {
+    "tanya_harga": {
+      "formal": 6,
+      "santai": 6,
+      "slang": 5,
+      "typo": 5
+    },
+    "tanya_fasilitas": {
+      "formal": 6,
+      "santai": 6,
+      "slang": 5,
+      "typo": 5
+    },
+    "tanya_ketersediaan": {
+      "formal": 6,
+      "santai": 6,
+      "slang": 5,
+      "typo": 5
+    },
+    "tanya_lokasi": {
+      "formal": 6,
+      "santai": 6,
+      "slang": 5,
+      "typo": 5
+    },
+    "tanya_aturan": {
+      "formal": 10,
+      "santai": 7,
+      "slang": 6,
+      "typo": 8
+    },
+    "keluhan": {
+      "formal": 6,
+      "santai": 6,
+      "slang": 5,
+      "typo": 5
+    },
+    "sapaan_umum": {
+      "formal": 6,
+      "santai": 6,
+      "slang": 5,
+      "typo": 5
+    },
+    "di_luar_konteks": {
+      "formal": 9,
+      "santai": 8,
+      "slang": 8,
+      "typo": 8
+    }
+  },
+  "out_of_context_split": {
+    "few_shot": 14,
+    "val": 4,
+    "test": 15
+  },
+  "max_class_ratio": 1.5,
+  "class_ratio_within_limit": true,
+  "group_cross_split_leakage": 0,
+  "classes_missing_a_style": [],
+  "errors": [],
+  "dataset_path": "data/dummy/intent_examples.json",
+  "group_counts_by_intent": {
+    "tanya_harga": 6,
+    "tanya_fasilitas": 6,
+    "tanya_ketersediaan": 6,
+    "tanya_lokasi": 6,
+    "tanya_aturan": 10,
+    "keluhan": 6,
+    "sapaan_umum": 6,
+    "di_luar_konteks": 9
+  },
+  "valid": true
+}

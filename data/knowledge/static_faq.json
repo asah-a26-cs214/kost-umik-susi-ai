@@ -1,0 +1,202 @@
+{
+  "schema_version": "static-faq-v1",
+  "source_type": "curated_verified_static",
+  "is_dummy": false,
+  "updated_at": "2026-12-08",
+  "sources": [
+    "asah-capstone-kost/data/rag-eval/faq-public-2026-12-04.json",
+    "asah-capstone-kost/docs/wawancara/2026-12-pengelola.md",
+    "asah-capstone-kost/docs/wawancara/2026-11-24-pengelola.md"
+  ],
+  "entries": [
+    {
+      "id": "kb-faq-01",
+      "topic": "jenis_kost",
+      "category": "informasi_umum",
+      "intent": "tanya_aturan",
+      "question": "Kost Umik Susi untuk putra, putri, atau campur?",
+      "answer": "Kost Umik Susi adalah kost khusus putra.",
+      "tags": ["jenis kost", "putra", "putri", "campur", "gender"]
+    },
+    {
+      "id": "kb-faq-02",
+      "topic": "sekamar_berdua",
+      "category": "aturan_kost",
+      "intent": "tanya_aturan",
+      "question": "Apakah boleh tinggal sekamar berdua?",
+      "answer": "Boleh tinggal sekamar berdua tanpa syarat khusus. Kasur tambahan diberikan bila stok tersedia; bila tidak tersedia, satu kasur dipakai berdua.",
+      "tags": ["berdua", "sekamar berdua", "kasur tambahan", "kapasitas"]
+    },
+    {
+      "id": "kb-faq-03",
+      "topic": "jam_malam",
+      "category": "aturan_kost",
+      "intent": "tanya_aturan",
+      "question": "Apakah ada jam malam di Kost Umik Susi?",
+      "answer": "Tidak ada jam malam. Setiap penghuni mendapatkan kunci gerbang sendiri.",
+      "tags": ["jam malam", "gerbang", "kunci", "akses 24 jam"]
+    },
+    {
+      "id": "kb-faq-04",
+      "topic": "tamu",
+      "category": "aturan_kost",
+      "intent": "tanya_aturan",
+      "question": "Apakah tamu boleh masuk kamar?",
+      "answer": "Tamu laki-laki diperbolehkan masuk kamar, sedangkan tamu perempuan tidak diperbolehkan masuk kamar.",
+      "tags": ["tamu", "kunjungan", "tamu perempuan", "tamu laki-laki"]
+    },
+    {
+      "id": "kb-faq-05",
+      "topic": "merokok",
+      "category": "aturan_kost",
+      "intent": "tanya_aturan",
+      "question": "Apakah penghuni boleh merokok?",
+      "answer": "Boleh merokok, termasuk di dalam kamar, asalkan puntung rokok dibuang dengan benar.",
+      "tags": ["merokok", "rokok", "aturan kamar"]
+    },
+    {
+      "id": "kb-faq-06",
+      "topic": "hewan",
+      "category": "aturan_kost",
+      "intent": "tanya_aturan",
+      "question": "Apakah boleh membawa hewan peliharaan?",
+      "answer": "Boleh membawa hewan peliharaan, kecuali anjing.",
+      "tags": ["hewan", "peliharaan", "kucing", "anjing"]
+    },
+    {
+      "id": "kb-faq-07",
+      "topic": "survei",
+      "category": "layanan_dan_survei",
+      "intent": "tanya_lokasi",
+      "question": "Kapan bisa melakukan survei kamar?",
+      "answer": "Survei kamar biasanya dapat dilakukan antara pukul 08.00 hingga 12.00 menyesuaikan jadwal pengelola. Silakan hubungi pengelola lewat WhatsApp untuk mengatur waktu survei.",
+      "tags": ["survei", "lihat kamar", "jadwal", "kunjungan"]
+    },
+    {
+      "id": "kb-faq-08",
+      "topic": "akses",
+      "category": "wilayah_dan_lingkungan",
+      "intent": "tanya_lokasi",
+      "question": "Apakah jalan menuju kost bisa dilewati mobil?",
+      "answer": "Bisa, jalan menuju Kost Umik Susi dapat dilewati mobil.",
+      "tags": ["akses", "jalan", "mobil", "lokasi"]
+    },
+    {
+      "id": "kb-faq-09",
+      "topic": "pembayaran",
+      "category": "pembayaran_dan_biaya",
+      "intent": "tanya_harga",
+      "question": "Apakah ada DP atau deposit (uang jaminan)?",
+      "answer": "Tidak ada uang muka (DP) maupun deposit atau uang jaminan.",
+      "tags": ["dp", "deposit", "uang jaminan", "pembayaran"]
+    },
+    {
+      "id": "kb-faq-10",
+      "topic": "pembayaran",
+      "category": "pembayaran_dan_biaya",
+      "intent": "tanya_harga",
+      "question": "Apakah harga sewa bisa dinego atau didiskon?",
+      "answer": "Harga sewa tidak bisa dinegosiasikan atau didiskon.",
+      "tags": ["nego", "diskon", "tawar", "harga"]
+    },
+    {
+      "id": "kb-faq-11",
+      "topic": "jaminan",
+      "category": "pembayaran_dan_biaya",
+      "intent": "tanya_aturan",
+      "question": "Apakah perlu menyerahkan kartu identitas sebagai jaminan?",
+      "answer": "Saat ini pengelola tidak meminta jaminan kartu identitas (tanda pengenal).",
+      "tags": ["jaminan", "identitas", "syarat masuk"]
+    },
+    {
+      "id": "kb-faq-12",
+      "topic": "fasilitas",
+      "category": "fasilitas",
+      "intent": "tanya_fasilitas",
+      "question": "Apakah tersedia galon air minum bersama?",
+      "answer": "Tidak tersedia galon air minum bersama di Kost Umik Susi.",
+      "tags": ["galon", "air minum", "dispenser", "fasilitas bersama"]
+    },
+    {
+      "id": "kb-faq-13",
+      "topic": "fasilitas",
+      "category": "fasilitas",
+      "intent": "tanya_fasilitas",
+      "question": "Apakah Wi-Fi tersedia untuk semua kamar?",
+      "answer": "Ya, Wi-Fi tersedia untuk semua kamar di Kost Umik Susi.",
+      "tags": ["wifi", "internet", "fasilitas"]
+    },
+    {
+      "id": "kb-faq-14",
+      "topic": "keamanan",
+      "category": "fasilitas",
+      "intent": "tanya_fasilitas",
+      "question": "Bagaimana keamanan di Kost Umik Susi?",
+      "answer": "Tersedia CCTV dan pagar, serta setiap penghuni memegang kunci gerbang masing-masing.",
+      "tags": ["keamanan", "cctv", "pagar", "kunci gerbang"]
+    },
+    {
+      "id": "kb-faq-15",
+      "topic": "layanan",
+      "category": "layanan_dan_survei",
+      "intent": "tanya_lokasi",
+      "question": "Apakah pengelola tinggal di lokasi kost?",
+      "answer": "Pengelola tidak tinggal di lokasi kost, tetapi dapat dihubungi melalui WhatsApp dan membalas pesan di luar jam tengah malam.",
+      "tags": ["pengelola", "kontak", "whatsapp", "jam balas"]
+    },
+    {
+      "id": "kb-faq-16",
+      "topic": "layanan",
+      "category": "layanan_dan_survei",
+      "intent": "tanya_aturan",
+      "question": "Bagaimana prosedur jika ada kerusakan di kamar atau area bersama?",
+      "answer": "Kerusakan dapat dilaporkan langsung ke pengelola melalui WhatsApp. Lampu di dalam kamar menjadi tanggungan penghuni, sedangkan lampu lorong dan area bersama ditanggung pengelola.",
+      "tags": ["kerusakan", "perbaikan", "lampu", "maintenance"]
+    },
+    {
+      "id": "kb-faq-17",
+      "topic": "lainnya",
+      "category": "layanan_dan_survei",
+      "intent": "tanya_ketersediaan",
+      "question": "Apakah bisa booking kamar secara online?",
+      "answer": "Belum tersedia layanan booking online. Calon penghuni dapat menghubungi pengelola melalui WhatsApp untuk konfirmasi langsung.",
+      "tags": ["booking", "pesan kamar", "online", "whatsapp"]
+    },
+    {
+      "id": "kb-faq-18",
+      "topic": "listrik",
+      "category": "pembayaran_dan_biaya",
+      "intent": "tanya_harga",
+      "question": "Apakah listrik sudah termasuk harga sewa kamar?",
+      "answer": "Listrik sudah termasuk dalam harga sewa kamar, tetapi membawa setrika atau alat listrik berdaya tinggi dikenai biaya tambahan. Besaran pasti biaya tambahan tersebut perlu dikonfirmasi langsung kepada pengelola.",
+      "tags": ["listrik", "alat listrik", "setrika", "rice cooker", "biaya tambahan"]
+    },
+    {
+      "id": "kb-faq-19",
+      "topic": "pertimbangan_memilih_kost",
+      "category": "panduan_penyewa",
+      "intent": "tanya_fasilitas",
+      "question": "Hal apa saja yang biasanya paling dipertimbangkan calon penyewa saat memilih kost?",
+      "answer": "Berdasarkan hasil wawancara pengelola, hal yang pertama kali paling sering ditanyakan calon penyewa adalah kelengkapan fasilitas kamar (seperti kasur, lemari, Wi-Fi), kejelasan apakah listrik sudah termasuk biaya sewa, serta ketersediaan AC (banyak dicari mahasiswa) dan kamar mandi dalam (sering dicari penghuni yang mengutamakan privasi atau keluarga).",
+      "tags": ["pertimbangan", "tips memilih kost", "kebutuhan penyewa", "wawancara"]
+    },
+    {
+      "id": "kb-faq-20",
+      "topic": "wilayah_dan_lingkungan",
+      "category": "wilayah_dan_lingkungan",
+      "intent": "tanya_lokasi",
+      "question": "Di wilayah mana Kost Umik Susi berada dan bagaimana lingkungan sekitarnya?",
+      "answer": "Kost Umik Susi berada di Kecamatan Rungkut, Kota Surabaya, Jawa Timur (area sekitar kampus UPN Veteran). Jalan menuju kost bisa dilalui mobil, tersedia CCTV serta pagar dengan kunci gerbang, dan di sekitar kost terdapat toko atau minimarket.",
+      "tags": ["lokasi", "rungkut", "surabaya", "lingkungan", "minimarket", "upn"]
+    },
+    {
+      "id": "kb-faq-21",
+      "topic": "privasi_dan_pembayaran",
+      "category": "pembayaran_dan_biaya",
+      "intent": "tanya_aturan",
+      "question": "Apakah chatbot bisa memberikan nomor rekening atau bukti pembayaran?",
+      "answer": "Tidak. Sesuai kebijakan privasi pengelola, chatbot tidak pernah memberikan nomor rekening, foto bukti transfer, maupun data pribadi penghuni atau pengelola. Urusan transaksi dilakukan langsung dengan pengelola melalui WhatsApp resmi.",
+      "tags": ["rekening", "transfer", "privasi", "pembayaran"]
+    }
+  ]
+}

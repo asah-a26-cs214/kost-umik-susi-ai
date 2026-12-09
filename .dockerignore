@@ -1,0 +1,34 @@
+.git
+.gitignore
+.venv
+venv
+node_modules
+.pytest_cache
+.ruff_cache
+.agents
+.opencode
+__pycache__
+*.pyc
+*.pyo
+.env
+ai/.env
+
+# Tidak dibutuhkan saat runtime container
+docs/
+outputs/
+reports/
+scraper/
+scripts/
+
+# File mentah scraping berukuran besar (cukup pakai data/kos_surabaya_clean_v2.parquet)
+data/raw_details.jsonl
+data/surabaya_kos.csv
+data/surabaya_kos.jsonl
+data/kos_surabaya_clean.csv
+data/kos_surabaya_clean_v2.csv
+data/urls_surabaya.txt
+data/batch_final.out
+data/failures_history.jsonl
+data/run_all.out
+data/scrape.log
+data/validation_report.txt

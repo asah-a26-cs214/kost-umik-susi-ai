@@ -1,0 +1,207 @@
+{
+  "source": "dummy",
+  "is_dummy": true,
+  "version": "1.0.0",
+  "updated_at": "2026-11-13",
+  "notes": "FAQ dummy berdasarkan pertanyaan umum pencari kos. Ganti dengan FAQ asli Kost Umik Susi.",
+  "faqs": [
+    {
+      "id": "faq-001",
+      "question": "Berapa harga kamar?",
+      "answer": "Harga kamar bervariasi mulai dari Rp450.000 sampai Rp1.500.000 per bulan, tergantung tipe, ukuran, dan fasilitas. Kamar ber-AC ada 4 kamar. Cek daftar kamar untuk harga per kamar.",
+      "intent": "tanya_harga",
+      "tags": ["harga", "sewa", "biaya"],
+      "source": "dummy",
+      "updated_at": "2026-11-13"
+    },
+    {
+      "id": "faq-002",
+      "question": "Apakah ada kamar AC?",
+      "answer": "Ada 4 kamar ber-AC. Silakan cek status ketersediaan kamar A1, A2, B1, dan B2.",
+      "intent": "tanya_fasilitas",
+      "tags": ["ac", "fasilitas"],
+      "source": "dummy",
+      "updated_at": "2026-11-13"
+    },
+    {
+      "id": "faq-003",
+      "question": "Apakah kamar mandi di dalam?",
+      "answer": "Beberapa kamar memiliki kamar mandi dalam, terutama kamar tipe A. Kamar tipe B dan C umumnya menggunakan kamar mandi luar. Detailnya ada di fasilitas tiap kamar.",
+      "intent": "tanya_fasilitas",
+      "tags": ["kamar mandi", "fasilitas"],
+      "source": "dummy",
+      "updated_at": "2026-11-13"
+    },
+    {
+      "id": "faq-004",
+      "question": "Apakah ada WiFi?",
+      "answer": "Ya, WiFi tersedia di area kos.",
+      "intent": "tanya_fasilitas",
+      "tags": ["wifi", "internet", "fasilitas"],
+      "source": "dummy",
+      "updated_at": "2026-11-13"
+    },
+    {
+      "id": "faq-005",
+      "question": "Apakah ada dapur bersama?",
+      "answer": "Ada dapur bersama yang boleh digunakan untuk memasak.",
+      "intent": "tanya_fasilitas",
+      "tags": ["dapur", "memasak", "fasilitas"],
+      "source": "dummy",
+      "updated_at": "2026-11-13"
+    },
+    {
+      "id": "faq-006",
+      "question": "Apakah ada parkir motor atau mobil?",
+      "answer": "Parkir motor tersedia. Parkir mobil terbatas, silakan konfirmasi ke pengelola.",
+      "intent": "tanya_fasilitas",
+      "tags": ["parkir", "motor", "mobil"],
+      "source": "dummy",
+      "updated_at": "2026-11-13"
+    },
+    {
+      "id": "faq-007",
+      "question": "Apakah listrik termasuk dalam harga sewa?",
+      "answer": "Listrik menggunakan token dan ditanggung penghuni. Air termasuk dalam harga sewa.",
+      "intent": "tanya_harga",
+      "tags": ["listrik", "air", "biaya"],
+      "source": "dummy",
+      "updated_at": "2026-11-13"
+    },
+    {
+      "id": "faq-008",
+      "question": "Berapa deposit yang harus dibayar?",
+      "answer": "Deposit sebesar 1 bulan sewa. Deposit dikembalikan saat keluar sesuai ketentuan pengelola.",
+      "intent": "tanya_harga",
+      "tags": ["deposit", "biaya"],
+      "source": "dummy",
+      "updated_at": "2026-11-13"
+    },
+    {
+      "id": "faq-009",
+      "question": "Apakah bisa bayar bulanan?",
+      "answer": "Ya, pembayaran dilakukan bulanan di awal bulan melalui transfer bank.",
+      "intent": "tanya_harga",
+      "tags": ["pembayaran", "bulanan", "transfer"],
+      "source": "dummy",
+      "updated_at": "2026-11-13"
+    },
+    {
+      "id": "faq-010",
+      "question": "Apakah boleh membawa tamu?",
+      "answer": "Tamu boleh berkunjung pada siang hari dan tidak menginap. Mohon menjaga ketenangan dan kenyamanan penghuni lain.",
+      "intent": "tanya_aturan",
+      "tags": ["tamu", "aturan"],
+      "source": "dummy",
+      "updated_at": "2026-11-13"
+    },
+    {
+      "id": "faq-011",
+      "question": "Jam malam jam berapa?",
+      "answer": "Gerbang kos ditutup pukul 22.00.",
+      "intent": "tanya_aturan",
+      "tags": ["jam malam", "gerbang", "aturan"],
+      "source": "dummy",
+      "updated_at": "2026-11-13"
+    },
+    {
+      "id": "faq-012",
+      "question": "Apakah boleh memasak di kamar?",
+      "answer": "Memasak sebaiknya di dapur bersama, bukan di dalam kamar.",
+      "intent": "tanya_aturan",
+      "tags": ["memasak", "dapur", "aturan"],
+      "source": "dummy",
+      "updated_at": "2026-11-13"
+    },
+    {
+      "id": "faq-013",
+      "question": "Apakah ada laundry?",
+      "answer": "Laundry tidak termasuk dalam sewa. Ada layanan laundry di sekitar kos.",
+      "intent": "tanya_fasilitas",
+      "tags": ["laundry", "cuci", "fasilitas"],
+      "source": "dummy",
+      "updated_at": "2026-11-13"
+    },
+    {
+      "id": "faq-014",
+      "question": "Apakah ada cleaning service?",
+      "answer": "Area bersama dibersihkan 2 kali seminggu. Kebersihan kamar menjadi tanggung jawab penghuni.",
+      "intent": "tanya_fasilitas",
+      "tags": ["cleaning", "kebersihan", "fasilitas"],
+      "source": "dummy",
+      "updated_at": "2026-11-13"
+    },
+    {
+      "id": "faq-015",
+      "question": "Apakah ada CCTV atau penjaga?",
+      "answer": "CCTV tersedia di area bersama. Tidak ada penjaga 24 jam; akses gerbang dibatasi.",
+      "intent": "tanya_fasilitas",
+      "tags": ["cctv", "keamanan", "penjaga"],
+      "source": "dummy",
+      "updated_at": "2026-11-13"
+    },
+    {
+      "id": "faq-016",
+      "question": "Bagaimana cara survei atau melihat kamar?",
+      "answer": "Silakan hubungi pengelola untuk membuat janji survei. Kamar dapat dilihat sesuai ketersediaan.",
+      "intent": "tanya_ketersediaan",
+      "tags": ["survei", "lihat kamar", "kunjungan"],
+      "source": "dummy",
+      "updated_at": "2026-11-13"
+    },
+    {
+      "id": "faq-017",
+      "question": "Bagaimana cara booking kamar?",
+      "answer": "Booking dilakukan melalui pengelola via WhatsApp. Booking dikonfirmasi setelah pembayaran deposit. Tidak ada booking online di aplikasi.",
+      "intent": "tanya_ketersediaan",
+      "tags": ["booking", "pesan kamar", "deposit"],
+      "source": "dummy",
+      "updated_at": "2026-11-13"
+    },
+    {
+      "id": "faq-018",
+      "question": "Apakah harga bisa nego?",
+      "answer": "Harga sudah disesuaikan dengan fasilitas. Silakan diskusikan dengan pengelola untuk kondisi tertentu.",
+      "intent": "tanya_harga",
+      "tags": ["nego", "harga", "diskon"],
+      "source": "dummy",
+      "updated_at": "2026-11-13"
+    },
+    {
+      "id": "faq-019",
+      "question": "Minimal sewa berapa lama?",
+      "answer": "Minimal sewa 1 bulan. Pemberitahuan keluar minimal 30 hari sebelumnya.",
+      "intent": "tanya_aturan",
+      "tags": ["minimal sewa", "kontrak", "aturan"],
+      "source": "dummy",
+      "updated_at": "2026-11-13"
+    },
+    {
+      "id": "faq-020",
+      "question": "Apakah ada biaya admin?",
+      "answer": "Tidak ada biaya admin. Biaya yang dibayarkan hanya sewa dan deposit.",
+      "intent": "tanya_harga",
+      "tags": ["biaya admin", "biaya", "harga"],
+      "source": "dummy",
+      "updated_at": "2026-11-13"
+    },
+    {
+      "id": "faq-021",
+      "question": "Apakah kos ini putra, putri, atau campur?",
+      "answer": "Data dummy mencatat kos ini campur. Mohon konfirmasi ke pengelola untuk ketersediaan dan kenyamanan.",
+      "intent": "tanya_aturan",
+      "tags": ["putra", "putri", "campur", "gender"],
+      "source": "dummy",
+      "updated_at": "2026-11-13"
+    },
+    {
+      "id": "faq-022",
+      "question": "Apakah ada TV atau kulkas di kamar?",
+      "answer": "Beberapa kamar menyediakan TV dan kulkas. Cek fasilitas pada detail kamar.",
+      "intent": "tanya_fasilitas",
+      "tags": ["tv", "kulkas", "fasilitas"],
+      "source": "dummy",
+      "updated_at": "2026-11-13"
+    }
+  ]
+}
