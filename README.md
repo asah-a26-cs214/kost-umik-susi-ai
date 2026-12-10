@@ -51,7 +51,6 @@ Katalog online uji coba lokal dan layanan AI untuk 20 kamar **Kost Umik Susi**, 
 - **Yang Tidak Diklaim:**
   - Chatbot tidak melakukan booking atau pembayaran.
   - Harga prediksi bukan harga resmi dan bukan jaminan sewa.
-  - Clustering bukan ukuran "kamar paling diminati".
   - Data 20 kamar, 22 FAQ, 16 policy, dan 196 contoh intent saat ini masih **dummy** (`is_dummy: true`), bukan data produksi.
 
 ### Hubungan Antar-Project (Cross-Project Relationship)
@@ -72,7 +71,6 @@ Katalog online uji coba lokal dan layanan AI untuk 20 kamar **Kost Umik Susi**, 
 | **Klasifikasi Intent** | Menentukan alur jawaban dari 8 kelas intent | TF-IDF + Calibrated LinearSVC (fallback lokal) + mode Gemini opsional | `intent-tfidf-linearsvc-v1` |
 | **Hybrid RAG** | Mengambil dokumen relevan dari 62 dokumen UMKM | FAISS (`IndexFlatIP`) + TF-IDF SVD (dim 61) + BM25 + metadata boost | `rag-index-v1-7f8ca5ef93ee` |
 | **Chatbot & Guardrails** | Menjawab dengan sitasi `[S1]`/`[S2]`, anti-halusinasi & OOC | Orkestrasi intent, retrieval, Gemini opsional, post-check, fallback deterministik | `1.0.0` |
-| **Clustering 20 Kamar** | Segmentasi profil internal (10 fitur tanpa harga) | Agglomerative Ward (`k=4`, stage-gate stability) | `cluster-d-k4-v1` |
 | **Integrated Web UI** | 4 tab interaktif + streaming SSE & diagnostik | Jinja2 + Tailwind CSS v4 + vanilla ES modules | — |
 | **Mamikos Scraper** | Pengumpulan & normalisasi 9.501 listing Surabaya | Python stdlib only (`fetch_urls`, `scrape_details`, `build_dataset`) | — |
 
@@ -97,7 +95,7 @@ flowchart TD
   S1["Stage 1: Scraper Mamikos (scraper/) -> data/surabaya_kos.csv"] --> S2["Stage 2: Preprocess & Validate (ai/src/data/) -> kos_surabaya_clean_v2.parquet"]
   S2 --> S3A["Stage 3A: Price Training (ai/src/regression/) -> price_model.joblib"]
   Dummy["Data UMKM Dummy (data/dummy/*.json)"] --> S3B["Stage 3B: RAG Corpus & FAISS (ai/src/rag/) -> ai/indexes/faiss/"]
-  Dummy --> S3C["Stage 3C: Clustering & Intent (ai/src/clustering/, ai/src/intent/) -> ai/models/"]
+  Dummy --> S3C["Stage 3C: Intent (ai/src/intent/) -> ai/models/"]
   S3A --> API["Stage 4: FastAPI Serving (ai/src/serving/main.py)"]
   S3B --> API
   S3C --> API
@@ -128,7 +126,6 @@ Seluruh respons JSON memakai envelope seragam ([ai/src/serving/envelope.py](ai/s
 | [ai/src/features/](ai/src/features/) | Skema 92 fitur kanonik, guard anti-leakage, dan mapper 20 kamar UMKM ([build_features.py](ai/src/features/build_features.py)) |
 | [ai/src/regression/](ai/src/regression/) | Training & inferensi harga (`train_price.py`, `predict_price.py`) |
 | [ai/src/intent/](ai/src/intent/) | Validator dataset, prompt Gemini, training TF-IDF + LinearSVC, dan inferensi 3 mode |
-| [ai/src/clustering/](ai/src/clustering/) | Pipeline stage-gate 5 tahap clustering 20 kamar ([train_cluster.py](ai/src/clustering/train_cluster.py)) |
 | [ai/src/rag/](ai/src/rag/) | Builder corpus 62 dokumen, chunking, embedding, FAISS index, hybrid retriever, dan evaluator |
 | [ai/src/chatbot/](ai/src/chatbot/) | Orkestrator, guardrails, context builder, prompt, Gemini client, fallback, dan evaluator |
 | [ai/src/serving/](ai/src/serving/) | Aplikasi FastAPI ([main.py](ai/src/serving/main.py)), skema Pydantic ([schemas.py](ai/src/serving/schemas.py)), dependency rate limit & key ([deps.py](ai/src/serving/deps.py)), dan [ui/](ai/src/serving/ui/) |
@@ -137,7 +134,7 @@ Seluruh respons JSON memakai envelope seragam ([ai/src/serving/envelope.py](ai/s
 | [data/](data/) | Dataset pasar (`kos_surabaya_clean_v2.parquet`), [data/dummy/](data/dummy/), dan [data/eval/](data/eval/) |
 | [scraper/](scraper/) | Skrip scraping Mamikos Surabaya (`fetch_urls.py`, `scrape_details.py`, `build_dataset.py`, `run_all.sh`) |
 | [scripts/e2e_ui.mjs](scripts/e2e_ui.mjs) | Suite E2E Playwright (desktop, mobile, viewport `320px`) |
-| [outputs/](outputs/) & [reports/](reports/) | Artefak stage-gate clustering (`00_intake`..`04_profiling`) dan laporan evaluasi/grafik/screenshot |
+| [reports/](reports/) | Laporan evaluasi/grafik/screenshot |
 | [docs/](docs/) | Kontrak API, panduan jalan, dokumentasi KB & prediksi harga v2, mekanisme perhitungan, audit akhir, dan kamus data |
 
 ---
@@ -152,13 +149,12 @@ Seluruh respons JSON memakai envelope seragam ([ai/src/serving/envelope.py](ai/s
 | **Hybrid RAG** | [ai/src/rag/build_corpus.py](ai/src/rag/build_corpus.py), [ai/src/rag/build_index.py](ai/src/rag/build_index.py), [ai/src/rag/retriever.py](ai/src/rag/retriever.py) | Isolasi 62 dokumen UMKM (0 Mamikos, 0 PII) -> FAISS `IndexFlatIP` (TF-IDF SVD dim 61) + BM25 + boost kode kamar & topik. |
 | **Prediksi Harga** | [ai/src/features/build_features.py](ai/src/features/build_features.py), [ai/src/regression/train_price.py](ai/src/regression/train_price.py), [ai/src/regression/predict_price.py](ai/src/regression/predict_price.py) | Memetakan input kamar ke 92 fitur kanonik (anti-leakage) -> `price_model.joblib` -> estimasi IDR + rentang P10–P90. |
 | **Klasifikasi Intent** | [ai/src/intent/dataset.py](ai/src/intent/dataset.py), [ai/src/intent/train_intent.py](ai/src/intent/train_intent.py), [ai/src/intent/predict_intent.py](ai/src/intent/predict_intent.py) | Split anti-leakage `template_group_id`, melatih `intent_fallback.joblib`, melayani mode `local_tfidf`, `gemini_zero_shot`, dan `gemini_few_shot`. |
-| **Clustering** | [ai/src/clustering/train_cluster.py](ai/src/clustering/train_cluster.py) | 5 tahap (`00_intake`..`04_profiling`) membandingkan 4 algoritma dengan gate stabilitas seed/bootstrap ARI. |
 
 ---
 
 ## 7. Application Workflow
 
-1. **Workflow Training & Indexing (Offline):** Validasi dataset (`validate_dataset.py`) -> verifikasi skema 92 fitur (`build_features`) -> bangun corpus UMKM (`build_corpus`, 62 dokumen) & index FAISS (`build_index`) -> latih `train_price`, `train_intent`, dan `train_cluster`.
+1. **Workflow Training & Indexing (Offline):** Validasi dataset (`validate_dataset.py`) -> verifikasi skema 92 fitur (`build_features`) -> bangun corpus UMKM (`build_corpus`, 62 dokumen) & index FAISS (`build_index`) -> latih `train_price` dan `train_intent`.
 2. **Siklus Request Chatbot (`POST /api/v1/chat` & `/chat/stream`):** Validasi `ChatRequest` (maks 1000 karakter, `extra="forbid"`) -> cek rate limit & `X-Internal-Key` -> `pre_check` (tolak prompt injection) -> klasifikasi intent + guardrails -> jalur cepat untuk pertanyaan ambigu/OOC/keluhan/sapaan -> hybrid retrieval `top_k=6` -> generasi Gemini (jika key tersedia & tidak simulasi error) + `post_check` angka `Rp` & kode kamar -> fallback deterministik bersitasi `[S1]`/`[S2]`.
 3. **Workflow Scraping (Offline, Selesai):** `fetch_urls.py` (9.501 URL Surabaya) -> `scrape_details.py` (rate-limited, resumable, lock-file, circuit breaker) -> `build_dataset.py` -> `data/surabaya_kos.{csv,jsonl}`.
 
@@ -175,7 +171,7 @@ Seluruh endpoint JSON mengembalikan envelope standar ([docs/API-CONTRACT.md](doc
 | `POST` | `/api/v1/chat/stream` | Opsional | Streaming SSE (`meta`, `token`, `sources`, `done`) untuk UI | [ai/src/serving/main.py](ai/src/serving/main.py) |
 | `POST` | `/api/v1/classify-intent` | Opsional | Klasifikasi 8 kelas intent (`local_tfidf`, `gemini_zero_shot`, `gemini_few_shot`) | [ai/src/serving/main.py](ai/src/serving/main.py) |
 | `POST` | `/api/v1/predict-price` | Opsional | Estimasi harga pasar bulanan (IDR) beserta rentang P10–P90 | [ai/src/serving/main.py](ai/src/serving/main.py) |
-| `GET` | `/api/v1/rooms-analysis` | Opsional | 20 kamar UMKM digabung dengan prediksi harga pasar & label cluster | [ai/src/serving/main.py](ai/src/serving/main.py) |
+| `GET` | `/api/v1/rooms-analysis` | Opsional | 20 kamar UMKM digabung dengan prediksi harga pasar | [ai/src/serving/main.py](ai/src/serving/main.py) |
 | `POST` | `/api/v1/retrieve` | Opsional | Inspeksi langsung hasil retrieval Hybrid RAG (`top_k` 1–20) | [ai/src/serving/main.py](ai/src/serving/main.py) |
 | `GET` | `/` & `/ui/health-check` | Publik | Integrated UI 4 tab dan halaman diagnostik ringan | [ai/src/serving/ui/router.py](ai/src/serving/ui/router.py) |
 | `GET` | `/docs`, `/redoc` | Publik | Dokumentasi OpenAPI / Swagger / ReDoc | FastAPI built-in |
@@ -188,8 +184,8 @@ Seluruh endpoint JSON mengembalikan envelope standar ([docs/API-CONTRACT.md](doc
 
 | Sumber Data | Path | Jumlah | Dipakai Untuk | Tidak Dipakai Untuk |
 |---|---|---|---|---|
-| Listing Mamikos Surabaya | [data/kos_surabaya_clean_v2.parquet](data/kos_surabaya_clean_v2.parquet) | 9.501 baris (9.371 in-scope) | Training model harga | RAG, chatbot, clustering |
-| Kamar UMKM dummy | [data/dummy/umkm_rooms.json](data/dummy/umkm_rooms.json) | 20 kamar (`is_dummy: true`) | RAG, chatbot, clustering | Klaim data produksi |
+| Listing Mamikos Surabaya | [data/kos_surabaya_clean_v2.parquet](data/kos_surabaya_clean_v2.parquet) | 9.501 baris (9.371 in-scope) | Training model harga | RAG, chatbot |
+| Kamar UMKM dummy | [data/dummy/umkm_rooms.json](data/dummy/umkm_rooms.json) | 20 kamar (`is_dummy: true`) | RAG, chatbot, analisis harga | Klaim data produksi |
 | FAQ & Policy dummy | [data/dummy/faq.json](data/dummy/faq.json), [data/dummy/policy.json](data/dummy/policy.json) | 22 FAQ, 16 aturan | RAG dan fallback | Klaim aturan resmi |
 | Contoh intent dummy | [data/dummy/intent_examples.json](data/dummy/intent_examples.json) | 196 contoh (8 kelas) | Training & evaluasi intent lokal | Klaim performa produksi |
 | Query evaluasi RAG | [data/eval/rag_queries.json](data/eval/rag_queries.json) | 83 query (8 kategori) | Benchmark retrieval | — |
@@ -239,7 +235,6 @@ python3 -m ai.src.rag.build_corpus
 python3 -m ai.src.rag.build_index
 python3 -m ai.src.regression.train_price
 python3 -m ai.src.intent.train_intent
-python3 -m ai.src.clustering.train_cluster
 
 # 4. Build CSS UI (Tailwind v4)
 npm install
@@ -309,18 +304,7 @@ Seluruh angka di bawah adalah hasil eksekusi aktual yang terdokumentasi di [docs
 | B | Char n-gram TF-IDF vector-only | 0.809 | 0.655 | 0.681 |
 | **C** | **Hybrid char TF-IDF + BM25 + metadata (dipilih)** | **1.000** | **0.948** | **0.966** |
 
-### 14.4 Clustering 20 Kamar (10 fitur tanpa harga)
-
-| Config | Algoritma | k | Silhouette | DBI | CH | ARI seed | ARI bootstrap | Status |
-|---|---|---:|---:|---:|---:|---:|---:|---|
-| A | K-Prototypes | 4 | 0.5955 | 0.6287 | 23.1 | 0.815 | 0.770 | Tidak lolos stabilitas |
-| B | K-Means | 4 | 0.6247 | 0.5876 | 23.6 | 0.872 | 0.920 | Kandidat |
-| C | K-Modes | 4 | 0.7891 | 0.4700 | 29.1 | 0.782 | 1.000 | Tidak lolos ARI seed |
-| **D** | **Agglomerative Ward (dipilih)** | **4** | **0.6247** | **0.5876** | **23.6** | **1.000** | **0.850** | **Dipilih** |
-
-Segmen hasil: `Premium AC` (4), `Luas Non-AC` (6), `Ekonomis Non-AC` (6), `Standar Non-AC` (4).
-
-### 14.5 Chatbot (Golden Set: 15 faktual, 12 OOC, 5 ambigu, 5 keluhan)
+### 14.4 Chatbot (Golden Set: 15 faktual, 12 OOC, 5 ambigu, 5 keluhan)
 
 | Metrik | A: Non-RAG baseline | B: RAG + guardrails |
 |---|---:|---:|
@@ -341,8 +325,7 @@ Segmen hasil: `Premium AC` (4), `Luas Non-AC` (6), `Ekonomis Non-AC` (6), `Stand
 1. R2 prediksi harga `0.7390` (di bawah target `0.80`); belum cukup kuat sebagai satu-satunya dasar penetapan harga.
 2. Tabel evaluasi Gemini di dokumen ini berasal dari run tanpa API key. Smoke test chat lokal dengan key berhasil (`fallback=false`), tetapi evaluasi penuh 57 test dan perbandingan zero-shot/few-shot belum dijalankan ulang.
 3. Seluruh data UMKM (20 kamar, 22 FAQ, 16 policy, 196 contoh intent) adalah dummy.
-4. Clustering dengan `n=20` pada 1 lokasi/gender `campur` tidak dapat digeneralisasi dan bukan proksi permintaan.
-5. `sentence-transformers` tidak tersedia di cache lokal sehingga retrieval memakai `tfidf-word1-2-svd-61` + BM25 + metadata boost (skor Recall@5=1.000 optimistis karena iterasi pada test set).
+4. `sentence-transformers` tidak tersedia di cache lokal sehingga retrieval memakai `tfidf-word1-2-svd-61` + BM25 + metadata boost (skor Recall@5=1.000 optimistis karena iterasi pada test set).
 6. Belum di-deploy ke URL publik dan belum terhubung *live* dengan `kost-umik-be`; WhatsApp masih sebatas tautan `wa.me` (bukan WhatsApp Cloud API).
 
 ---
@@ -360,6 +343,6 @@ Segmen hasil: `Premium AC` (4), `Luas Non-AC` (6), `Ekonomis Non-AC` (6), `Stand
 | [docs/DATA-DICTIONARY.md](docs/DATA-DICTIONARY.md) & [docs/METHODOLOGY-DATA-PROCESSING.md](docs/METHODOLOGY-DATA-PROCESSING.md) | Kamus data 177 kolom dan metodologi pengolahan data |
 | [docs/INTENT-DATASET-CARD.md](docs/INTENT-DATASET-CARD.md) & [docs/RAG-CORPUS.md](docs/RAG-CORPUS.md) | Dataset card intent dan skema corpus RAG |
 | [DESIGN.md](DESIGN.md), [SCRAPPING.md](SCRAPPING.md), [TECH-CHECKLIST.md](TECH-CHECKLIST.md) | Sistem desain UI, panduan scraping Mamikos, dan checklist GenAI |
-| [reports/price_prediction.md](reports/price_prediction.md), [reports/intent_classification.md](reports/intent_classification.md), [reports/rag_retrieval.md](reports/rag_retrieval.md), [reports/clustering.md](reports/clustering.md), [reports/chatbot_test.md](reports/chatbot_test.md), [reports/test_notes.md](reports/test_notes.md) | Laporan evaluasi detail per komponen |
+| [reports/price_prediction.md](reports/price_prediction.md), [reports/intent_classification.md](reports/intent_classification.md), [reports/rag_retrieval.md](reports/rag_retrieval.md), [reports/chatbot_test.md](reports/chatbot_test.md), [reports/test_notes.md](reports/test_notes.md) | Laporan evaluasi detail per komponen |
 
 **Tim A26-CS214 (ASAH 2026):** AI Engineer Kurniawan Andi Santoso, berkolaborasi dengan tim Data Science dan Full-Stack sesuai pembagian peran tim.

@@ -300,12 +300,10 @@ menggabungkan 8 pasang judul duplikat dan 411 grup koordinat exact.
 
 ## 12. Limitasi
 
-- Hanya 20 kamar UMKM yang menjadi target clustering; dataset ini untuk harga.
 - `kost_type` missing 4.782 dan bucket `other` besar.
 - `building_year` missing 1.309; `size_m2` missing 5.
 - 12 koordinat far dan 102 kontrakan dipertahankan dengan flag.
 - 4.681 status listrik tidak diketahui.
-- Metrik clustering tidak boleh dipakai untuk menilai model harga.
 """
     args.report.write_text(report, encoding="utf-8")
     print(f"Wrote {args.report} and {len(list(args.figures.glob('*.png')))} figures")

@@ -8,7 +8,7 @@ dijalankan. Item yang belum diuji tidak dicentang.
 - [x] Menjelaskan permasalahan yang mau diselesaikan oleh model yang akan dibuat di README.
   - Bukti: `README.md` bagian 1 dan 2. Masalah: informasi kamar tersebar, pertanyaan berulang, dan tidak ada pembanding harga pasar.
 - [x] Membangun model AI yang disesuaikan dengan keadaan data yang disediakan oleh tim Data Science.
-  - Bukti: `ai/src/regression/train_price.py`, `ai/src/intent/train_intent.py`, `ai/src/clustering/train_cluster.py`. Dataset 9.501 listing dan 20 kamar dummy.
+  - Bukti: `ai/src/regression/train_price.py`, `ai/src/intent/train_intent.py`. Dataset 9.501 listing dan 20 kamar dummy.
 - [x] Menerapkan tahapan preprocessing data sebelum digunakan oleh model AI.
   - Bukti: `ai/src/data/preprocess.py`, `ai/src/data/validate_dataset.py` (56/56 checks PASS), `docs/METHODOLOGY-DATA-PROCESSING.md`.
 - [x] Diperbolehkan menggunakan API data publik, sumber data, dataset, library, maupun data pribadi apa pun, dengan mencantumkan sumber setiap item yang digunakan di README.
@@ -16,7 +16,7 @@ dijalankan. Item yang belum diuji tidak dicentang.
 - [x] Membangun fitur tambahan generatif AI yang memanfaatkan API model proprietary seperti ChatGPT, Gemini, dll.
   - Bukti: `ai/src/chatbot/gemini_client.py` dan `ai/src/chatbot/prompt.py` telah diuji langsung menggunakan `GEMINI_MODEL=gemini-3.5-flash-lite` (konfigurasi lokal di `ai/.env` yang masuk `.gitignore`). Uji `GeminiClient.generate()`, `ChatOrchestrator.answer()` (tanya harga `1363.8 ms`, tanya aturan `845.1 ms`), dan `gemini_zero_shot` (`'tanya_harga'`) berjalan sukses. Catatan: pada `pytest`, 1 test (`test_gemini_intent_mode_reports_not_configured`) gagal karena memang mengasumsikan `GEMINI_API_KEY` kosong.
 - [x] Membandingkan minimal 2 model atau konfigurasi dengan metrik yang sama, lalu menuliskan tabel perbandingan dan alasan pemilihan model terbaik di README.
-  - Bukti: `README.md` bagian 8. Lima tabel: harga 4 model, intent 4 config, RAG 3 config, clustering 4 config, chatbot 2 config. Angka aktual.
+  - Bukti: `README.md` bagian 8. Empat tabel: harga 4 model, intent 4 config, RAG 3 config, chatbot 2 config. Angka aktual.
 - [ ] Bekerja sama dengan anggota tim dari Full-stack dalam mengembangkan REST API menggunakan FastAPI atau Flask untuk melakukan serving model AI yang dapat diakses secara online oleh back-end aplikasi.
   - Status: belum dicentang untuk kata "online". FastAPI berjalan lokal di `127.0.0.1:8000`, kontrak ada di `docs/API-CONTRACT.md`, dan 58 test lulus. Deployment online belum diuji dan belum ada URL publik.
 
@@ -33,7 +33,7 @@ dijalankan. Item yang belum diuji tidak dicentang.
 - [ ] Melatih model tambahan yang melengkapi solusi, misalnya model klasifikasi sentimen ulasan pelanggan dengan minimal 2 kelas, yaitu positif dan negatif.
   - Status: belum dicentang. Tidak ada dataset ulasan, sehingga model sentimen tidak dibuat.
 - [x] Menampilkan hasil model tambahan di aplikasi web tim atau di dasbor tim Data Science.
-  - Bukti: prediksi harga dan label cluster 20 kamar tampil di UI melalui `/api/v1/rooms-analysis` dan tab prediksi. Catatan: yang ditampilkan adalah model harga dan clustering, bukan model sentimen.
+  - Bukti: prediksi harga 20 kamar tampil di UI melalui `/api/v1/rooms-analysis` dan tab prediksi. Catatan: yang ditampilkan adalah model regresi harga, bukan model sentimen.
 
 ### Fitur AI Generatif dan Model Pendukung
 

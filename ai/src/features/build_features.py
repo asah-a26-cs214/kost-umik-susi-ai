@@ -84,22 +84,6 @@ PRICE_FEATURE_COLUMNS: list[str] = (
     PRICE_NUMERIC_FEATURES + PRICE_CATEGORICAL_FEATURES + PRICE_BOOLEAN_FEATURES
 )
 
-# Segmentasi kamar: fisik dan fasilitas, tanpa harga dan tanpa status.
-CLUSTERING_FEATURES: list[str] = [
-    "size_m2",
-    "facility_feature_count",
-    "near_facility_count",
-    "dist_nearest_campus_km",
-    "has_ac",
-    "has_private_bathroom",
-    "has_wifi",
-    "has_hot_water",
-    "has_car_parking",
-    "is_furnished",
-    "gender_label",
-    "kost_type_bucket",
-]
-
 # Kolom yang tidak boleh menjadi fitur harga. Daftar ini sengaja eksplisit;
 # reports/data_dictionary.csv tetap dibaca untuk menangkap role leakage baru.
 HARDCODED_LEAKAGE_COLUMNS: frozenset[str] = frozenset(
@@ -462,7 +446,6 @@ def run() -> dict[str, Any]:
         "price_numeric_features": len(PRICE_NUMERIC_FEATURES),
         "price_categorical_features": len(PRICE_CATEGORICAL_FEATURES),
         "price_boolean_features": len(PRICE_BOOLEAN_FEATURES),
-        "clustering_feature_count": len(CLUSTERING_FEATURES),
         "leakage_columns_checked": len(leakage_columns()),
         "market_transformed_dim": int(transformed_market.shape[1]),
         "umkm_rows": int(len(umkm)),

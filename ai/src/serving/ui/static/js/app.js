@@ -996,7 +996,6 @@ function renderRoomsTable(payload = null) {
               .join("")}
           </span>
         </td>
-        <td>${escapeHtml(room.cluster_label || "Belum ada segmen")}</td>
         <td class="tabular">${formatRupiah(room.actual_dummy_price)}</td>
         <td class="tabular">${formatRupiah(room.predicted_market_price)}</td>
         <td>${escapeHtml(positioningLabel(room.market_positioning))}</td>

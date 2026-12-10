@@ -1,4 +1,4 @@
-"""Feature, price model, clustering, and intent model checks.
+"""Feature, price model, and intent model checks.
 
 These tests read the persisted artifacts only. They never retrain a model or
 rebuild the vector index.
@@ -14,7 +14,6 @@ import pytest
 
 from ai.config import ROOT, load_settings
 from ai.data_sources import load_rooms
-from ai.src.clustering.train_cluster import FEATURES as CLUSTERING_FEATURES
 from ai.src.features.build_features import (
     PRICE_FEATURE_COLUMNS,
     assert_no_leakage,
@@ -105,36 +104,6 @@ def test_price_prediction_is_valid_for_all_20_rooms(rooms_doc: dict) -> None:
         assert result["model_version"] == "price-ensemble-v2"
         assert "bukan harga resmi" in result["disclaimer"]
         assert "Mamikos" in result["disclaimer"]
-
-
-def test_cluster_artifacts_cover_20_rooms_without_price_features(rooms_doc: dict) -> None:
-    assignments = json.loads((MODEL_DIR / "cluster_assignments.json").read_text(encoding="utf-8"))
-    meta = json.loads((MODEL_DIR / "cluster_meta.json").read_text(encoding="utf-8"))
-    manifest = json.loads((ROOT / "outputs" / "run_manifest.json").read_text(encoding="utf-8"))
-
-    assert len(assignments) == 20
-    room_codes = {str(room["room_code"]) for room in rooms_doc["rooms"]}
-    assert {str(row["room_code"]) for row in assignments} == room_codes
-    assert len({int(row["cluster_id"]) for row in assignments}) == 4
-    assert {str(row["cluster_label"]) for row in assignments} == {
-        "Premium AC",
-        "Luas Non-AC",
-        "Ekonomis Non-AC",
-        "Standar Non-AC",
-    }
-
-    features = list(meta["features"])
-    assert len(features) == 10
-    assert not [feature for feature in features if "price" in feature.casefold()]
-    assert all("price_monthly" not in row for row in assignments)
-
-    assert len(CLUSTERING_FEATURES) == 10
-    assert not [feature for feature in CLUSTERING_FEATURES if "price" in feature.casefold()]
-
-    assert all(stage["status"] == "passed" for stage in manifest["stages"].values())
-    assert manifest["dataset"]["mamikos_used"] is False
-    assert manifest["dataset"]["n_samples"] == 20
-    assert abs(float(manifest["selection"]["metrics"]["silhouette"]) - 0.624696) < 1e-9
 
 
 def test_intent_classifier_predicts_all_8_classes() -> None:

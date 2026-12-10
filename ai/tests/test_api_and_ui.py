@@ -289,18 +289,15 @@ def test_rooms_analysis_endpoint(client: TestClient) -> None:
     assert data["meta"]["rooms_available"] == 12
     assert data["meta"]["is_dummy"] is True
     assert data["meta"]["price_model_version"] == "price-ensemble-v2"
-    assert data["meta"]["cluster_model_version"] == "cluster-d-k4-v1"
 
     room = next(item for item in data["rooms"] if item["room_code"] == "A1")
     assert room["actual_dummy_price"] == 1500000
     assert room["predicted_market_price"] == 1632791
-    assert room["cluster_label"] == "Premium AC"
     assert room["is_dummy"] is True
     assert room["status"] == "tersedia"
 
     for item in data["rooms"]:
         assert item["predicted_market_price"] is not None
-        assert item["cluster_label"] is not None
 
 
 def test_retrieve_endpoint(client: TestClient) -> None:

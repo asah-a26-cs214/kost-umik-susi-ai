@@ -25,8 +25,7 @@ COPY data ./data
 RUN python -m ai.src.rag.build_corpus && \
     python -m ai.src.rag.build_index && \
     python -m ai.src.regression.train_price && \
-    python -m ai.src.intent.train_intent && \
-    python -m ai.src.clustering.train_cluster
+    python -m ai.src.intent.train_intent
 
 # Hugging Face Spaces menjalankan container sebagai user non-root (uid 1000)
 RUN useradd -m -u 1000 user && chown -R user:user /app

@@ -247,8 +247,6 @@ class RoomAnalysisItem(BaseModel):
     predicted_market_price: int | None = None
     price_diff: int | None = None
     market_positioning: str | None = None
-    cluster_label: str | None = None
-    cluster_id: int | None = None
     is_dummy: bool = True
     updated_at: str | None = None
 
@@ -258,7 +256,6 @@ class RoomsAnalysisMeta(BaseModel):
     rooms_available: int
     is_dummy: bool
     price_model_version: str | None = None
-    cluster_model_version: str | None = None
 
 
 class RoomsAnalysisData(BaseModel):

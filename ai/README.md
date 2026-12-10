@@ -11,7 +11,7 @@ Layanan ini menggabungkan empat kemampuan:
    aturan kos.
 2. Mengklasifikasikan pertanyaan ke 8 intent.
 3. Mengestimasi harga pasar bulanan kamar.
-4. Menyajikan analisis 20 kamar beserta label cluster.
+4. Menyajikan analisis 20 kamar beserta perbandingan harga pasar.
 
 Semua jawaban faktual berasal dari data lokal. Gemini adalah komponen opsional,
 bukan satu-satunya sumber jawaban. Tanpa `GEMINI_API_KEY`, layanan tetap
@@ -39,8 +39,6 @@ ai/
       prompts.py             Prompt zero-shot dan few-shot Gemini
       train_intent.py        TF-IDF + LinearSVC dan LogisticRegression
       predict_intent.py      Tiga mode: local_tfidf, gemini_zero_shot, gemini_few_shot
-    clustering/
-      train_cluster.py       Stage-gate 00 sampai 04, 4 konfigurasi, k=2..4
     rag/
       build_corpus.py        Corpus 62 dokumen dari data UMKM
       build_index.py         FAISS + provider embedding
@@ -143,8 +141,8 @@ Gemini palsu berisi `Rp9.999.999` untuk membuktikan jalur ini.
 
 | Sumber | Dipakai di | Tidak dipakai di |
 |---|---|---|
-| Mamikos 9.501 listing | Training harga | RAG, chatbot, clustering |
-| 20 kamar UMKM dummy | RAG, chatbot, clustering | Klaim data produksi |
+| Mamikos 9.501 listing | Training harga | RAG, chatbot |
+| 20 kamar UMKM dummy | RAG, chatbot, analisis harga | Klaim data produksi |
 | FAQ 22 dan policy 16 | RAG, chatbot | Klaim aturan resmi |
 | 196 contoh intent | Training/evaluasi intent | Klaim performa produksi |
 
@@ -160,13 +158,10 @@ overview, 22 FAQ, dan 16 policy. Manifest mencatat `mamikos_docs: 0` dan
 | Metadata harga | `ai/models/price_model_meta.json` | `price-hgb-v1` | Interval P10-P90, importance |
 | Model intent | `ai/models/intent_fallback.joblib` | `intent-tfidf-linearsvc-v1` | Macro-F1 0.7436 |
 | Metadata intent | `ai/models/intent_meta.json` | `intent-tfidf-linearsvc-v1` | Kelas dan metrik |
-| Model cluster | `ai/models/cluster_model.joblib` | `cluster-d-k4-v1` | Silhouette 0.624696 |
-| Assignment cluster | `ai/models/cluster_assignments.json` | `cluster-d-k4-v1` | 20 baris |
 | Index RAG | `ai/indexes/faiss/` | `rag-index-v1-7f8ca5ef93ee` | Recall@5 1.000 |
 
 Detail metrik ada di `reports/price_prediction.md`,
-`reports/intent_classification.md`, `reports/clustering.md`, dan
-`reports/rag_retrieval.md`.
+`reports/intent_classification.md`, dan `reports/rag_retrieval.md`.
 
 ## 7. Endpoint
 
@@ -177,7 +172,7 @@ Detail metrik ada di `reports/price_prediction.md`,
 | POST | `/api/v1/chat/stream` | Opsional | SSE `meta`, `token`, `sources`, `done` |
 | POST | `/api/v1/classify-intent` | Opsional | 8 kelas intent |
 | POST | `/api/v1/predict-price` | Opsional | Harga pasar dan rentang |
-| GET | `/api/v1/rooms-analysis` | Opsional | 20 kamar dan cluster |
+| GET | `/api/v1/rooms-analysis` | Opsional | 20 kamar dan perbandingan harga |
 | POST | `/api/v1/retrieve` | Opsional | Inspeksi retrieval |
 | GET | `/` | Tidak | Integrated UI |
 | GET | `/docs` | Tidak | Swagger UI |
@@ -210,7 +205,6 @@ python3 -m ai.src.rag.build_corpus
 python3 -m ai.src.rag.build_index
 python3 -m ai.src.regression.train_price
 python3 -m ai.src.intent.train_intent
-python3 -m ai.src.clustering.train_cluster
 
 npm install
 npm run build:ui
@@ -255,9 +249,7 @@ Test notes lengkap ada di `reports/test_notes.md`.
 1. R2 harga 0.7390, di bawah target 0.80.
 2. Smoke test Gemini lokal lolos, tetapi evaluasi penuh dan perbandingan mode belum dijalankan ulang.
 3. Data 20 kamar, FAQ, policy, dan intent masih dummy.
-4. Clustering n=20, satu lokasi, gender campur. Metrik internal tidak stabil
-   untuk generalisasi.
-5. Model intent lokal mentah masih salah memetakan sebagian pertanyaan, misalnya
+4. Model intent lokal mentah masih salah memetakan sebagian pertanyaan, misalnya
    "biaya admin" ke `tanya_fasilitas`. Guardrail topik biaya mengoreksi kasus
    ini di orchestrator, tetapi model mentahnya belum layak disebut produksi.
 6. Klarifikasi pertanyaan ambigu 5/5 pada golden set, tetapi ukuran test kecil

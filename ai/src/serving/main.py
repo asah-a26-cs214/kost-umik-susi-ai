@@ -195,16 +195,6 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     def started_of(request: Request) -> float:
         return getattr(request.state, "started", time.perf_counter())
 
-    def read_cluster_assignments() -> dict[str, dict[str, Any]]:
-        path = settings.model_dir / "cluster_assignments.json"
-        if not path.exists():
-            return {}
-        try:
-            rows = json.loads(path.read_text(encoding="utf-8"))
-        except json.JSONDecodeError:
-            return {}
-        return {str(row.get("room_code")): row for row in rows if row.get("room_code")}
-
     def read_price_predictions() -> dict[str, dict[str, Any]]:
         if not PRICE_PREDICTIONS_PATH.exists():
             return {}
@@ -309,10 +299,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         base = bot.health()
         price_meta = settings.model_dir / "price_model_meta.json"
         intent_meta = settings.model_dir / "intent_meta.json"
-        cluster_meta = settings.model_dir / "cluster_meta.json"
         price_version = None
         intent_version = None
-        cluster_version = None
         if price_meta.exists():
             try:
                 price_version = json.loads(price_meta.read_text(encoding="utf-8")).get("model_version")
@@ -323,15 +311,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 intent_version = json.loads(intent_meta.read_text(encoding="utf-8")).get("model_version")
             except json.JSONDecodeError:
                 pass
-        if cluster_meta.exists():
-            try:
-                cluster_version = json.loads(cluster_meta.read_text(encoding="utf-8")).get("model_version")
-            except json.JSONDecodeError:
-                pass
         checks = {
             "price_model": price_meta.exists(),
             "intent_model": intent_meta.exists(),
-            "cluster_model": cluster_meta.exists(),
             "rag_index": bool(base["rag_ready"]),
         }
         data = {
@@ -340,7 +322,6 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             "version": APP_VERSION,
             "price_model_version": price_version,
             "intent_model_version": intent_version,
-            "cluster_model_version": cluster_version,
             "index_version": base["index_version"],
             "gemini_configured": base["gemini_configured"],
             "rooms_total": base["rooms_total"],
@@ -533,13 +514,11 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         rate_limit(request, settings)
         require_internal_key(settings, request.headers.get("X-Internal-Key"))
         rooms_doc = load_rooms(settings)
-        clusters = read_cluster_assignments()
         predictions = read_price_predictions()
         items: list[RoomAnalysisItem] = []
         for room in rooms_doc.get("rooms", []):
             code = str(room["room_code"])
             prediction = predictions.get(code, {})
-            cluster = clusters.get(code, {})
             actual = int(round(float(room.get("price_monthly") or 0)))
             predicted = prediction.get("predicted_market_price")
             predicted_int = int(round(float(predicted))) if predicted not in (None, "") else None
@@ -560,8 +539,6 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                     predicted_market_price=predicted_int,
                     price_diff=diff_int,
                     market_positioning=prediction.get("market_positioning"),
-                    cluster_label=cluster.get("cluster_label"),
-                    cluster_id=int(cluster["cluster_id"]) if cluster.get("cluster_id") is not None else None,
                     is_dummy=bool(room.get("is_dummy", True)),
                     updated_at=room.get("updated_at"),
                 )
@@ -574,9 +551,6 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 is_dummy=bool(rooms_doc.get("is_dummy", True)),
                 price_model_version=json.loads((settings.model_dir / "price_model_meta.json").read_text(encoding="utf-8")).get("model_version")
                 if (settings.model_dir / "price_model_meta.json").exists()
-                else None,
-                cluster_model_version=json.loads((settings.model_dir / "cluster_meta.json").read_text(encoding="utf-8")).get("model_version")
-                if (settings.model_dir / "cluster_meta.json").exists()
                 else None,
             ),
         )
