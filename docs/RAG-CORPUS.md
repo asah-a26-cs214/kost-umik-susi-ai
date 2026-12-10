@@ -7,14 +7,14 @@ Status: **dummy**. Corpus ini dibangun hanya dari data internal UMKM di
 |---|---|
 | Corpus version | `rag-corpus-v2` |
 | Chunking version | `rag-chunk-v1` |
-| Dokumen dasar | **88** |
-| Chunk terindeks | **88** |
+| Dokumen dasar | **89** |
+| Chunk terindeks | **89** |
 | Sumber | `umkm_rooms.json`, `faq.json`, `policy.json` |
 | Temuan PII | **0** |
 | Temuan Mamikos | **0** |
-| Content hash | `0c6de9be7b215649970f3ae3c48ad4760b027527225686b1c8d82218bc63e8d4` |
+| Content hash | `bbfcf7bdee5b91497507af5011910fcb745db26df52c3e77e520ecf9dd7661ac` |
 | File dokumen | `ai/indexes/corpus.jsonl` |
-| Dibuat | `2026-12-09T14:33:31+00:00` |
+| Dibuat | `2026-12-10T15:06:01+00:00` |
 
 ## 1. Komposisi dokumen
 
@@ -25,7 +25,7 @@ Status: **dummy**. Corpus ini dibangun hanya dari data internal UMKM di
 | `property` | 1 | 1 |
 | `faq` | 22 | 22 |
 | `policy` | 16 | 16 |
-| **Total** | **88** | **88** |
+| **Total** | **89** | **89** |
 
 - `room`: satu dokumen utuh per kamar UMKM, berisi kode, tipe, rumah, lantai,
   harga, status, ukuran, pendingin, kamar mandi, fasilitas, dan deskripsi.

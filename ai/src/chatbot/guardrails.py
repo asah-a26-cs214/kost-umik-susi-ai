@@ -164,16 +164,21 @@ PRICE_TOPIC_PATTERN = re.compile(
 )
 
 GREETING_PATTERN = re.compile(
-    r"\b(halo|hai|hi|pagi|siang|malam|assalamualaikum|terima kasih|makasih|sampai jumpa)\b",
+    r"\b(halo+|hai+|hi|hello|helo|pagi|siang|sore|malam|assalamualaikum|permisi|terima kasih|makasih|thanks|sampai jumpa)\b",
     re.IGNORECASE,
 )
 
 STRONG_TOPIC_PATTERN = re.compile(
     r"\b(kamar|kos|harga|biaya|fasilitas|ac|wifi|mandi|kosong|tersedia|terisi|"
     r"aturan|jam|tamu|hewan|masak|deposit|listrik|air|sewa|booking|survei|"
-    r"lokasi|alamat|jarak|kampus|peta|putra|putri|campur)\b",
+    r"lokasi|alamat|jarak|kampus|peta|putra|putri|campur|parkir|mobil|motor)\b",
     re.IGNORECASE,
 )
+
+
+def is_valid_greeting(message: str) -> bool:
+    """True hanya jika pesan memang berisi sapaan atau ucapan terima kasih."""
+    return bool(GREETING_PATTERN.search(str(message or "")))
 
 
 def keyword_intent_hint(message: str) -> str | None:

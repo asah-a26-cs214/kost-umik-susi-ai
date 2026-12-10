@@ -78,8 +78,8 @@ def test_corpus_has_zero_mamikos_and_zero_pii() -> None:
     manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
     documents = _load_documents()
 
-    assert manifest["doc_count"] == 88
-    assert len(documents) == 88
+    assert manifest["doc_count"] == 89
+    assert len(documents) == 89
     assert manifest["source"] == "umkm_only"
     assert manifest["mamikos_docs"] == 0
     assert manifest["pii_findings"] == 0
@@ -90,7 +90,7 @@ def test_corpus_has_zero_mamikos_and_zero_pii() -> None:
         "faq": 22,
         "policy": 16,
         "static_profile": 1,
-        "static_faq": 21,
+        "static_faq": 22,
         "market_insight": 4,
     }
 

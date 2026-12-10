@@ -34,6 +34,7 @@ from ai.src.chatbot.guardrails import (
     GuardrailError,
     complaint_keyword_hint,
     is_ambiguous_short,
+    is_valid_greeting,
     keyword_intent_hint,
     obvious_out_of_context,
     post_check,
@@ -321,17 +322,28 @@ class ChatOrchestrator:
 
         matched_static = match_static_faq(message)
         if intent == "sapaan_umum" and matched_static is None:
+            if is_valid_greeting(message):
+                return ChatbotResult(
+                    reply=deterministic_answer(
+                        message, intent, self.rooms_doc, self.faq_doc, self.policy_doc, [], None
+                    ),
+                    intent=intent,
+                    confidence=confidence,
+                    sources=[],
+                    fallback=False,
+                    mode=mode,
+                    latency_ms=(time.perf_counter() - started) * 1000,
+                    notes=[f"intent_engine:{intent_engine}", "greeting_route"],
+                )
             return ChatbotResult(
-                reply=deterministic_answer(
-                    message, intent, self.rooms_doc, self.faq_doc, self.policy_doc, [], None
-                ),
+                reply=clarification_reply(),
                 intent=intent,
-                confidence=confidence,
+                confidence=min(confidence, 0.44),
                 sources=[],
-                fallback=True,
+                fallback=False,
                 mode=mode,
                 latency_ms=(time.perf_counter() - started) * 1000,
-                notes=[f"intent_engine:{intent_engine}", "greeting_route"],
+                notes=[f"intent_engine:{intent_engine}", "non_greeting_clarification"],
             )
         if intent == "sapaan_umum" and matched_static is not None:
             intent = str(matched_static.get("intent") or "tanya_aturan")

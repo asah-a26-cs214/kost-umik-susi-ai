@@ -79,7 +79,16 @@
       "intent": "tanya_lokasi",
       "question": "Apakah jalan menuju kost bisa dilewati mobil?",
       "answer": "Bisa, jalan menuju Kost Umik Susi dapat dilewati mobil.",
-      "tags": ["akses", "jalan", "mobil", "lokasi"]
+      "tags": ["akses jalan", "lewat mobil", "jalan masuk", "gang"]
+    },
+    {
+      "id": "kb-faq-22",
+      "topic": "parkir",
+      "category": "aturan_kost",
+      "intent": "tanya_aturan",
+      "question": "Apakah diperbolehkan membawa atau parkir mobil?",
+      "answer": "Parkir motor tersedia untuk penghuni. Untuk membawa atau parkir mobil, kapasitasnya terbatas sehingga perlu konfirmasi terlebih dahulu kepada pengelola melalui WhatsApp. Jalan menuju Kost Umik Susi sendiri dapat dilewati mobil.",
+      "tags": ["parkir mobil", "membawa mobil", "bawa mobil", "parkir motor", "parkir"]
     },
     {
       "id": "kb-faq-09",

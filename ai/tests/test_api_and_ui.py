@@ -73,7 +73,7 @@ def test_health_envelope_and_versions(client: TestClient) -> None:
     assert data["index_version"]
     assert data["rooms_total"] == 20
     assert data["rooms_available"] == 12
-    assert data["corpus_docs"] == 88
+    assert data["corpus_docs"] == 89
     assert data["gemini_configured"] == bool(SETTINGS.gemini_api_key)
     assert all(data["checks"].values())
     assert body["meta"]["request_id"] == response.headers["X-Request-ID"]
