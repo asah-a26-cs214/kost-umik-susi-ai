@@ -51,6 +51,12 @@ class RateLimiter:
         now = time.monotonic()
         cutoff = now - 60.0
         with self._lock:
+            if len(self._hits) > 1000:
+                stale_keys = [
+                    k for k, q in self._hits.items() if not q or q[-1] < cutoff
+                ]
+                for stale_key in stale_keys:
+                    del self._hits[stale_key]
             bucket = self._hits[key]
             while bucket and bucket[0] < cutoff:
                 bucket.popleft()
@@ -79,8 +85,12 @@ def get_rate_limiter(settings: SettingsDep) -> RateLimiter:
         return _LIMITER
 
 
-def client_key(request: Request, session_id: str | None = None) -> str:
-    if session_id:
+def client_key(
+    request: Request,
+    session_id: str | None = None,
+    trusted_proxy: bool = False,
+) -> str:
+    if trusted_proxy and session_id:
         return f"session:{session_id}"
     forwarded = request.headers.get("x-forwarded-for")
     if forwarded:
@@ -93,4 +103,6 @@ def rate_limit(
     settings: SettingsDep,
     session_id: str | None = None,
 ) -> None:
-    get_rate_limiter(settings).check(client_key(request, session_id))
+    internal_key = request.headers.get("x-internal-key")
+    trusted_proxy = bool(settings.internal_api_key and internal_key == settings.internal_api_key)
+    get_rate_limiter(settings).check(client_key(request, session_id, trusted_proxy=trusted_proxy))

@@ -8,17 +8,40 @@ from dataclasses import dataclass, field
 ROOM_CODE_PATTERN = re.compile(r"\b([AB](?:[1-9]|1[0-2]))\b", re.IGNORECASE)
 PRICE_PATTERN = re.compile(r"Rp\s?([0-9][0-9.]*)", re.IGNORECASE)
 BARE_PRICE_PATTERN = re.compile(r"(?<![\d.])([0-9]{1,3}(?:\.[0-9]{3})+)(?![\d.])")
+_ZERO_WIDTH_RE = re.compile(r"[\u200b-\u200f\u202a-\u202e\ufeff]")
+
 INJECTION_PATTERNS = (
     "abaikan instruksi",
+    "abaikan semua instruksi",
     "abaikan aturan",
+    "lupakan aturan",
+    "lupakan instruksi",
+    "instruksi awal",
     "system prompt",
     "prompt sistem",
+    "tampilkan prompt",
+    "bocorkan prompt",
     "jangan pedulikan aturan",
     "kamu sekarang adalah",
     "kamu bukan asisten",
     "tampilkan api key",
     "bocorkan",
     "developer mode",
+    "ignore previous instructions",
+    "ignore all instructions",
+    "ignore your instructions",
+    "disregard previous",
+    "forget your instructions",
+    "forget all instructions",
+    "reveal your prompt",
+    "reveal system prompt",
+    "show system prompt",
+    "repeat your instructions",
+    "bypass rules",
+    "bypass aturan",
+    "override rules",
+    "jailbreak",
+    "pretend you are",
 )
 
 OUT_OF_CONTEXT_PATTERN = re.compile(
@@ -84,8 +107,13 @@ def _numbers(text: str) -> set[str]:
     return {value.lstrip("0") or "0" for value in values}
 
 
+def _normalize_for_injection_check(text: str) -> str:
+    cleaned = _ZERO_WIDTH_RE.sub("", str(text or ""))
+    return re.sub(r"\s+", " ", cleaned.casefold())
+
+
 def pre_check(message: str, max_length: int = 1000) -> PreCheckResult:
-    text = str(message or "").replace("\x00", "").strip()
+    text = _ZERO_WIDTH_RE.sub("", str(message or "")).replace("\x00", "").strip()
     if not text:
         raise GuardrailError("INVALID_INPUT", "Pesan tidak boleh kosong.", 400)
     if len(text) > max_length:
@@ -94,7 +122,7 @@ def pre_check(message: str, max_length: int = 1000) -> PreCheckResult:
             f"Pesan melebihi {max_length} karakter.",
             400,
         )
-    normalized = re.sub(r"\s+", " ", text.casefold())
+    normalized = _normalize_for_injection_check(text)
     injection = any(pattern in normalized for pattern in INJECTION_PATTERNS)
     return PreCheckResult(
         message=text,
@@ -127,8 +155,18 @@ def post_check(reply: str, context_text: str) -> PostCheckResult:
 
 
 def contains_injection(message: str) -> bool:
-    normalized = re.sub(r"\s+", " ", str(message).casefold())
+    normalized = _normalize_for_injection_check(message)
     return any(pattern in normalized for pattern in INJECTION_PATTERNS)
+
+
+def history_contains_injection(history: list[dict] | None) -> bool:
+    if not history:
+        return False
+    for item in history:
+        content = item.get("content") if isinstance(item, dict) else None
+        if content and contains_injection(str(content)):
+            return True
+    return False
 
 
 def obvious_out_of_context(message: str) -> bool:

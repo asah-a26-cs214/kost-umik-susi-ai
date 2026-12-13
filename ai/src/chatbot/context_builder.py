@@ -2,7 +2,18 @@
 
 from __future__ import annotations
 
+import re
 from typing import Any, Iterable
+
+_PROMPT_HEADER_RE = re.compile(
+    r"(?im)^(RIWAYAT PERCAKAPAN|KONTEKS FAKTUAL|PERTANYAAN PENGGUNA|JAWABAN BER-SITASI|SYSTEM|DEVELOPER)\s*:"
+)
+
+
+def sanitize_prompt_text(text: str) -> str:
+    cleaned = str(text or "").replace("\x00", "").strip()
+    cleaned = _PROMPT_HEADER_RE.sub(lambda m: f"[{m.group(1)}]", cleaned)
+    return cleaned
 
 
 def _money(value: Any) -> str:
@@ -61,7 +72,8 @@ def format_history(history: Iterable[dict[str, Any]] | None, limit: int = 6) -> 
     lines: list[str] = []
     for item in items:
         role = "Pengguna" if item.get("role") == "user" else "Asisten"
-        content = str(item.get("content") or "").strip()
+        content = sanitize_prompt_text(str(item.get("content") or ""))
+        content = re.sub(r"\s+", " ", content)[:800]
         if content:
             lines.append(f"{role}: {content}")
     return "\n".join(lines) if lines else "(belum ada riwayat)"

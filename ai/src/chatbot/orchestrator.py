@@ -33,6 +33,7 @@ from ai.src.chatbot.gemini_client import (
 from ai.src.chatbot.guardrails import (
     GuardrailError,
     complaint_keyword_hint,
+    history_contains_injection,
     is_ambiguous_short,
     is_valid_greeting,
     keyword_intent_hint,
@@ -231,7 +232,7 @@ class ChatOrchestrator:
         room_code = (context or {}).get("room_code")
         room_code = str(room_code).upper() if room_code else None
 
-        if pre.injection_detected:
+        if pre.injection_detected or history_contains_injection(history):
             return ChatbotResult(
                 reply=refusal_reply(),
                 intent="di_luar_konteks",
@@ -240,7 +241,11 @@ class ChatOrchestrator:
                 fallback=True,
                 mode="fallback_only",
                 latency_ms=(time.perf_counter() - started) * 1000,
-                notes=["prompt_injection_blocked"],
+                notes=[
+                    "prompt_injection_blocked"
+                    if pre.injection_detected
+                    else "history_injection_blocked"
+                ],
             )
 
         intent, confidence, intent_fallback, intent_engine = self._classify(message, mode)

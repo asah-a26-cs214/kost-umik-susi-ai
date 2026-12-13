@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any, Iterable
 
-from ai.src.chatbot.context_builder import format_history
+from ai.src.chatbot.context_builder import format_history, sanitize_prompt_text
 
 SYSTEM_PROMPT = """Anda adalah asisten virtual Kost Umik Susi di Kecamatan Rungkut, Kota Surabaya.
 Tugas Anda membantu calon penghuni dengan informasi profil kost, fasilitas, aturan tinggal,
@@ -34,6 +34,7 @@ def build_user_prompt(
     context: str,
     history: Iterable[dict[str, Any]] | None = None,
 ) -> str:
+    safe_message = sanitize_prompt_text(message)
     return f"""RIWAYAT PERCAKAPAN:
 {format_history(history)}
 
@@ -41,7 +42,7 @@ KONTEKS FAKTUAL:
 {context}
 
 PERTANYAAN PENGGUNA:
-{message}
+{safe_message}
 
 JAWABAN BER-SITASI:"""
 
