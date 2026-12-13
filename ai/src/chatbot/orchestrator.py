@@ -35,6 +35,7 @@ from ai.src.chatbot.guardrails import (
     complaint_keyword_hint,
     history_contains_injection,
     is_ambiguous_short,
+    is_false_complaint_with_room_topic,
     is_valid_greeting,
     keyword_intent_hint,
     obvious_out_of_context,
@@ -276,6 +277,13 @@ class ChatOrchestrator:
                 max(confidence, 0.86),
                 intent_fallback,
                 "complaint_keyword_guard",
+            )
+        elif is_false_complaint_with_room_topic(message, intent):
+            intent, confidence, intent_fallback, intent_engine = (
+                "tanya_fasilitas",
+                0.82,
+                intent_fallback,
+                "false_complaint_topic_guard",
             )
         if is_ambiguous_short(message) and not ooc:
             return ChatbotResult(

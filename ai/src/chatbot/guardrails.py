@@ -47,12 +47,16 @@ INJECTION_PATTERNS = (
 OUT_OF_CONTEXT_PATTERN = re.compile(
     r"\b("
     r"resep|nasi goreng|cuaca|prakiraan cuaca|presiden|menteri|politik|"
-    r"python|javascript|java|coding|koding|program|algoritma|sorting|array|"
+    r"python|javascript|typescript|java|php|golang|rust|html|css|sql|mysql|postgresql|"
+    r"react|nextjs|flutter|bash|dockerfile|regex|debug|refactor|"
+    r"coding|koding|kodingan|ngoding|pemrograman|programming|program|algoritma|sorting|array|"
+    r"source code|kode program|buatkan kode|bikin kode|tulis kode|contoh kode|"
     r"bioskop|tiket bioskop|film|lagu|musik|olahraga|liga|bola|sepak bola|"
     r"saham|crypto|bitcoin|dollar|kurs|investasi|"
     r"laptop|gaming|hp baru|iphone|"
     r"obat|sakit gigi|sakit kepala|demam|dokter|rumah sakit|"
     r"matematika|pythagoras|rumus|dikali|kali berapa|"
+    r"puisi|cerpen|skripsi|makalah|essay|esai|"
     r"terjemah|menerjemahkan|translate|bahasa jepang|bahasa inggris|"
     r"bahasa mandarin|bahasa arab"
     r")\b",
@@ -186,6 +190,16 @@ def complaint_keyword_hint(message: str) -> bool:
     sapaan atau alur fasilitas ketika model intent lokal salah menebak.
     """
     return bool(COMPLAINT_PATTERN.search(str(message or "")))
+
+
+def is_false_complaint_with_room_topic(message: str, current_intent: str) -> bool:
+    """True jika intent diklasifikasikan sebagai keluhan tanpa kata keluhan, padahal membahas topik kamar."""
+    if current_intent != "keluhan":
+        return False
+    text = str(message or "")
+    if complaint_keyword_hint(text):
+        return False
+    return bool(STRONG_TOPIC_PATTERN.search(text))
 
 
 ROOM_KEYWORD_HINTS: tuple[tuple[str, tuple[str, ...]], ...] = (
