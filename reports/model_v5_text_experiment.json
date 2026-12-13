@@ -1,0 +1,299 @@
+{
+  "anti_leakage_audit": {
+    "price_hits_before": 809,
+    "price_hits_after_desc": 0,
+    "price_hits_after_title": 0
+  },
+  "tag_signal_summary": [
+    {
+      "tag": "txt_is_residence_exclusive",
+      "n_true": 966,
+      "pct": 10.3338,
+      "median_ada": 1550000.0,
+      "median_tidak": 900000.0,
+      "r_log_price": 0.3247
+    },
+    {
+      "tag": "txt_is_perumahan_cluster",
+      "n_true": 994,
+      "pct": 10.6333,
+      "median_ada": 1300000.0,
+      "median_tidak": 900000.0,
+      "r_log_price": 0.1583
+    },
+    {
+      "tag": "txt_is_coliving_guesthouse",
+      "n_true": 347,
+      "pct": 3.712,
+      "median_ada": 1500000.0,
+      "median_tidak": 950000.0,
+      "r_log_price": 0.1544
+    },
+    {
+      "tag": "txt_is_baru_renov",
+      "n_true": 749,
+      "pct": 8.0124,
+      "median_ada": 1300000.0,
+      "median_tidak": 900000.0,
+      "r_log_price": 0.1449
+    },
+    {
+      "tag": "txt_near_main_road",
+      "n_true": 2448,
+      "pct": 26.1874,
+      "median_ada": 1100000.0,
+      "median_tidak": 900000.0,
+      "r_log_price": 0.0931
+    },
+    {
+      "tag": "txt_is_syariah_keluarga",
+      "n_true": 697,
+      "pct": 7.4561,
+      "median_ada": 1050000.0,
+      "median_tidak": 950000.0,
+      "r_log_price": 0.0459
+    },
+    {
+      "tag": "txt_is_apartemen_paviliun",
+      "n_true": 74,
+      "pct": 0.7916,
+      "median_ada": 1375000.0,
+      "median_tidak": 950000.0,
+      "r_log_price": 0.045
+    }
+  ],
+  "super_ensemble_weights": {
+    "T0_Baseline_v3": {
+      "CatBoost": 0.6,
+      "XGBoost": 0.15,
+      "LightGBM": 0.15,
+      "ExtraTrees": 0.1
+    },
+    "T1_Structured_Tags": {
+      "CatBoost": 0.6,
+      "XGBoost": 0.15,
+      "LightGBM": 0.15,
+      "ExtraTrees": 0.1
+    },
+    "T2_TFIDF_SVD_Ridge": {
+      "CatBoost": 0.6,
+      "XGBoost": 0.15,
+      "LightGBM": 0.15,
+      "ExtraTrees": 0.1
+    },
+    "T3_Combined_All": {
+      "CatBoost": 0.6,
+      "XGBoost": 0.15,
+      "LightGBM": 0.15,
+      "ExtraTrees": 0.1
+    }
+  },
+  "oof_results": [
+    {
+      "mode": "T1_Structured_Tags",
+      "model": "SuperEnsemble",
+      "oof_rmse_log": 0.216925,
+      "oof_r2_log": 0.786644,
+      "r2": 0.758432,
+      "mae": 172923.845735,
+      "rmse": 267807.189123,
+      "mape_pct": 16.223181,
+      "median_ae": 117324.200181,
+      "seconds": 40.3
+    },
+    {
+      "mode": "T0_Baseline_v3",
+      "model": "SuperEnsemble",
+      "oof_rmse_log": 0.217364,
+      "oof_r2_log": 0.785778,
+      "r2": 0.757357,
+      "mae": 173422.585407,
+      "rmse": 268401.900108,
+      "mape_pct": 16.26835,
+      "median_ae": 117190.116936,
+      "seconds": 37.5
+    },
+    {
+      "mode": "T1_Structured_Tags",
+      "model": "CatBoost",
+      "oof_rmse_log": 0.217509,
+      "oof_r2_log": 0.785493,
+      "r2": 0.756958,
+      "mae": 173946.004473,
+      "rmse": 268622.810572,
+      "mape_pct": 16.315743,
+      "median_ae": 116737.54062,
+      "seconds": 40.3
+    },
+    {
+      "mode": "T0_Baseline_v3",
+      "model": "CatBoost",
+      "oof_rmse_log": 0.217913,
+      "oof_r2_log": 0.784695,
+      "r2": 0.756448,
+      "mae": 174182.07097,
+      "rmse": 268904.497274,
+      "mape_pct": 16.354292,
+      "median_ae": 117473.50964,
+      "seconds": 37.5
+    },
+    {
+      "mode": "T2_TFIDF_SVD_Ridge",
+      "model": "SuperEnsemble",
+      "oof_rmse_log": 0.217928,
+      "oof_r2_log": 0.784666,
+      "r2": 0.756319,
+      "mae": 174031.239576,
+      "rmse": 268975.369149,
+      "mape_pct": 16.304792,
+      "median_ae": 116053.939464,
+      "seconds": 52.6
+    },
+    {
+      "mode": "T3_Combined_All",
+      "model": "SuperEnsemble",
+      "oof_rmse_log": 0.218005,
+      "oof_r2_log": 0.784512,
+      "r2": 0.755828,
+      "mae": 174137.12707,
+      "rmse": 269246.404285,
+      "mape_pct": 16.309035,
+      "median_ae": 116561.918814,
+      "seconds": 57.6
+    },
+    {
+      "mode": "T2_TFIDF_SVD_Ridge",
+      "model": "CatBoost",
+      "oof_rmse_log": 0.218845,
+      "oof_r2_log": 0.782849,
+      "r2": 0.75451,
+      "mae": 175214.24044,
+      "rmse": 269972.370333,
+      "mape_pct": 16.413494,
+      "median_ae": 116757.302682,
+      "seconds": 52.6
+    },
+    {
+      "mode": "T3_Combined_All",
+      "model": "CatBoost",
+      "oof_rmse_log": 0.218955,
+      "oof_r2_log": 0.782631,
+      "r2": 0.753878,
+      "mae": 175422.443294,
+      "rmse": 270319.392732,
+      "mape_pct": 16.42349,
+      "median_ae": 117201.801022,
+      "seconds": 57.6
+    }
+  ],
+  "holdout_results": [
+    {
+      "mode": "T1_Structured_Tags",
+      "model": "SuperEnsemble",
+      "ho_rmse_log": 0.224443,
+      "ho_r2_log": 0.781984,
+      "r2": 0.728213,
+      "mae": 181928.529507,
+      "rmse": 299818.803749,
+      "mape_pct": 16.378452,
+      "median_ae": 113028.790418
+    },
+    {
+      "mode": "T0_Baseline_v3",
+      "model": "SuperEnsemble",
+      "ho_rmse_log": 0.224646,
+      "ho_r2_log": 0.78159,
+      "r2": 0.729774,
+      "mae": 181838.00496,
+      "rmse": 298956.56095,
+      "mape_pct": 16.395059,
+      "median_ae": 112894.230999
+    },
+    {
+      "mode": "T3_Combined_All",
+      "model": "SuperEnsemble",
+      "ho_rmse_log": 0.224802,
+      "ho_r2_log": 0.781286,
+      "r2": 0.725769,
+      "mae": 182861.285998,
+      "rmse": 301164.057765,
+      "mape_pct": 16.364979,
+      "median_ae": 112086.627799
+    },
+    {
+      "mode": "T2_TFIDF_SVD_Ridge",
+      "model": "SuperEnsemble",
+      "ho_rmse_log": 0.22516,
+      "ho_r2_log": 0.780589,
+      "r2": 0.726023,
+      "mae": 183291.309477,
+      "rmse": 301024.523841,
+      "mape_pct": 16.42804,
+      "median_ae": 113948.165694
+    },
+    {
+      "mode": "T0_Baseline_v3",
+      "model": "CatBoost",
+      "ho_rmse_log": 0.22536,
+      "ho_r2_log": 0.780199,
+      "r2": 0.727519,
+      "mae": 182641.384583,
+      "rmse": 300201.781382,
+      "mape_pct": 16.470458,
+      "median_ae": 115195.592374
+    },
+    {
+      "mode": "T3_Combined_All",
+      "model": "CatBoost",
+      "ho_rmse_log": 0.225487,
+      "ho_r2_log": 0.779951,
+      "r2": 0.723928,
+      "mae": 183724.258094,
+      "rmse": 302173.219852,
+      "mape_pct": 16.45092,
+      "median_ae": 112716.50784
+    },
+    {
+      "mode": "T1_Structured_Tags",
+      "model": "CatBoost",
+      "ho_rmse_log": 0.225827,
+      "ho_r2_log": 0.779288,
+      "r2": 0.723748,
+      "mae": 183555.786222,
+      "rmse": 302271.894288,
+      "mape_pct": 16.512149,
+      "median_ae": 112940.929733
+    },
+    {
+      "mode": "T2_TFIDF_SVD_Ridge",
+      "model": "CatBoost",
+      "ho_rmse_log": 0.226343,
+      "ho_r2_log": 0.778279,
+      "r2": 0.72302,
+      "mae": 184470.444633,
+      "rmse": 302669.889156,
+      "mape_pct": 16.550462,
+      "median_ae": 116410.698523
+    },
+    {
+      "mode": "T3_Holdout_NoText",
+      "model": "SuperEnsemble",
+      "ho_rmse_log": 0.229488,
+      "ho_r2_log": 0.772074,
+      "r2": 0.71714,
+      "mae": 186355.89781,
+      "rmse": 305865.570965,
+      "mape_pct": 16.838155,
+      "median_ae": 117510.768081
+    }
+  ],
+  "premium_segment_comparison_oof": {
+    "n_premium": 131,
+    "T0_mae": 899884,
+    "T3_mae": 924927,
+    "T0_bias": -892161,
+    "T3_bias": -920203,
+    "T0_mape": 28.71,
+    "T3_mape": 29.55
+  }
+}

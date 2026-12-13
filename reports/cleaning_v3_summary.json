@@ -1,0 +1,236 @@
+{
+  "steps": [
+    {
+      "step": "1.1 Scope Surabaya & kos",
+      "rows_before": 9501,
+      "rows_after": 9371,
+      "rows_removed": 130,
+      "note": "Filter flag_out_of_scope, is_kontrakan, flag_coord_invalid, flag_size_invalid"
+    },
+    {
+      "step": "1.2 Harga bulanan murni",
+      "rows_before": 9371,
+      "rows_after": 9370,
+      "rows_removed": 1,
+      "note": "Hapus baris dengan price_monthly_source != 'monthly' (konversi 6 bulanan)"
+    },
+    {
+      "step": "1.3 Duplikat fitur+harga",
+      "rows_before": 9370,
+      "rows_after": 9366,
+      "rows_removed": 4,
+      "note": "Hapus baris dengan seluruh fitur model dan harga identik"
+    },
+    {
+      "step": "1.4 Outlier target (IQR 1.5 log)",
+      "rows_before": 9366,
+      "rows_after": 9348,
+      "rows_removed": 18,
+      "note": "Batas wajar Rp 234.797 .. Rp 4.322.875"
+    }
+  ],
+  "input_shape": [
+    9501,
+    177
+  ],
+  "target_bounds_idr": {
+    "low": 234797,
+    "high": 4322875
+  },
+  "anomalies_repaired": {
+    "size_m2_flagged": 19,
+    "building_year_lt_1990": 44,
+    "coord_far_repaired": 12
+  },
+  "imputation_electricity": {
+    "missing_before": 4570,
+    "recovered_tidak": 64,
+    "recovered_termasuk": 1,
+    "imputed_by_subdistrict_ac": 4486,
+    "imputed_by_ac_fallback": 19,
+    "missing_after": 0
+  },
+  "imputation_numeric": {
+    "building_year_imputed": 1338,
+    "size_m2_imputed": 19,
+    "size_m2_skew_before": 73.9216,
+    "size_m2_skew_after": 3.0951,
+    "size_m2_pearson_before": 0.0934,
+    "size_m2_pearson_after": 0.2642
+  },
+  "kost_type_bucket_counts": {
+    "non_ac": 71,
+    "standar": 453,
+    "unknown": 4658,
+    "label_internal": 3202,
+    "ac": 103,
+    "other": 218,
+    "executive": 242,
+    "premium": 110,
+    "vip": 291
+  },
+  "output_shape": [
+    9348,
+    107
+  ],
+  "candidate_feature_count": 104,
+  "dropped_column_count": 72,
+  "dropped_columns": [
+    "schema_version",
+    "url",
+    "room_title",
+    "city",
+    "subdistrict_raw",
+    "subdistrict_imputed",
+    "property_category",
+    "is_kontrakan",
+    "flag_out_of_scope",
+    "latitude_raw",
+    "longitude_raw",
+    "flag_coord_invalid",
+    "coord_invalid_reason",
+    "flag_coord_far_from_subdistrict",
+    "gender",
+    "kost_type",
+    "size_raw",
+    "size_length",
+    "size_width",
+    "size_m2_source",
+    "size_parse_status",
+    "size_m2_missing",
+    "flag_size_invalid",
+    "flag_size_outlier",
+    "available_room",
+    "price_monthly_source",
+    "price_yearly",
+    "price_quarterly",
+    "price_weekly",
+    "price_daily",
+    "price_semiannual",
+    "price_title_time",
+    "title_price",
+    "title_price_unit",
+    "price_remark",
+    "price_tag",
+    "price_per_m2",
+    "offers_yearly",
+    "offers_quarterly",
+    "offers_weekly",
+    "offers_daily",
+    "offers_semiannual",
+    "flag_price_out_of_range",
+    "flag_price_per_m2_extreme",
+    "flag_price_title_mismatch",
+    "flag_price_any",
+    "electricity_source",
+    "electricity_evidence",
+    "facilities_room",
+    "facilities_bath",
+    "facilities_share",
+    "facilities_park",
+    "facilities_near",
+    "facilities_price",
+    "facilities_all",
+    "facility_unique_count",
+    "facility_count",
+    "has_paid_facility",
+    "booking_type",
+    "is_booking",
+    "is_mamirooms",
+    "goldplus_status",
+    "level_name",
+    "rating",
+    "review_count",
+    "view_count",
+    "love_count",
+    "scraped_at",
+    "parse_status",
+    "coord_group_exact",
+    "coord_group_100m",
+    "title_group"
+  ],
+  "kept_feature_groups": {
+    "numeric": 11,
+    "categorical": 5,
+    "boolean_and_indicators": 88
+  },
+  "numeric_corr_comparison": {
+    "size_m2": {
+      "pearson_v2": 0.0963,
+      "pearson_v3": 0.2642,
+      "delta_pearson": 0.1679,
+      "spearman_v2": 0.2776,
+      "spearman_v3": 0.2766
+    },
+    "building_year": {
+      "pearson_v2": 0.2559,
+      "pearson_v3": 0.2582,
+      "delta_pearson": 0.0022,
+      "spearman_v2": 0.2837,
+      "spearman_v3": 0.2929
+    },
+    "building_age": {
+      "pearson_v2": -0.2559,
+      "pearson_v3": -0.2582,
+      "delta_pearson": -0.0022,
+      "spearman_v2": -0.2837,
+      "spearman_v3": -0.2929
+    },
+    "facility_total": {
+      "pearson_v2": 0.4474,
+      "pearson_v3": 0.4501,
+      "delta_pearson": 0.0027,
+      "spearman_v2": 0.4569,
+      "spearman_v3": 0.4578
+    },
+    "facility_feature_count": {
+      "pearson_v2": 0.4796,
+      "pearson_v3": 0.4828,
+      "delta_pearson": 0.0031,
+      "spearman_v2": 0.4903,
+      "spearman_v3": 0.4914
+    },
+    "near_facility_count": {
+      "pearson_v2": -0.0476,
+      "pearson_v3": -0.0463,
+      "delta_pearson": 0.0012,
+      "spearman_v2": -0.0531,
+      "spearman_v3": -0.0524
+    },
+    "dist_city_center_km": {
+      "pearson_v2": 0.0572,
+      "pearson_v3": 0.0567,
+      "delta_pearson": -0.0004,
+      "spearman_v2": 0.0697,
+      "spearman_v3": 0.0693
+    },
+    "dist_nearest_campus_km": {
+      "pearson_v2": -0.0813,
+      "pearson_v3": -0.0835,
+      "delta_pearson": -0.0022,
+      "spearman_v2": -0.0747,
+      "spearman_v3": -0.0762
+    },
+    "coord_dist_to_subdistrict_km": {
+      "pearson_v2": 0.0243,
+      "pearson_v3": 0.0288,
+      "delta_pearson": 0.0046,
+      "spearman_v2": 0.0428,
+      "spearman_v3": 0.0422
+    },
+    "latitude": {
+      "pearson_v2": -0.0797,
+      "pearson_v3": -0.0804,
+      "delta_pearson": -0.0007,
+      "spearman_v2": -0.0799,
+      "spearman_v3": -0.08
+    },
+    "longitude": {
+      "pearson_v2": 0.0645,
+      "pearson_v3": 0.0657,
+      "delta_pearson": 0.0013,
+      "spearman_v2": 0.0734,
+      "spearman_v3": 0.074
+    }
+  }
+}

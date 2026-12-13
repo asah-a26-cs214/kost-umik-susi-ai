@@ -1,0 +1,1115 @@
+{
+  "column_groups": {
+    "Fitur numerik (dipakai model)": 11,
+    "Fitur kategorik (dipakai model)": 5,
+    "Boolean inti (dipakai model)": 9,
+    "Flag fasilitas fac_* (dipakai model)": 77,
+    "Target + turunan harga / popularitas (leakage)": 37,
+    "ID / metadata": 10,
+    "Kolom lain (raw text, flag kualitas, sumber parsing)": 32
+  },
+  "scope": {
+    "rows_total": 9501,
+    "rows_in_scope": 9371,
+    "groups": 8462,
+    "flag_out_of_scope (di luar Surabaya)": 1,
+    "is_kontrakan": 102,
+    "flag_coord_invalid": 23,
+    "flag_size_invalid": 5
+  },
+  "duplicates": {
+    "listing_id ganda": 0,
+    "url ganda": 0,
+    "baris identik (fitur model + harga)": 4,
+    "baris dengan fitur model identik (harga apa pun)": 13,
+    "properti dengan >1 listing": 740,
+    "listing di properti multi-listing": 1649
+  },
+  "identical_features_diff_price_rows": 18,
+  "noise_ceiling": {
+    "var_total_log": 0.228167,
+    "within_identical_share": 7.3e-05,
+    "within_property_share_multi": 0.163214
+  },
+  "missing": {
+    "kost_type_bucket": {
+      "n_missing": 4666,
+      "persen": 0.497919
+    },
+    "electricity_included": {
+      "n_missing": 4582,
+      "persen": 0.488955
+    },
+    "building_year": {
+      "n_missing": 1296,
+      "persen": 0.138299
+    },
+    "size_m2": {
+      "n_missing": 0,
+      "persen": 0.0
+    },
+    "facilities_near (raw)": {
+      "n_missing": 6644,
+      "persen": 0.708996
+    },
+    "nearest_campus": {
+      "n_missing": 0,
+      "persen": 0.0
+    },
+    "price_remark (raw)": {
+      "n_missing": 6891,
+      "persen": 0.735354
+    }
+  },
+  "target": {
+    "describe": {
+      "count": 9371.0,
+      "mean": 1111151.0,
+      "std": 605094.0,
+      "min": 125000.0,
+      "0.1%": 300000.0,
+      "1%": 400000.0,
+      "5%": 500000.0,
+      "25%": 700000.0,
+      "50%": 950000.0,
+      "75%": 1450000.0,
+      "95%": 2100000.0,
+      "99%": 3000000.0,
+      "99.9%": 4563003.0,
+      "max": 19000000.0
+    },
+    "skew": 4.376689,
+    "skew_log": 0.216303,
+    "kurt": 88.59412,
+    "kurt_log": -0.241065
+  },
+  "target_outliers": {
+    "IQR 1.5 harga asli": {
+      "batas_bawah": "Rp -425.000",
+      "batas_atas": "Rp 2.575.000",
+      "n_bawah": 0,
+      "n_atas": 189
+    },
+    "IQR 3.0 harga asli": {
+      "batas_bawah": "Rp -1.550.000",
+      "batas_atas": "Rp 3.700.000",
+      "n_bawah": 0,
+      "n_atas": 32
+    },
+    "IQR 1.5 log harga": {
+      "batas_bawah": "Rp 234.797",
+      "batas_atas": "Rp 4.322.875",
+      "n_bawah": 2,
+      "n_atas": 16
+    },
+    "IQR 3.0 log harga": {
+      "batas_bawah": "Rp 78.756",
+      "batas_atas": "Rp 12.887.753",
+      "n_bawah": 0,
+      "n_atas": 1
+    }
+  },
+  "price_per_m2_extreme_rows_p005_p995": 94,
+  "target_heaping": {
+    "mult_100k": 0.674421,
+    "mult_50k": 0.952086,
+    "n_unique": 272
+  },
+  "numeric": {
+    "facility_feature_count": {
+      "missing": 0,
+      "unik": 56,
+      "min": 0.0,
+      "median": 20.0,
+      "max": 63.0,
+      "skew": 0.4253,
+      "outlier_iqr": 55,
+      "pearson_log_price": 0.4796,
+      "spearman_price": 0.4903
+    },
+    "facility_total": {
+      "missing": 0,
+      "unik": 61,
+      "min": 1.0,
+      "median": 21.0,
+      "max": 71.0,
+      "skew": 0.5215,
+      "outlier_iqr": 100,
+      "pearson_log_price": 0.4474,
+      "spearman_price": 0.4569
+    },
+    "building_year": {
+      "missing": 1296,
+      "unik": 53,
+      "min": 1950.0,
+      "median": 2020.0,
+      "max": 2026.0,
+      "skew": -2.4654,
+      "outlier_iqr": 521,
+      "pearson_log_price": 0.2559,
+      "spearman_price": 0.2837
+    },
+    "building_age": {
+      "missing": 1296,
+      "unik": 53,
+      "min": 0.0,
+      "median": 6.0,
+      "max": 76.0,
+      "skew": 2.4654,
+      "outlier_iqr": 521,
+      "pearson_log_price": -0.2559,
+      "spearman_price": -0.2837
+    },
+    "size_m2": {
+      "missing": 0,
+      "unik": 220,
+      "min": 1.0,
+      "median": 12.0,
+      "max": 1164.0,
+      "skew": 73.3489,
+      "outlier_iqr": 822,
+      "pearson_log_price": 0.0963,
+      "spearman_price": 0.2776
+    },
+    "latitude": {
+      "missing": 0,
+      "unik": 8806,
+      "min": -7.3991,
+      "median": -7.2896,
+      "max": -7.2105,
+      "skew": 0.0804,
+      "outlier_iqr": 2,
+      "pearson_log_price": -0.0797,
+      "spearman_price": -0.0799
+    },
+    "dist_nearest_campus_km": {
+      "missing": 0,
+      "unik": 8888,
+      "min": 0.0068,
+      "median": 1.8018,
+      "max": 16.2377,
+      "skew": 2.1079,
+      "outlier_iqr": 779,
+      "pearson_log_price": -0.0813,
+      "spearman_price": -0.0747
+    },
+    "longitude": {
+      "missing": 0,
+      "unik": 8726,
+      "min": 112.6051,
+      "median": 112.7549,
+      "max": 112.83,
+      "skew": -0.8037,
+      "outlier_iqr": 232,
+      "pearson_log_price": 0.0645,
+      "spearman_price": 0.0734
+    },
+    "dist_city_center_km": {
+      "missing": 0,
+      "unik": 8888,
+      "min": 0.2116,
+      "median": 6.9654,
+      "max": 17.0516,
+      "skew": 0.0144,
+      "outlier_iqr": 1,
+      "pearson_log_price": 0.0572,
+      "spearman_price": 0.0697
+    },
+    "near_facility_count": {
+      "missing": 0,
+      "unik": 9,
+      "min": 0.0,
+      "median": 0.0,
+      "max": 8.0,
+      "skew": 1.0823,
+      "outlier_iqr": 0,
+      "pearson_log_price": -0.0476,
+      "spearman_price": -0.0531
+    },
+    "coord_dist_to_subdistrict_km": {
+      "missing": 0,
+      "unik": 8891,
+      "min": 0.0,
+      "median": 1.1779,
+      "max": 15.6546,
+      "skew": 3.6561,
+      "outlier_iqr": 123,
+      "pearson_log_price": 0.0243,
+      "spearman_price": 0.0428
+    }
+  },
+  "numeric_anomalies": {
+    "building_year_lt_1990": 44,
+    "size_lt_4": 7,
+    "size_gt_60": 13,
+    "coord_dist_subdistrict_gt_5km": 20
+  },
+  "categorical": {
+    "electricity_included": {
+      "kategori": 3,
+      "kategori_<1%": 0,
+      "H": 856.56108,
+      "p": 0.0,
+      "eta2_H": 0.09122
+    },
+    "kost_type_bucket": {
+      "kategori": 8,
+      "kategori_<1%": 2,
+      "H": 703.797,
+      "p": 0.0,
+      "eta2_H": 0.07442
+    },
+    "subdistrict": {
+      "kategori": 31,
+      "kategori_<1%": 9,
+      "H": 351.27758,
+      "p": 0.0,
+      "eta2_H": 0.0344
+    },
+    "gender_label": {
+      "kategori": 3,
+      "kategori_<1%": 0,
+      "H": 151.24535,
+      "p": 0.0,
+      "eta2_H": 0.01593
+    },
+    "nearest_campus": {
+      "kategori": 8,
+      "kategori_<1%": 0,
+      "H": 115.55335,
+      "p": 0.0,
+      "eta2_H": 0.01159
+    }
+  },
+  "subdistrict_small_n_lt30": [
+    "Bulak",
+    "Asemrowo",
+    "Semampir"
+  ],
+  "boolean": {
+    "fac_room_ac": {
+      "prevalensi": 0.45545,
+      "n_true": 4268,
+      "median_ada": 1500000.0,
+      "median_tidak": 700000.0,
+      "uplift_median_%": 114.28571,
+      "r_pb_log_price": 0.77235,
+      "p_bonferroni": 0.0
+    },
+    "has_ac": {
+      "prevalensi": 0.45545,
+      "n_true": 4268,
+      "median_ada": 1500000.0,
+      "median_tidak": 700000.0,
+      "uplift_median_%": 114.28571,
+      "r_pb_log_price": 0.77235,
+      "p_bonferroni": 0.0
+    },
+    "fac_bath_shower": {
+      "prevalensi": 0.46388,
+      "n_true": 4347,
+      "median_ada": 1370000.0,
+      "median_tidak": 750000.0,
+      "uplift_median_%": 82.66667,
+      "r_pb_log_price": 0.54926,
+      "p_bonferroni": 0.0
+    },
+    "fac_bath_kloset_duduk": {
+      "prevalensi": 0.56995,
+      "n_true": 5341,
+      "median_ada": 1300000.0,
+      "median_tidak": 700000.0,
+      "uplift_median_%": 85.71429,
+      "r_pb_log_price": 0.48551,
+      "p_bonferroni": 0.0
+    },
+    "fac_bath_kloset_jongkok": {
+      "prevalensi": 0.43282,
+      "n_true": 4056,
+      "median_ada": 750000.0,
+      "median_tidak": 1300000.0,
+      "uplift_median_%": -42.30769,
+      "r_pb_log_price": -0.48159,
+      "p_bonferroni": 0.0
+    },
+    "has_hot_water": {
+      "prevalensi": 0.10447,
+      "n_true": 979,
+      "median_ada": 1850000.0,
+      "median_tidak": 875000.0,
+      "uplift_median_%": 111.42857,
+      "r_pb_log_price": 0.45794,
+      "p_bonferroni": 0.0
+    },
+    "has_private_bathroom": {
+      "prevalensi": 0.50678,
+      "n_true": 4749,
+      "median_ada": 1300000.0,
+      "median_tidak": 750000.0,
+      "uplift_median_%": 73.33333,
+      "r_pb_log_price": 0.4465,
+      "p_bonferroni": 0.0
+    },
+    "fac_bath_k_mandi_dalam": {
+      "prevalensi": 0.50678,
+      "n_true": 4749,
+      "median_ada": 1300000.0,
+      "median_tidak": 750000.0,
+      "uplift_median_%": 73.33333,
+      "r_pb_log_price": 0.4465,
+      "p_bonferroni": 0.0
+    },
+    "has_car_parking": {
+      "prevalensi": 0.2878,
+      "n_true": 2697,
+      "median_ada": 1500000.0,
+      "median_tidak": 800000.0,
+      "uplift_median_%": 87.5,
+      "r_pb_log_price": 0.44601,
+      "p_bonferroni": 0.0
+    },
+    "fac_park_parkir_mobil": {
+      "prevalensi": 0.2878,
+      "n_true": 2697,
+      "median_ada": 1500000.0,
+      "median_tidak": 800000.0,
+      "uplift_median_%": 87.5,
+      "r_pb_log_price": 0.44601,
+      "p_bonferroni": 0.0
+    },
+    "fac_bath_air_panas": {
+      "prevalensi": 0.09444,
+      "n_true": 885,
+      "median_ada": 1850000.0,
+      "median_tidak": 900000.0,
+      "uplift_median_%": 105.55556,
+      "r_pb_log_price": 0.43818,
+      "p_bonferroni": 0.0
+    },
+    "fac_room_tv": {
+      "prevalensi": 0.14908,
+      "n_true": 1397,
+      "median_ada": 1600000.0,
+      "median_tidak": 850000.0,
+      "uplift_median_%": 88.23529,
+      "r_pb_log_price": 0.40699,
+      "p_bonferroni": 0.0
+    },
+    "fac_room_kursi": {
+      "prevalensi": 0.47263,
+      "n_true": 4429,
+      "median_ada": 1300000.0,
+      "median_tidak": 750000.0,
+      "uplift_median_%": 73.33333,
+      "r_pb_log_price": 0.38383,
+      "p_bonferroni": 0.0
+    },
+    "fac_bath_k_mandi_luar": {
+      "prevalensi": 0.4912,
+      "n_true": 4603,
+      "median_ada": 750000.0,
+      "median_tidak": 1250000.0,
+      "uplift_median_%": -40.0,
+      "r_pb_log_price": -0.37958,
+      "p_bonferroni": 0.0
+    },
+    "fac_room_cermin": {
+      "prevalensi": 0.36261,
+      "n_true": 3398,
+      "median_ada": 1300000.0,
+      "median_tidak": 800000.0,
+      "uplift_median_%": 62.5,
+      "r_pb_log_price": 0.35412,
+      "p_bonferroni": 0.0
+    },
+    "fac_share_dispenser": {
+      "prevalensi": 0.16668,
+      "n_true": 1562,
+      "median_ada": 1500000.0,
+      "median_tidak": 850000.0,
+      "uplift_median_%": 76.47059,
+      "r_pb_log_price": 0.34844,
+      "p_bonferroni": 0.0
+    },
+    "fac_share_cctv": {
+      "prevalensi": 0.37488,
+      "n_true": 3513,
+      "median_ada": 1300000.0,
+      "median_tidak": 800000.0,
+      "uplift_median_%": 62.5,
+      "r_pb_log_price": 0.34751,
+      "p_bonferroni": 0.0
+    },
+    "has_wifi": {
+      "prevalensi": 0.68776,
+      "n_true": 6445,
+      "median_ada": 1100000.0,
+      "median_tidak": 700000.0,
+      "uplift_median_%": 57.14286,
+      "r_pb_log_price": 0.33217,
+      "p_bonferroni": 0.0
+    },
+    "fac_share_wifi": {
+      "prevalensi": 0.68776,
+      "n_true": 6445,
+      "median_ada": 1100000.0,
+      "median_tidak": 700000.0,
+      "uplift_median_%": 57.14286,
+      "r_pb_log_price": 0.33217,
+      "p_bonferroni": 0.0
+    },
+    "fac_room_meja": {
+      "prevalensi": 0.60442,
+      "n_true": 5664,
+      "median_ada": 1200000.0,
+      "median_tidak": 750000.0,
+      "uplift_median_%": 60.0,
+      "r_pb_log_price": 0.32014,
+      "p_bonferroni": 0.0
+    },
+    "fac_share_kulkas": {
+      "prevalensi": 0.43272,
+      "n_true": 4055,
+      "median_ada": 1250000.0,
+      "median_tidak": 800000.0,
+      "uplift_median_%": 56.25,
+      "r_pb_log_price": 0.31617,
+      "p_bonferroni": 0.0
+    },
+    "fac_bath_wastafel": {
+      "prevalensi": 0.2178,
+      "n_true": 2041,
+      "median_ada": 1350000.0,
+      "median_tidak": 850000.0,
+      "uplift_median_%": 58.82353,
+      "r_pb_log_price": 0.29958,
+      "p_bonferroni": 0.0
+    },
+    "fac_room_water_heater": {
+      "prevalensi": 0.04418,
+      "n_true": 414,
+      "median_ada": 1899500.0,
+      "median_tidak": 900000.0,
+      "uplift_median_%": 111.05556,
+      "r_pb_log_price": 0.29127,
+      "p_bonferroni": 0.0
+    },
+    "fac_room_cleaning_service": {
+      "prevalensi": 0.11738,
+      "n_true": 1100,
+      "median_ada": 1500000.0,
+      "median_tidak": 900000.0,
+      "uplift_median_%": 66.66667,
+      "r_pb_log_price": 0.28949,
+      "p_bonferroni": 0.0
+    },
+    "fac_bath_bak_mandi": {
+      "prevalensi": 0.34233,
+      "n_true": 3208,
+      "median_ada": 750000.0,
+      "median_tidak": 1100000.0,
+      "uplift_median_%": -31.81818,
+      "r_pb_log_price": -0.28115,
+      "p_bonferroni": 0.0
+    },
+    "fac_share_tv": {
+      "prevalensi": 0.19016,
+      "n_true": 1782,
+      "median_ada": 1400000.0,
+      "median_tidak": 900000.0,
+      "uplift_median_%": 55.55556,
+      "r_pb_log_price": 0.27295,
+      "p_bonferroni": 0.0
+    },
+    "fac_share_r_makan": {
+      "prevalensi": 0.19539,
+      "n_true": 1831,
+      "median_ada": 1350000.0,
+      "median_tidak": 850000.0,
+      "uplift_median_%": 58.82353,
+      "r_pb_log_price": 0.27002,
+      "p_bonferroni": 0.0
+    },
+    "fac_share_penjaga_kos": {
+      "prevalensi": 0.2989,
+      "n_true": 2801,
+      "median_ada": 1300000.0,
+      "median_tidak": 850000.0,
+      "uplift_median_%": 52.94118,
+      "r_pb_log_price": 0.26481,
+      "p_bonferroni": 0.0
+    },
+    "fac_room_wastafel": {
+      "prevalensi": 0.14886,
+      "n_true": 1395,
+      "median_ada": 1400000.0,
+      "median_tidak": 900000.0,
+      "uplift_median_%": 55.55556,
+      "r_pb_log_price": 0.25395,
+      "p_bonferroni": 0.0
+    },
+    "fac_share_mesin_cuci": {
+      "prevalensi": 0.09135,
+      "n_true": 856,
+      "median_ada": 1500000.0,
+      "median_tidak": 900000.0,
+      "uplift_median_%": 66.66667,
+      "r_pb_log_price": 0.23762,
+      "p_bonferroni": 0.0
+    },
+    "fac_share_k_mandi_luar": {
+      "prevalensi": 0.49482,
+      "n_true": 4637,
+      "median_ada": 800000.0,
+      "median_tidak": 1200000.0,
+      "uplift_median_%": -33.33333,
+      "r_pb_log_price": -0.23626,
+      "p_bonferroni": 0.0
+    },
+    "fac_share_r_tamu": {
+      "prevalensi": 0.34169,
+      "n_true": 3202,
+      "median_ada": 1200000.0,
+      "median_tidak": 850000.0,
+      "uplift_median_%": 41.17647,
+      "r_pb_log_price": 0.23183,
+      "p_bonferroni": 0.0
+    },
+    "fac_room_meja_rias": {
+      "prevalensi": 0.0843,
+      "n_true": 790,
+      "median_ada": 1500000.0,
+      "median_tidak": 900000.0,
+      "uplift_median_%": 66.66667,
+      "r_pb_log_price": 0.21402,
+      "p_bonferroni": 0.0
+    },
+    "fac_share_dapur": {
+      "prevalensi": 0.69342,
+      "n_true": 6498,
+      "median_ada": 1100000.0,
+      "median_tidak": 775000.0,
+      "uplift_median_%": 41.93548,
+      "r_pb_log_price": 0.21024,
+      "p_bonferroni": 0.0
+    },
+    "fac_room_guling": {
+      "prevalensi": 0.38011,
+      "n_true": 3562,
+      "median_ada": 1200000.0,
+      "median_tidak": 850000.0,
+      "uplift_median_%": 41.17647,
+      "r_pb_log_price": 0.20722,
+      "p_bonferroni": 0.0
+    },
+    "fac_share_kompor": {
+      "prevalensi": 0.33999,
+      "n_true": 3186,
+      "median_ada": 1200000.0,
+      "median_tidak": 850000.0,
+      "uplift_median_%": 41.17647,
+      "r_pb_log_price": 0.19733,
+      "p_bonferroni": 0.0
+    },
+    "fac_room_bantal": {
+      "prevalensi": 0.64678,
+      "n_true": 6061,
+      "median_ada": 1100000.0,
+      "median_tidak": 800000.0,
+      "uplift_median_%": 37.5,
+      "r_pb_log_price": 0.1957,
+      "p_bonferroni": 0.0
+    },
+    "fac_room_kipas_angin": {
+      "prevalensi": 0.2496,
+      "n_true": 2339,
+      "median_ada": 800000.0,
+      "median_tidak": 1100000.0,
+      "uplift_median_%": -27.27273,
+      "r_pb_log_price": -0.19353,
+      "p_bonferroni": 0.0
+    },
+    "fac_room_jendela": {
+      "prevalensi": 0.61253,
+      "n_true": 5740,
+      "median_ada": 1100000.0,
+      "median_tidak": 800000.0,
+      "uplift_median_%": 37.5,
+      "r_pb_log_price": 0.18549,
+      "p_bonferroni": 0.0
+    },
+    "fac_share_taman": {
+      "prevalensi": 0.11087,
+      "n_true": 1039,
+      "median_ada": 1350000.0,
+      "median_tidak": 900000.0,
+      "uplift_median_%": 50.0,
+      "r_pb_log_price": 0.18495,
+      "p_bonferroni": 0.0
+    },
+    "fac_room_kulkas": {
+      "prevalensi": 0.09241,
+      "n_true": 866,
+      "median_ada": 1400000.0,
+      "median_tidak": 900000.0,
+      "uplift_median_%": 55.55556,
+      "r_pb_log_price": 0.17953,
+      "p_bonferroni": 0.0
+    },
+    "fac_share_r_keluarga": {
+      "prevalensi": 0.11952,
+      "n_true": 1120,
+      "median_ada": 1300000.0,
+      "median_tidak": 900000.0,
+      "uplift_median_%": 44.44444,
+      "r_pb_log_price": 0.1765,
+      "p_bonferroni": 0.0
+    },
+    "fac_share_laundry": {
+      "prevalensi": 0.11151,
+      "n_true": 1045,
+      "median_ada": 1300000.0,
+      "median_tidak": 900000.0,
+      "uplift_median_%": 44.44444,
+      "r_pb_log_price": 0.17551,
+      "p_bonferroni": 0.0
+    },
+    "fac_share_r_santai": {
+      "prevalensi": 0.32835,
+      "n_true": 3077,
+      "median_ada": 1200000.0,
+      "median_tidak": 877500.0,
+      "uplift_median_%": 36.75214,
+      "r_pb_log_price": 0.17487,
+      "p_bonferroni": 0.0
+    },
+    "fac_share_rice_cooker": {
+      "prevalensi": 0.05837,
+      "n_true": 547,
+      "median_ada": 1400000.0,
+      "median_tidak": 900000.0,
+      "uplift_median_%": 55.55556,
+      "r_pb_log_price": 0.17131,
+      "p_bonferroni": 0.0
+    },
+    "fac_bath_ember_mandi": {
+      "prevalensi": 0.42824,
+      "n_true": 4013,
+      "median_ada": 850000.0,
+      "median_tidak": 1100000.0,
+      "uplift_median_%": -22.72727,
+      "r_pb_log_price": -0.16343,
+      "p_bonferroni": 0.0
+    },
+    "fac_share_kartu_akses_masuk": {
+      "prevalensi": 0.03073,
+      "n_true": 288,
+      "median_ada": 1600000.0,
+      "median_tidak": 950000.0,
+      "uplift_median_%": 68.42105,
+      "r_pb_log_price": 0.16216,
+      "p_bonferroni": 0.0
+    },
+    "fac_room_lemari_storage": {
+      "prevalensi": 0.8236,
+      "n_true": 7718,
+      "median_ada": 1000000.0,
+      "median_tidak": 750000.0,
+      "uplift_median_%": 33.33333,
+      "r_pb_log_price": 0.15259,
+      "p_bonferroni": 0.0
+    },
+    "is_furnished": {
+      "prevalensi": 0.8012,
+      "n_true": 7508,
+      "median_ada": 1000000.0,
+      "median_tidak": 800000.0,
+      "uplift_median_%": 25.0,
+      "r_pb_log_price": 0.15019,
+      "p_bonferroni": 0.0
+    },
+    "fac_share_pengurus_kos": {
+      "prevalensi": 0.33412,
+      "n_true": 3131,
+      "median_ada": 1150000.0,
+      "median_tidak": 900000.0,
+      "uplift_median_%": 27.77778,
+      "r_pb_log_price": 0.14364,
+      "p_bonferroni": 0.0
+    },
+    "fac_room_dispenser": {
+      "prevalensi": 0.03063,
+      "n_true": 287,
+      "median_ada": 1500000.0,
+      "median_tidak": 950000.0,
+      "uplift_median_%": 57.89474,
+      "r_pb_log_price": 0.14148,
+      "p_bonferroni": 0.0
+    },
+    "fac_share_balcon": {
+      "prevalensi": 0.33956,
+      "n_true": 3182,
+      "median_ada": 1100000.0,
+      "median_tidak": 900000.0,
+      "uplift_median_%": 22.22222,
+      "r_pb_log_price": 0.13866,
+      "p_bonferroni": 0.0
+    },
+    "fac_room_meja_makan": {
+      "prevalensi": 0.05005,
+      "n_true": 469,
+      "median_ada": 1400000.0,
+      "median_tidak": 927500.0,
+      "uplift_median_%": 50.9434,
+      "r_pb_log_price": 0.13616,
+      "p_bonferroni": 0.0
+    },
+    "fac_room_kasur": {
+      "prevalensi": 0.88507,
+      "n_true": 8294,
+      "median_ada": 1000000.0,
+      "median_tidak": 750000.0,
+      "uplift_median_%": 33.33333,
+      "r_pb_log_price": 0.13383,
+      "p_bonferroni": 0.0
+    },
+    "kost_type_missing": {
+      "prevalensi": 0.49792,
+      "n_true": 4666,
+      "median_ada": 850000.0,
+      "median_tidak": 1000000.0,
+      "uplift_median_%": -15.0,
+      "r_pb_log_price": -0.1319,
+      "p_bonferroni": 0.0
+    },
+    "fac_share_rooftop": {
+      "prevalensi": 0.05133,
+      "n_true": 481,
+      "median_ada": 1350000.0,
+      "median_tidak": 950000.0,
+      "uplift_median_%": 42.10526,
+      "r_pb_log_price": 0.12267,
+      "p_bonferroni": 0.0
+    },
+    "fac_room_sofa": {
+      "prevalensi": 0.03393,
+      "n_true": 318,
+      "median_ada": 1300000.0,
+      "median_tidak": 950000.0,
+      "uplift_median_%": 36.84211,
+      "r_pb_log_price": 0.10179,
+      "p_bonferroni": 0.0
+    },
+    "fac_room_ventilasi": {
+      "prevalensi": 0.40305,
+      "n_true": 3777,
+      "median_ada": 1000000.0,
+      "median_tidak": 900000.0,
+      "uplift_median_%": 11.11111,
+      "r_pb_log_price": 0.10117,
+      "p_bonferroni": 0.0
+    },
+    "fac_room_microwave": {
+      "prevalensi": 0.00416,
+      "n_true": 39,
+      "median_ada": 2200000.0,
+      "median_tidak": 950000.0,
+      "uplift_median_%": 131.57895,
+      "r_pb_log_price": 0.09378,
+      "p_bonferroni": 0.0
+    },
+    "fac_share_gazebo": {
+      "prevalensi": 0.03639,
+      "n_true": 341,
+      "median_ada": 1300000.0,
+      "median_tidak": 950000.0,
+      "uplift_median_%": 36.84211,
+      "r_pb_log_price": 0.08833,
+      "p_bonferroni": 0.0
+    },
+    "fac_share_r_jemur": {
+      "prevalensi": 0.80482,
+      "n_true": 7542,
+      "median_ada": 900000.0,
+      "median_tidak": 1100000.0,
+      "uplift_median_%": -18.18182,
+      "r_pb_log_price": -0.08433,
+      "p_bonferroni": 0.0
+    },
+    "fac_bath_bathtub": {
+      "prevalensi": 0.00822,
+      "n_true": 77,
+      "median_ada": 1500000.0,
+      "median_tidak": 950000.0,
+      "uplift_median_%": 57.89474,
+      "r_pb_log_price": 0.07678,
+      "p_bonferroni": 0.0
+    },
+    "fac_share_duplikat_gerbang_kos": {
+      "prevalensi": 0.28076,
+      "n_true": 2631,
+      "median_ada": 1100000.0,
+      "median_tidak": 900000.0,
+      "uplift_median_%": 22.22222,
+      "r_pb_log_price": 0.0739,
+      "p_bonferroni": 0.0
+    },
+    "fac_share_meja_umum": {
+      "prevalensi": 0.06424,
+      "n_true": 602,
+      "median_ada": 1200000.0,
+      "median_tidak": 950000.0,
+      "uplift_median_%": 26.31579,
+      "r_pb_log_price": 0.06785,
+      "p_bonferroni": 0.0
+    },
+    "fac_share_kunci_gerbang": {
+      "prevalensi": 0.08526,
+      "n_true": 799,
+      "median_ada": 1200000.0,
+      "median_tidak": 950000.0,
+      "uplift_median_%": 26.31579,
+      "r_pb_log_price": 0.06382,
+      "p_bonferroni": 0.0
+    },
+    "fac_near_mini_market_warung_kelontong": {
+      "prevalensi": 0.28332,
+      "n_true": 2655,
+      "median_ada": 900000.0,
+      "median_tidak": 1000000.0,
+      "uplift_median_%": -10.0,
+      "r_pb_log_price": -0.05659,
+      "p_bonferroni": 0.0
+    },
+    "fac_near_warung_makan_rumah_makan": {
+      "prevalensi": 0.28108,
+      "n_true": 2634,
+      "median_ada": 900000.0,
+      "median_tidak": 1000000.0,
+      "uplift_median_%": -10.0,
+      "r_pb_log_price": -0.05484,
+      "p_bonferroni": 0.0
+    },
+    "fac_share_air_jernih": {
+      "prevalensi": 0.21641,
+      "n_true": 2028,
+      "median_ada": 900000.0,
+      "median_tidak": 1000000.0,
+      "uplift_median_%": -10.0,
+      "r_pb_log_price": -0.05124,
+      "p_bonferroni": 3e-05
+    },
+    "fac_share_locker": {
+      "prevalensi": 0.02081,
+      "n_true": 195,
+      "median_ada": 1200000.0,
+      "median_tidak": 950000.0,
+      "uplift_median_%": 26.31579,
+      "r_pb_log_price": 0.04955,
+      "p_bonferroni": 8e-05
+    },
+    "building_year_missing": {
+      "prevalensi": 0.1383,
+      "n_true": 1296,
+      "median_ada": 900000.0,
+      "median_tidak": 1000000.0,
+      "uplift_median_%": -10.0,
+      "r_pb_log_price": -0.04926,
+      "p_bonferroni": 0.00017
+    },
+    "fac_near_atm_bank": {
+      "prevalensi": 0.26507,
+      "n_true": 2484,
+      "median_ada": 900000.0,
+      "median_tidak": 1000000.0,
+      "uplift_median_%": -10.0,
+      "r_pb_log_price": -0.04565,
+      "p_bonferroni": 0.00041
+    },
+    "fac_near_apotek_klinik": {
+      "prevalensi": 0.26038,
+      "n_true": 2440,
+      "median_ada": 900000.0,
+      "median_tidak": 1000000.0,
+      "uplift_median_%": -10.0,
+      "r_pb_log_price": -0.0438,
+      "p_bonferroni": 0.00101
+    },
+    "fac_near_kampus_sekolah": {
+      "prevalensi": 0.26273,
+      "n_true": 2462,
+      "median_ada": 900000.0,
+      "median_tidak": 1000000.0,
+      "uplift_median_%": -10.0,
+      "r_pb_log_price": -0.04349,
+      "p_bonferroni": 0.00126
+    },
+    "fac_near_masjid": {
+      "prevalensi": 0.23626,
+      "n_true": 2214,
+      "median_ada": 900000.0,
+      "median_tidak": 1000000.0,
+      "uplift_median_%": -10.0,
+      "r_pb_log_price": -0.04058,
+      "p_bonferroni": 0.00259
+    },
+    "fac_share_joglo": {
+      "prevalensi": 0.0159,
+      "n_true": 149,
+      "median_ada": 1200000.0,
+      "median_tidak": 950000.0,
+      "uplift_median_%": 26.31579,
+      "r_pb_log_price": 0.0381,
+      "p_bonferroni": 0.04754
+    },
+    "fac_near_halte_bus_pos_ojek": {
+      "prevalensi": 0.14438,
+      "n_true": 1353,
+      "median_ada": 900000.0,
+      "median_tidak": 1000000.0,
+      "uplift_median_%": -10.0,
+      "r_pb_log_price": -0.03629,
+      "p_bonferroni": 0.0093
+    },
+    "fac_share_bebas_banjir": {
+      "prevalensi": 0.1621,
+      "n_true": 1519,
+      "median_ada": 900000.0,
+      "median_tidak": 1000000.0,
+      "uplift_median_%": -10.0,
+      "r_pb_log_price": -0.03582,
+      "p_bonferroni": 0.02957
+    },
+    "fac_near_pusat_belanja_mall": {
+      "prevalensi": 0.22207,
+      "n_true": 2081,
+      "median_ada": 900000.0,
+      "median_tidak": 1000000.0,
+      "uplift_median_%": -10.0,
+      "r_pb_log_price": -0.02756,
+      "p_bonferroni": 0.40369
+    },
+    "fac_park_parkir_motor": {
+      "prevalensi": 0.93981,
+      "n_true": 8807,
+      "median_ada": 1000000.0,
+      "median_tidak": 850000.0,
+      "uplift_median_%": 17.64706,
+      "r_pb_log_price": 0.02255,
+      "p_bonferroni": 0.12085
+    },
+    "fac_room_dapur_pribadi": {
+      "prevalensi": 0.06947,
+      "n_true": 651,
+      "median_ada": 1000000.0,
+      "median_tidak": 950000.0,
+      "uplift_median_%": 5.26316,
+      "r_pb_log_price": 0.01904,
+      "p_bonferroni": 1.0
+    },
+    "fac_park_parkir_sepeda": {
+      "prevalensi": 0.66642,
+      "n_true": 6245,
+      "median_ada": 950000.0,
+      "median_tidak": 1000000.0,
+      "uplift_median_%": -5.0,
+      "r_pb_log_price": -0.01403,
+      "p_bonferroni": 1.0
+    },
+    "fac_share_jual_makanan": {
+      "prevalensi": 0.09444,
+      "n_true": 885,
+      "median_ada": 915000.0,
+      "median_tidak": 975000.0,
+      "uplift_median_%": -6.15385,
+      "r_pb_log_price": 0.00921,
+      "p_bonferroni": 1.0
+    },
+    "fac_share_mushola": {
+      "prevalensi": 0.06019,
+      "n_true": 564,
+      "median_ada": 950000.0,
+      "median_tidak": 970000.0,
+      "uplift_median_%": -2.06186,
+      "r_pb_log_price": 0.00592,
+      "p_bonferroni": 1.0
+    },
+    "fac_share_r_cuci": {
+      "prevalensi": 0.36207,
+      "n_true": 3393,
+      "median_ada": 950000.0,
+      "median_tidak": 1000000.0,
+      "uplift_median_%": -5.0,
+      "r_pb_log_price": 0.00157,
+      "p_bonferroni": 1.0
+    },
+    "fac_room_wifi": {
+      "prevalensi": 0.00043,
+      "n_true": 4,
+      "median_ada": 1050000.0,
+      "median_tidak": 950000.0,
+      "uplift_median_%": 10.52632,
+      "r_pb_log_price": -0.00132,
+      "p_bonferroni": 1.0
+    },
+    "size_m2_missing": {
+      "prevalensi": 0.0,
+      "n_true": 0,
+      "median_ada": null,
+      "median_tidak": null,
+      "uplift_median_%": null,
+      "r_pb_log_price": null,
+      "p_bonferroni": null
+    }
+  },
+  "boolean_rare": [
+    "fac_room_microwave",
+    "fac_bath_bathtub",
+    "fac_room_wifi",
+    "size_m2_missing"
+  ],
+  "boolean_not_significant": [
+    "fac_near_pusat_belanja_mall",
+    "fac_park_parkir_motor",
+    "fac_room_dapur_pribadi",
+    "fac_park_parkir_sepeda",
+    "fac_share_jual_makanan",
+    "fac_share_mushola",
+    "fac_share_r_cuci",
+    "fac_room_wifi",
+    "size_m2_missing"
+  ],
+  "redundant_bool_pairs_ge_0_8": [
+    "has_private_bathroom ~ fac_bath_k_mandi_dalam (1.000)",
+    "has_wifi ~ fac_share_wifi (1.000)",
+    "has_car_parking ~ fac_park_parkir_mobil (1.000)",
+    "has_ac ~ fac_room_ac (1.000)",
+    "fac_near_mini_market_warung_kelontong ~ fac_near_warung_makan_rumah_makan (0.972)",
+    "fac_near_apotek_klinik ~ fac_near_atm_bank (0.951)",
+    "has_hot_water ~ fac_bath_air_panas (0.945)",
+    "fac_near_atm_bank ~ fac_near_mini_market_warung_kelontong (0.944)",
+    "fac_near_atm_bank ~ fac_near_warung_makan_rumah_makan (0.936)",
+    "fac_near_apotek_klinik ~ fac_near_mini_market_warung_kelontong (0.934)",
+    "is_furnished ~ fac_room_lemari_storage (0.929)",
+    "fac_near_apotek_klinik ~ fac_near_warung_makan_rumah_makan (0.926)",
+    "fac_near_kampus_sekolah ~ fac_near_mini_market_warung_kelontong (0.925)",
+    "fac_near_kampus_sekolah ~ fac_near_warung_makan_rumah_makan (0.924)",
+    "fac_near_atm_bank ~ fac_near_kampus_sekolah (0.906)",
+    "fac_near_apotek_klinik ~ fac_near_kampus_sekolah (0.898)",
+    "fac_near_masjid ~ fac_near_mini_market_warung_kelontong (0.867)",
+    "fac_near_masjid ~ fac_near_warung_makan_rumah_makan (0.863)",
+    "fac_near_atm_bank ~ fac_near_pusat_belanja_mall (0.849)",
+    "fac_near_apotek_klinik ~ fac_near_pusat_belanja_mall (0.844)",
+    "fac_near_mini_market_warung_kelontong ~ fac_near_pusat_belanja_mall (0.836)",
+    "fac_near_pusat_belanja_mall ~ fac_near_warung_makan_rumah_makan (0.834)",
+    "fac_near_apotek_klinik ~ fac_near_masjid (0.834)",
+    "fac_near_atm_bank ~ fac_near_masjid (0.832)",
+    "fac_near_kampus_sekolah ~ fac_near_masjid (0.829)",
+    "fac_near_kampus_sekolah ~ fac_near_pusat_belanja_mall (0.827)"
+  ],
+  "redundant_numeric_pairs_ge_0_8": [
+    "building_year ~ building_age (1.000)",
+    "facility_total ~ facility_feature_count (0.989)"
+  ],
+  "r2_log_subdistrict_median_only_in_sample": 0.013137
+}
