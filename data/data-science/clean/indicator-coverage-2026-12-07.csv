@@ -1,0 +1,13 @@
+jenis,sumber,hari_terkumpul,hari_pertama,hari_terakhir,total
+kunjungan,poster,0,,,0
+kunjungan,bagikan,0,,,0
+kunjungan,tautan,1,2026-12-01,2026-12-01,3
+kunjungan,langsung,4,2026-12-01,2026-12-05,52
+kunjungan,semua,4,2026-12-01,2026-12-05,55
+klik_whatsapp,poster,0,,,0
+klik_whatsapp,bagikan,0,,,0
+klik_whatsapp,tautan,0,,,0
+klik_whatsapp,langsung,2,2026-12-01,2026-12-04,3
+klik_whatsapp,semua,2,2026-12-01,2026-12-04,3
+chat_30_hari,semua,7,2026-12-01,2026-12-07,430
+riwayat_status,semua,3,2026-12-01,2026-12-03,29

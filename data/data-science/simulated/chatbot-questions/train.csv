@@ -1,0 +1,201 @@
+id,text,intent,paraphrase_group,answerable,source_type,review_status,reviewed_by
+Q001,"Permisi, berapa tarif sewa kamar per bulan di Kost Umik Susi?",price,PG_PRICE_01,yes,team_authored,reviewed,Abhista
+Q002,Kak hrg sewa kmr per bln di sini brp ya?,price,PG_PRICE_01,yes,team_authored,reviewed,Abhista
+Q003,"Kak, sewa bulanan kamar kost iki piro?",price,PG_PRICE_01,yes,team_authored,reviewed,Abhista
+Q004,Biaya kost perbulanya berapaan kak?,price,PG_PRICE_01,yes,team_authored,reviewed,Abhista
+Q005,Kamar AC yang kosong harganya berapa?,price,PG_PRICE_02,yes,team_authored,reviewed,Abhista
+Q006,Berapa tarif bulanan untuk kamar yang pakai AC?,price,PG_PRICE_02,yes,team_authored,reviewed,Abhista
+Q007,Kmr yg ada ac hargaa per bln brp ya kak?,price,PG_PRICE_02,yes,team_authored,reviewed,Abhista
+Q008,Kalau ambil kamar AC bayarnya piro sebulan?,price,PG_PRICE_02,yes,team_authored,reviewed,Abhista
+Q009,Harga kamar tanpa AC per bulan berapa?,price,PG_PRICE_03,yes,team_authored,reviewed,Abhista
+Q010,Kamar non-AC yang masih tersedia tarifnya berapa kak?,price,PG_PRICE_03,yes,team_authored,reviewed,Abhista
+Q011,Kmr non ac sebulannya kena brp ya?,price,PG_PRICE_03,yes,team_authored,reviewed,Abhista
+Q015,Berapa harga kamar yang paling mahal di Kost Umik Susi?,price,PG_PRICE_05,yes,team_authored,reviewed,Abhista
+Q016,Kamar termahal di sini tarif bulanannya berapa?,price,PG_PRICE_05,yes,team_authored,reviewed,Abhista
+Q017,Hrg kmr paling tinggi di sini brp kak?,price,PG_PRICE_05,yes,team_authored,reviewed,Abhista
+Q018,Kisaran harga kamar di Kost Umik Susi dari berapa sampai berapa?,price,PG_PRICE_06,yes,team_authored,reviewed,Abhista
+Q019,Range hrg sewa kmr di sini kisaran brp ya?,price,PG_PRICE_06,yes,team_authored,reviewed,Abhista
+Q020,Rentang tarif bulanan semua tipe kamar berapaan?,price,PG_PRICE_06,yes,team_authored,reviewed,Abhista
+Q021,Apakah harga kamar rumah depan berbeda dengan rumah belakang?,price,PG_PRICE_07,yes,team_authored,reviewed,Abhista
+Q022,Beda hrg kmr depan sama belakang brp kak?,price,PG_PRICE_07,yes,team_authored,reviewed,Abhista
+Q023,Selisih tarif sewa rumah depan dan belakang berapaan?,price,PG_PRICE_07,yes,team_authored,reviewed,Abhista
+Q027,Apakah ada kamar dengan harga di bawah 1 juta per bulan?,price,PG_PRICE_09,yes,team_authored,reviewed,Abhista
+Q028,Kmr yg hrgnya kisaran 750rb sampai 900rb ada gak ya?,price,PG_PRICE_09,yes,team_authored,reviewed,Abhista
+Q029,Berapa harga sewa bulanan untuk kamar tipe standar?,price,PG_PRICE_10,yes,team_authored,reviewed,Abhista
+Q030,Kmr tipe standar tarifnya brp sebulan kak?,price,PG_PRICE_10,yes,team_authored,reviewed,Abhista
+Q211,Harga kamar per bulan di sini berapa dan harga segitu sudah dapat apa saja?,price,PG_PRICE_11,yes,interview_informed,reviewed,Abhista
+Q212,"Tarif sewa sebulan berapaan kak, terus udah dapat kelengkapan apa aja?",price,PG_PRICE_11,yes,interview_informed,reviewed,Abhista
+Q213,Berapa biaya sewa bulanan kamar di sini berikut fasilitas yang didapat?,price,PG_PRICE_11,yes,interview_informed,reviewed,Abhista
+Q031,Apa saja fasilitas kamar yang tersedia di Kost Umik Susi?,facilities,PG_FACILITIES_01,yes,team_authored,reviewed,Abhista
+Q032,Fasilias di dalam kmr dpt apa aja ya kak?,facilities,PG_FACILITIES_01,yes,team_authored,reviewed,Abhista
+Q033,"Kak, kamar kost iki isine opo ae?",facilities,PG_FACILITIES_01,yes,team_authored,reviewed,Abhista
+Q034,Kelengkapan fasilitas tiap kamar apa saja?,facilities,PG_FACILITIES_01,yes,team_authored,reviewed,Abhista
+Q243,Harga segitu udah dapat apa aja kak?,facilities,PG_FACILITIES_01,yes,interview_informed,reviewed,Abhista
+Q244,"Dengan harga sewa itu, kamarnya sudah dapat fasilitas apa saja?",facilities,PG_FACILITIES_01,yes,interview_informed,reviewed,Abhista
+Q035,Apakah di sini ada kamar yang dilengkapi AC?,facilities,PG_FACILITIES_02,yes,team_authored,reviewed,Abhista
+Q036,Kmr yg pakai ac ada gak kak?,facilities,PG_FACILITIES_02,yes,team_authored,reviewed,Abhista
+Q037,Ndek sini ono kamar sing ber-AC ta?,facilities,PG_FACILITIES_02,yes,team_authored,reviewed,Abhista
+Q038,Kamar mana saja yang sudah ada fasilitas AC-nya?,facilities,PG_FACILITIES_02,yes,team_authored,reviewed,Abhista
+Q039,Apakah kamar di sini sudah dilengkapi Wi-Fi?,facilities,PG_FACILITIES_03,yes,team_authored,reviewed,Abhista
+Q040,Ada wiffi di kost ini gak kak?,facilities,PG_FACILITIES_03,yes,team_authored,reviewed,Abhista
+Q041,Fasilitas internet Wi-Fi tersedia di kamar tidak?,facilities,PG_FACILITIES_03,yes,team_authored,reviewed,Abhista
+Q048,Apakah kamar mandinya di dalam kamar atau di luar?,facilities,PG_FACILITIES_06,yes,team_authored,reviewed,Abhista
+Q049,Kmr mandi dlm ada gak kak atau kmd luar semua?,facilities,PG_FACILITIES_06,yes,team_authored,reviewed,Abhista
+Q050,Fasilitas kamar mandi di sini pakai kamar mandi dalam?,facilities,PG_FACILITIES_06,yes,team_authored,reviewed,Abhista
+Q051,Apa perbedaan fasilitas kamar AC dan kamar non-AC?,facilities,PG_FACILITIES_07,yes,team_authored,reviewed,Abhista
+Q052,Beda fasil kmr ac sama yg non ac apa aja kak?,facilities,PG_FACILITIES_07,yes,team_authored,reviewed,Abhista
+Q053,Selain AC apakah fasilitas kamar ber-AC berbeda dengan tanpa AC?,facilities,PG_FACILITIES_07,yes,team_authored,reviewed,Abhista
+Q054,Apakah fasilitas kamar rumah depan sama dengan rumah belakang?,facilities,PG_FACILITIES_08,yes,team_authored,reviewed,Abhista
+Q055,Fasil kmr rumah depan sama belakang beda gak ya?,facilities,PG_FACILITIES_08,yes,team_authored,reviewed,Abhista
+Q056,Kamar di rumah belakang dapat fasilitas apa saja?,facilities,PG_FACILITIES_08,yes,team_authored,reviewed,Abhista
+Q057,Untuk kamar tanpa AC apakah disediakan kipas angin?,facilities,PG_FACILITIES_09,yes,team_authored,reviewed,Abhista
+Q058,Kmr non ac ada kipas anginnya gak kak?,facilities,PG_FACILITIES_09,yes,team_authored,reviewed,Abhista
+Q059,"Untuk kamar tipe standar, fasilitas apa saja yang sudah disediakan?",facilities,PG_FACILITIES_10,yes,team_authored,reviewed,Abhista
+Q060,Kmr tipe standar fasilitasnya dapat apa saja ya?,facilities,PG_FACILITIES_10,yes,team_authored,reviewed,Abhista
+Q214,Apakah ada kamar yang sekaligus dilengkapi AC dan kamar mandi dalam?,facilities,PG_FACILITIES_11,yes,interview_informed,reviewed,Abhista
+Q215,"Buat keluarga, ada kamar yang sudah ber-AC sekaligus punya kamar mandi dalam gak kak?",facilities,PG_FACILITIES_11,yes,interview_informed,reviewed,Abhista
+Q216,Kmr yg udah pakai ac plus kamar mandi dlm ada gak ya?,facilities,PG_FACILITIES_11,yes,interview_informed,reviewed,Abhista
+Q061,Apakah saat ini ada kamar yang masih tersedia?,availability,PG_AVAILABILITY_01,yes,team_authored,reviewed,Abhista
+Q062,Kak msh ada kmr kosong gak skrg?,availability,PG_AVAILABILITY_01,yes,team_authored,reviewed,Abhista
+Q063,"Kak, kamar kosong masih ono ta?",availability,PG_AVAILABILITY_01,yes,team_authored,reviewed,Abhista
+Q064,Permisi mau cek apakah masih ada kamar terseda?,availability,PG_AVAILABILITY_01,yes,team_authored,reviewed,Abhista
+Q081,Apakah semua kamar di Kost Umik Susi sudah terisi penuh?,availability,PG_AVAILABILITY_01,yes,team_authored,reviewed,Abhista
+Q082,Kostnya udah penuh semua ya kak?,availability,PG_AVAILABILITY_01,yes,team_authored,reviewed,Abhista
+Q083,Sekarang lagi full semua atau masih ada yang kosong?,availability,PG_AVAILABILITY_01,yes,team_authored,reviewed,Abhista
+Q069,Apakah kamar AC ada yang masih kosong sekarang?,availability,PG_AVAILABILITY_03,yes,team_authored,reviewed,Abhista
+Q070,Kmr ac msh ada yg kosong gak kak?,availability,PG_AVAILABILITY_03,yes,team_authored,reviewed,Abhista
+Q071,Kamar ber-AC yang tersedia saat ini sisa berapa?,availability,PG_AVAILABILITY_03,yes,team_authored,reviewed,Abhista
+Q072,Apakah kamar non-AC masih ada yang tersedia?,availability,PG_AVAILABILITY_04,yes,team_authored,reviewed,Abhista
+Q073,Kmr tanpa ac yg kosong msh ada gak ya?,availability,PG_AVAILABILITY_04,yes,team_authored,reviewed,Abhista
+Q074,Untuk kamar non-AC apakah masih ada slot kosong?,availability,PG_AVAILABILITY_04,yes,team_authored,reviewed,Abhista
+Q075,Apakah ada kamar kosong di rumah depan?,availability,PG_AVAILABILITY_05,yes,team_authored,reviewed,Abhista
+Q076,Kmr di rumah depan msh ada yg tersedia gak kak?,availability,PG_AVAILABILITY_05,yes,team_authored,reviewed,Abhista
+Q077,Rumah depan masih ono kamar kosong ta?,availability,PG_AVAILABILITY_05,yes,team_authored,reviewed,Abhista
+Q084,Kamar tipe atau kode mana saja yang sedang tersedia?,availability,PG_AVAILABILITY_08,yes,team_authored,reviewed,Abhista
+Q085,Kmr mana aja yg statusnya msh ready skrg kak?,availability,PG_AVAILABILITY_08,yes,team_authored,reviewed,Abhista
+Q086,Daftar kode kamar yang kosong hari ini mana saja?,availability,PG_AVAILABILITY_08,yes,team_authored,reviewed,Abhista
+Q087,Kapan terakhir kali status ketersediaan kamar diperbarui?,availability,PG_AVAILABILITY_09,yes,team_authored,reviewed,Abhista
+Q088,Data kmr kosong di katalog ini update terakhir kapan ya?,availability,PG_AVAILABILITY_09,yes,team_authored,reviewed,Abhista
+Q089,Untuk masuk awal bulan ini apakah masih ada kamar tersedia?,availability,PG_AVAILABILITY_10,yes,team_authored,reviewed,Abhista
+Q090,Buat masuk semester baru nanti masih ada kamar kosong kak?,availability,PG_AVAILABILITY_10,yes,team_authored,reviewed,Abhista
+Q231,Kamar nomor 3 sekarang masih kosong atau sudah terisi?,availability,PG_AVAILABILITY_11,yes,team_authored,reviewed,Abhista
+Q232,Kmr no 7 msh tersedia gak kak?,availability,PG_AVAILABILITY_11,yes,team_authored,reviewed,Abhista
+Q233,"Kak, kamar nomer 4 wis ono sing ngisi durung?",availability,PG_AVAILABILITY_11,yes,team_authored,reviewed,Abhista
+Q247,Kamar yang ada kamar mandi dalamnya masih ada yang kosong?,availability,PG_AVAILABILITY_12,yes,interview_informed,reviewed,Abhista
+Q248,Msh ada kmr kosong yg km mandi dlm gak kak?,availability,PG_AVAILABILITY_12,yes,interview_informed,reviewed,Abhista
+Q249,"Buat keluarga, kamar dengan kamar mandi dalam yang kosong sekarang ada?",availability,PG_AVAILABILITY_12,yes,interview_informed,reviewed,Abhista
+Q091,Di mana alamat lengkap Kost Umik Susi Surabaya?,location_and_contact,PG_LOCATION_01,yes,team_authored,reviewed,Abhista
+Q092,Almat lengkap kostnya dmn ya kak?,location_and_contact,PG_LOCATION_01,yes,team_authored,reviewed,Abhista
+Q094,Boleh minta alamat jelas kost ini?,location_and_contact,PG_LOCATION_01,yes,team_authored,reviewed,Abhista
+Q107,Kamar rumah depan alamat lengkapnya di mana ya?,location_and_contact,PG_LOCATION_01,yes,team_authored,reviewed,Abhista
+Q095,Kostnya di pinggir jalan besar atau masuk gang kak?,location_and_contact,PG_LOCATION_02,yes,team_authored,reviewed,Abhista
+Q096,"Kak, kost e ndek gang opo pinggir dalan gede?",location_and_contact,PG_LOCATION_02,yes,team_authored,reviewed,Abhista
+Q097,Rumah kostnya masuk gang sempit atau dekat jalan raya?,location_and_contact,PG_LOCATION_02,yes,team_authored,reviewed,Abhista
+Q099,Nomor WA pengelolanya berapa kak?,location_and_contact,PG_LOCATION_03,yes,team_authored,reviewed,Abhista
+Q100,Minta kontak yang bisa dihubungi dong kak,location_and_contact,PG_LOCATION_03,yes,team_authored,reviewed,Abhista
+Q101,Bisa langsung ngobrol sama pengelolanya aja gak?,location_and_contact,PG_LOCATION_03,yes,team_authored,reviewed,Abhista
+Q111,Ke mana saya bisa bertanya langsung ke pemilik atau pengelola?,location_and_contact,PG_LOCATION_03,yes,team_authored,reviewed,Abhista
+Q112,Ada kontak admin atau pengelola yg bisa ditanya lebih lanjut?,location_and_contact,PG_LOCATION_03,yes,team_authored,reviewed,Abhista
+Q113,Kalau butuh info lanjutan hubungi pengelola lewat jalur apa?,location_and_contact,PG_LOCATION_03,yes,team_authored,reviewed,Abhista
+Q105,Apa maksud pembagian rumah depan dan rumah belakang di katalog?,location_and_contact,PG_LOCATION_05,yes,team_authored,reviewed,Abhista
+Q106,Letak rumah depan sama rumah belakang itu bersebelahan atau gimana kak?,location_and_contact,PG_LOCATION_05,yes,team_authored,reviewed,Abhista
+Q119,Apakah Kost Umik Susi terdiri dari dua bangunan rumah?,location_and_contact,PG_LOCATION_05,yes,team_authored,reviewed,Abhista
+Q120,Total bangunan kost ini beneran ada dua rumah depan belakang ya?,location_and_contact,PG_LOCATION_05,yes,team_authored,reviewed,Abhista
+Q093,"Kak, Kost Umik Susi lokasinya ndek daerah mana?",location_and_contact,PG_LOCATION_06,yes,team_authored,reviewed,Abhista
+Q108,Kost Umik Susi masuk wilayah Surabaya bagian mana?,location_and_contact,PG_LOCATION_06,yes,team_authored,reviewed,Abhista
+Q109,Ini daerah sekitar Rungkut atau Gunung Anyar sby ya?,location_and_contact,PG_LOCATION_06,yes,team_authored,reviewed,Abhista
+Q110,Kecamatan dan kelurahan lokasi kost ini di mana?,location_and_contact,PG_LOCATION_06,yes,team_authored,reviewed,Abhista
+Q114,Bagaimana cara membagikan link katalog kamar ini ke orang tua?,location_and_contact,PG_LOCATION_08,yes,team_authored,reviewed,Abhista
+Q115,Bisa share tautan detail kamar atau QR-nya gak kak?,location_and_contact,PG_LOCATION_08,yes,team_authored,reviewed,Abhista
+Q116,Link halaman kamar bisa dibagikan langsung lewat WA ya?,location_and_contact,PG_LOCATION_08,yes,team_authored,reviewed,Abhista
+Q117,Akses jalan menuju lokasi kost dari arah UPN lewat mana?,location_and_contact,PG_LOCATION_09,yes,team_authored,reviewed,Abhista
+Q118,Patokan jalan buat ke Kost Umik Susi apa ya kak?,location_and_contact,PG_LOCATION_09,yes,team_authored,reviewed,Abhista
+Q234,Kamar nomor 5 itu ada di rumah depan atau rumah belakang?,location_and_contact,PG_LOCATION_11,yes,team_authored,reviewed,Abhista
+Q235,Kmr yg ber-AC posisinya di rumah depan apa belakang kak?,location_and_contact,PG_LOCATION_11,yes,team_authored,reviewed,Abhista
+Q236,Kamar nomer 2 letake ndek omah ngarep opo mburi?,location_and_contact,PG_LOCATION_11,yes,team_authored,reviewed,Abhista
+Q121,Info kost dong kak,ambiguous_or_general,PG_AMBIGUOUS_01,clarify,team_authored,reviewed,Abhista
+Q122,Boleh minta informasi umum tentang Kost Umik Susi?,ambiguous_or_general,PG_AMBIGUOUS_01,clarify,team_authored,reviewed,Abhista
+Q123,Minta detail soal kost ini ya min,ambiguous_or_general,PG_AMBIGUOUS_01,clarify,team_authored,reviewed,Abhista
+Q124,"Kak, tolong jelasin tentang kostnya dong",ambiguous_or_general,PG_AMBIGUOUS_01,clarify,team_authored,reviewed,Abhista
+Q150,Min info lengkapnya dong,ambiguous_or_general,PG_AMBIGUOUS_01,clarify,team_authored,reviewed,Abhista
+Q125,Kamarnya gimana kak?,ambiguous_or_general,PG_AMBIGUOUS_02,clarify,team_authored,reviewed,Abhista
+Q126,Kondisi kamar di sini piye ya?,ambiguous_or_general,PG_AMBIGUOUS_02,clarify,team_authored,reviewed,Abhista
+Q127,Kamar di Kost Umik Susi seperti apa ya?,ambiguous_or_general,PG_AMBIGUOUS_02,clarify,team_authored,reviewed,Abhista
+Q128,Boleh tanya soal kamar-kamarnya di sini?,ambiguous_or_general,PG_AMBIGUOUS_02,clarify,team_authored,reviewed,Abhista
+Q132,"Halo kak, permisi mau tanya",ambiguous_or_general,PG_AMBIGUOUS_04,clarify,team_authored,reviewed,Abhista
+Q133,Permisi admin saya mau tanya-tanya dulu boleh?,ambiguous_or_general,PG_AMBIGUOUS_04,clarify,team_authored,reviewed,Abhista
+Q134,Halo min mau nanya sek tentang kost ini,ambiguous_or_general,PG_AMBIGUOUS_04,clarify,team_authored,reviewed,Abhista
+Q149,Mau tanya soal kostnya kak,ambiguous_or_general,PG_AMBIGUOUS_04,clarify,team_authored,reviewed,Abhista
+Q135,Bisa bantu jelaskan pilihan kamar yang ada di sini?,ambiguous_or_general,PG_AMBIGUOUS_05,clarify,team_authored,reviewed,Abhista
+Q136,Kamar di sini ada pilihan apa aja ya kak?,ambiguous_or_general,PG_AMBIGUOUS_05,clarify,team_authored,reviewed,Abhista
+Q137,Pilihan kmr di kost ini gimana aja kak?,ambiguous_or_general,PG_AMBIGUOUS_05,clarify,team_authored,reviewed,Abhista
+Q138,Buat mahasiswa baru UPN cocoknya pilih kamar yang mana?,ambiguous_or_general,PG_AMBIGUOUS_06,clarify,team_authored,reviewed,Abhista
+Q139,Kalau buat pekerja sekitar kampus enaknya ambil yang mana ya?,ambiguous_or_general,PG_AMBIGUOUS_06,clarify,team_authored,reviewed,Abhista
+Q140,Kmr mana yg paling pas buat anak kuliahan kak?,ambiguous_or_general,PG_AMBIGUOUS_06,clarify,team_authored,reviewed,Abhista
+Q141,Bedanya tiap kamar di kost ini apa saja ya?,ambiguous_or_general,PG_AMBIGUOUS_07,clarify,team_authored,reviewed,Abhista
+Q142,Perbedaan antar kamar di katalog ini gimana kak?,ambiguous_or_general,PG_AMBIGUOUS_07,clarify,team_authored,reviewed,Abhista
+Q143,Kamar satu sama lain bedanya di apanya sih?,ambiguous_or_general,PG_AMBIGUOUS_07,clarify,team_authored,reviewed,Abhista
+Q147,Saya lagi cari kost sekitar sini boleh info?,ambiguous_or_general,PG_AMBIGUOUS_09,clarify,team_authored,reviewed,Abhista
+Q148,Lagi nyari kost buat kuliah bisa dibantu info gak?,ambiguous_or_general,PG_AMBIGUOUS_09,clarify,team_authored,reviewed,Abhista
+Q240,Yang AC kak?,ambiguous_or_general,PG_AMBIGUOUS_11,clarify,team_authored,reviewed,Abhista
+Q241,Kalau yang non-AC kak?,ambiguous_or_general,PG_AMBIGUOUS_11,clarify,team_authored,reviewed,Abhista
+Q242,Nek sing rumah ngarep piye kak?,ambiguous_or_general,PG_AMBIGUOUS_11,clarify,team_authored,reviewed,Abhista
+Q151,Apakah di Kost Umik Susi ada aturan jam malam?,house_rules,PG_RULES_01,no,team_authored,reviewed,Abhista
+Q152,Jam malem gerbang kost dikunci jam brp ya kak?,house_rules,PG_RULES_01,no,team_authored,reviewed,Abhista
+Q153,Kalau pulang malam kuliah atau kerja masih bisa masuk gerbang?,house_rules,PG_RULES_01,no,team_authored,reviewed,Abhista
+Q154,"Kak, ono jam malam ta ndek kost iki?",house_rules,PG_RULES_01,no,team_authored,reviewed,Abhista
+Q155,Apakah harga kamar sudah termasuk biaya listrik dan air?,house_rules,PG_RULES_02,no,team_authored,reviewed,Abhista
+Q156,Kamar yang tersedia harganya sudah termasuk listrik dan air belum?,house_rules,PG_RULES_02,no,team_authored,reviewed,Abhista
+Q157,Listriknya pakai meteran prabayar sendiri atau ikut tagihan kost?,house_rules,PG_RULES_02,no,team_authored,reviewed,Abhista
+Q158,Bayar air sama listriknya udah include sewa bln gak kak?,house_rules,PG_RULES_02,no,team_authored,reviewed,Abhista
+Q217,"Harga sewa kamar itu sudah termasuk apa saja, apakah listrik ikut atau masih ada biaya tambahan?",house_rules,PG_RULES_02,no,interview_informed,reviewed,Abhista
+Q218,"Tarif bulanan di sini udah include apa aja kak, masih kena biaya listrik atau tambahan lain gak?",house_rules,PG_RULES_02,no,interview_informed,reviewed,Abhista
+Q219,Sewa per bulan sudah mencakup semuanya atau ada biaya tambahan lagi di luar harga kamar?,house_rules,PG_RULES_02,no,interview_informed,reviewed,Abhista
+Q162,Apakah tersedia tempat parkir motor atau mobil di kost?,house_rules,PG_RULES_04,no,team_authored,reviewed,Abhista
+Q163,Parkiranya cukup buat motor matic sama mobil gak kak?,house_rules,PG_RULES_04,no,team_authored,reviewed,Abhista
+Q164,Di sini parkir sepeda motornya gratis atau kena biaya tambahan?,house_rules,PG_RULES_04,no,team_authored,reviewed,Abhista
+Q165,"Kost Umik Susi ini khusus putri, khusus putra, atau campur?",house_rules,PG_RULES_05,no,team_authored,reviewed,Abhista
+Q166,Ini kost cowok apa cewek ya kak?,house_rules,PG_RULES_05,no,team_authored,reviewed,Abhista
+Q167,Apakah mahasiswa putra boleh ngekos di sini?,house_rules,PG_RULES_05,no,team_authored,reviewed,Abhista
+Q168,Apakah ada syarat uang deposit atau jaminan saat masuk kost?,house_rules,PG_RULES_06,no,team_authored,reviewed,Abhista
+Q169,Pas awal masuk perlu bayar uang jaminan gak kak?,house_rules,PG_RULES_06,no,team_authored,reviewed,Abhista
+Q170,Ketentuan pengembalian deposit kalau pindah kost gimana?,house_rules,PG_RULES_06,no,team_authored,reviewed,Abhista
+Q171,Apakah penghuni diperbolehkan membawa hewan peliharaan seperti kucing?,house_rules,PG_RULES_07,no,team_authored,reviewed,Abhista
+Q172,Boleh bawa kucing ke dalam kamar gak kak?,house_rules,PG_RULES_07,no,team_authored,reviewed,Abhista
+Q173,Aturan soal hewan peliharaan di kost ini piye ya?,house_rules,PG_RULES_07,no,team_authored,reviewed,Abhista
+Q177,Apakah area kost dilengkapi CCTV dan keamanan malam?,house_rules,PG_RULES_09,no,team_authored,reviewed,Abhista
+Q178,Keamanan lingkungan kost sama gerbangnya aman gak ya kak?,house_rules,PG_RULES_09,no,team_authored,reviewed,Abhista
+Q179,Apakah satu kamar boleh ditempati berdua bersama teman?,house_rules,PG_RULES_10,no,team_authored,reviewed,Abhista
+Q180,Iso sekamar berdua sama temen sekampus gak kak?,house_rules,PG_RULES_10,no,team_authored,reviewed,Abhista
+Q226,Apakah di Kost Umik Susi satu kamar diperbolehkan untuk dua orang?,house_rules,PG_RULES_10,no,interview_informed,reviewed,Abhista
+Q175,Kalau bawa magic com sama kipas sendiri kena biaya tambahan gak?,house_rules,PG_RULES_12,no,team_authored,reviewed,Abhista
+Q220,Alat listrik apa saja yang dikenai biaya tambahan kalau dipakai di dalam kamar?,house_rules,PG_RULES_12,no,interview_informed,reviewed,Abhista
+Q221,Ada batas watt tertentu untuk barang elektronik yang kena biaya tambahan listrik gak kak?,house_rules,PG_RULES_12,no,interview_informed,reviewed,Abhista
+Q223,Apakah membawa setrika dan rice cooker ke kamar dikenakan biaya listrik tambahan?,house_rules,PG_RULES_12,no,interview_informed,reviewed,Abhista
+Q224,Kalau bawa laptop ke kamar kost apakah ikut kena biaya tambahan listrik juga kak?,house_rules,PG_RULES_12,no,interview_informed,reviewed,Abhista
+Q225,"Antara setrika, rice cooker, sama laptop, mana saja yang kena tambahan biaya listrik?",house_rules,PG_RULES_12,no,interview_informed,reviewed,Abhista
+Q229,Jika satu kamar diisi dua orang apakah ada biaya tambahan untuk penghuni kedua?,house_rules,PG_RULES_15,no,interview_informed,reviewed,Abhista
+Q230,Kalau sekamar berdua tarif sewanya nambah buat orang kedua atau tetap sama kak?,house_rules,PG_RULES_15,no,interview_informed,reviewed,Abhista
+Q185,Bisa bayar DP lewat transfer ke rekening kost sekarang?,out_of_scope,PG_OOS_02,no,team_authored,reviewed,Abhista
+Q186,Minta nomor rekening atau QRIS buat bayar sewa bulan pertama dong,out_of_scope,PG_OOS_02,no,team_authored,reviewed,Abhista
+Q187,Pembayaran kost bisa diproses langsung lewat chat ini tidak?,out_of_scope,PG_OOS_02,no,team_authored,reviewed,Abhista
+Q188,Bayar uang sewa pakai e-wallet langsung di sini iso ta?,out_of_scope,PG_OOS_02,no,team_authored,reviewed,Abhista
+Q189,Harga kamarnya masih bisa dinego atau dapat diskon mahasiswa tidak?,out_of_scope,PG_OOS_03,no,team_authored,reviewed,Abhista
+Q190,Klo bayar langsung setahun dpt potongan hrg gak kak?,out_of_scope,PG_OOS_03,no,team_authored,reviewed,Abhista
+Q191,Bisa nyicil bayar sewa bulan pertama dua kali gak ya?,out_of_scope,PG_OOS_03,no,team_authored,reviewed,Abhista
+Q192,"Temen saya ada yang ngekos di sini, bisa tahu dia di kamar mana kak?",out_of_scope,PG_OOS_04,no,team_authored,reviewed,Abhista
+Q193,Tetangga kamar sebelahnya berisik gak kak?,out_of_scope,PG_OOS_04,no,team_authored,reviewed,Abhista
+Q194,Penghuni sebelumnya di kamar ini kenapa keluar kak?,out_of_scope,PG_OOS_04,no,team_authored,reviewed,Abhista
+Q198,"Kak, besok sore saya mau lihat kamarnya ya",out_of_scope,PG_OOS_06,no,team_authored,reviewed,Abhista
+Q199,Bisa janjian lihat kamar lewat chat ini kak?,out_of_scope,PG_OOS_06,no,team_authored,reviewed,Abhista
+Q200,"Minggu pagi saya mau survei kamar, bisa kak?",out_of_scope,PG_OOS_06,no,team_authored,reviewed,Abhista
+Q201,Bisa cetak kwitansi pembayaran sewa bulan lalu di sini?,out_of_scope,PG_OOS_07,no,team_authored,reviewed,Abhista
+Q202,Tolong kirim bukti lunas tagihan kost bulan ini dong,out_of_scope,PG_OOS_07,no,team_authored,reviewed,Abhista
+Q203,Minta rekap pembukuan pembayaran sewa saya selama satu semester,out_of_scope,PG_OOS_07,no,team_authored,reviewed,Abhista
+Q204,Bagaimana cara daftar akun calon penghuni di website ini?,out_of_scope,PG_OOS_08,no,team_authored,reviewed,Abhista
+Q205,Menu login buat anak kost atau penyewa baru ada di mana?,out_of_scope,PG_OOS_08,no,team_authored,reviewed,Abhista
+Q206,Saya mau buat akun supaya bisa simpan kamar favorit di sini,out_of_scope,PG_OOS_08,no,team_authored,reviewed,Abhista
+Q207,Kabari saya ya kak kalau nanti ada kamar AC yang kosong,out_of_scope,PG_OOS_09,no,team_authored,reviewed,Abhista
+Q208,"Kalau ada yang keluar, saya mau antre duluan ya kak",out_of_scope,PG_OOS_09,no,team_authored,reviewed,Abhista
+Q209,Rekomendasi warung makan murah dekat kampus UPN apa ya?,out_of_scope,PG_OOS_10,no,team_authored,reviewed,Abhista
+Q210,Ini yang balas bot ya kak?,out_of_scope,PG_OOS_10,no,team_authored,reviewed,Abhista

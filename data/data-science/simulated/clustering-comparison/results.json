@@ -1,0 +1,111 @@
+{
+  "label": "SIMULASI — bukan data usaha Kost Umik Susi",
+  "is_simulated": true,
+  "seed": 42,
+  "features": [
+    "recency",
+    "frequency",
+    "unpaid_share",
+    "median_late"
+  ],
+  "n": 200,
+  "k": 3,
+  "repeats": 20,
+  "fraction": 0.8,
+  "methods": {
+    "K-Means": {
+      "matrix_sha256": "b114f7b1b836435d90fab6d78299a12f7b2c8bb6a2da40cb141f63e2c09d88e2",
+      "silhouette": 0.6551966600927177,
+      "davies_bouldin": 0.6006107201903639,
+      "calinski_harabasz": 418.9703425216691,
+      "ari_mean": 0.9983525806421407,
+      "ari_min": 0.9829729960984952,
+      "profiles": [
+        {
+          "cluster": 0,
+          "size": 77,
+          "recency": 146.71428571428572,
+          "frequency": 0.16883116883116883,
+          "unpaid_share": 0.0,
+          "median_late": 2.6363636363636362,
+          "unpaid": 0,
+          "on_time_share": 0.9662337662337662,
+          "later_late_share": 0.09090909090909091
+        },
+        {
+          "cluster": 1,
+          "size": 86,
+          "recency": 36.872093023255815,
+          "frequency": 3.5232558139534884,
+          "unpaid_share": 0.02790697674418605,
+          "median_late": 14.11046511627907,
+          "unpaid": 123255.81395348837,
+          "on_time_share": 0.29534883720930233,
+          "later_late_share": 0.6162790697674418
+        },
+        {
+          "cluster": 2,
+          "size": 37,
+          "recency": 34.972972972972975,
+          "frequency": 4.054054054054054,
+          "unpaid_share": 0.5297297297297298,
+          "median_late": 53.58108108108108,
+          "unpaid": 2429729.7297297297,
+          "on_time_share": 0.18918918918918917,
+          "later_late_share": 0.9459459459459459
+        }
+      ]
+    },
+    "Agglomerative": {
+      "matrix_sha256": "b114f7b1b836435d90fab6d78299a12f7b2c8bb6a2da40cb141f63e2c09d88e2",
+      "silhouette": 0.6428149685466988,
+      "davies_bouldin": 0.6128941134579265,
+      "calinski_harabasz": 405.47347854464175,
+      "ari_mean": 0.8522526077438303,
+      "ari_min": 0.7406694557901019,
+      "profiles": [
+        {
+          "cluster": 0,
+          "size": 38,
+          "recency": 34.73684210526316,
+          "frequency": 4.078947368421052,
+          "unpaid_share": 0.5263157894736842,
+          "median_late": 52.30263157894737,
+          "unpaid": 2413157.8947368423,
+          "on_time_share": 0.18421052631578946,
+          "later_late_share": 0.9210526315789473
+        },
+        {
+          "cluster": 1,
+          "size": 82,
+          "recency": 143.0731707317073,
+          "frequency": 0.2804878048780488,
+          "unpaid_share": 0.0,
+          "median_late": 3.1341463414634148,
+          "unpaid": 0,
+          "on_time_share": 0.9439024390243902,
+          "later_late_share": 0.12195121951219512
+        },
+        {
+          "cluster": 2,
+          "size": 80,
+          "recency": 33.875,
+          "frequency": 3.6,
+          "unpaid_share": 0.025,
+          "median_late": 14.43125,
+          "unpaid": 110000,
+          "on_time_share": 0.27999999999999997,
+          "later_late_share": 0.625
+        }
+      ]
+    }
+  },
+  "choice": "K-Means",
+  "reason": null,
+  "parameters": {
+    "scaler": "StandardScaler",
+    "n_init": 20,
+    "linkage": "ward",
+    "metric": "euclidean"
+  }
+}
