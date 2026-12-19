@@ -12,7 +12,7 @@ Disusun 7 Desember 2026 dan direvisi 8 Desember 2026 oleh saya, Abhista, pemilik
 
 Pada wawancara 21 Oktober 2026, pengelola bercerita bahwa selama sekitar empat tahun dikelola, kost ini baru sekali penuh. Promosi masih mengandalkan mulut ke mulut dan grup kampus. Kamar ber-AC paling dicari, padahal baru 4 dari sekitar 20 kamar. Ada pesaing tepat di seberang. Pemilik juga kesulitan membaca catatan dalam bentuk Excel.
 
-Saya mencoba menjawab dengan data yang benar-benar ada: harga dan fasilitas kost lain di sekitar, data kamar Kost Umik Susi sendiri di katalog, dan data pemakaian katalog yang baru mulai terkumpul. Data pasar berasal dari 9.500 iklan kost Surabaya di Mamikos yang dikumpulkan anggota tim sekitar 12 November 2026; datanya disimpan di luar repo, syarat penggunaan Mamikos belum diperiksa, dan saya hanya memakainya untuk analisis internal.
+Saya mencoba menjawab dengan data yang benar-benar ada: harga dan fasilitas kost lain di sekitar, data kamar Kost Umik Susi sendiri di katalog, dan data pemakaian katalog yang baru mulai terkumpul. Data pasar berasal dari 9.500 iklan kost Surabaya di Mamikos yang dikumpulkan anggota tim sekitar 12 November 2026; berkas yang sama ada di folder `data/` repo layanan AI ini, yang kini terbuka untuk umum. Syarat penggunaan Mamikos belum diperiksa, dan saya hanya memakainya untuk analisis internal.
 
 ### Lima temuan utama
 
@@ -74,7 +74,7 @@ Semua poin di bawah adalah bahan pertimbangan untuk pemilik dan pengelola, bukan
 
 | Sumber | Isi | Tata kelola |
 | --- | --- | --- |
-| Iklan kost Surabaya (Mamikos, eksternal) | `kos_surabaya_clean.csv`, 9.500 baris × 158 kolom, SHA-256 `97a622dec9acf69f4a79f473af756ae0b7cd99579f32e64bbbb4512b24f714ff`, rentang `scraped_at` 2026-11-12 07:25:38 sampai 11:48:30 UTC | Hasil *scraping* anggota tim (Andi) sekitar 12 November 2026. Disimpan di luar repo dan tidak pernah di-commit (`ml/tests/test_boundaries.py`). Syarat penggunaan Mamikos belum diperiksa; risiko diterima pemilik repo. Hanya untuk analisis dan perkiraan harga internal, tidak dipublikasikan ulang. Keluaran hanya agregat dengan `n >= 10`, tanpa baris iklan, `listing_id`, URL, atau koordinat. |
+| Iklan kost Surabaya (Mamikos, eksternal) | `kos_surabaya_clean.csv`, 9.500 baris × 158 kolom, SHA-256 `97a622dec9acf69f4a79f473af756ae0b7cd99579f32e64bbbb4512b24f714ff`, rentang `scraped_at` 2026-11-12 07:25:38 sampai 11:48:30 UTC | Hasil *scraping* anggota tim (Andi) sekitar 12 November 2026. Di repo kerja analisis, berkas ini disimpan di luar repo dan tidak pernah di-commit (`ml/tests/test_boundaries.py`). Berkas yang sama (SHA-256 sama) ada di `data/kos_surabaya_clean.csv` repo layanan AI ini, yang kini terbuka untuk umum. Syarat penggunaan Mamikos belum diperiksa; risiko diterima pemilik repo. Dipakai untuk analisis dan perkiraan harga internal. Keluaran hanya agregat dengan `n >= 10`, tanpa baris iklan, `listing_id`, URL, atau koordinat. |
 | Potret kamar Kost Umik Susi | `data/clean/rooms-snapshot-2026-12-07.csv`, 20 kamar | Satu kali eksekusi baca-saja `web/scripts/export-rooms-snapshot.ts` ke Firestore produksi (`log-1418`). Hanya kamar aktif, terverifikasi, dan bukan simulasi. Ukuran kamar adalah isian tim lewat panel yang sudah dicek pemilik repo pada 8 Desember 2026, dan dipakai apa adanya walau wawancara Desember menyebut 3 × 4 m untuk rumah belakang. Tanpa nama kamar, data penghuni, alamat, koordinat, atau nomor WhatsApp. |
 | Potret profil kost | `data/clean/kost-profile-snapshot-2026-12-07.csv`, 12 butir | Eksekusi yang sama. Hanya 11 fasilitas bersama dan status listrik. |
 | Cakupan data indikator | `data/clean/indicator-coverage-2026-12-07.csv`, 12 baris | Eksekusi yang sama. Hanya jumlah hari dan total per jenis dan sumber. |
@@ -338,7 +338,7 @@ cd web
 npm run export-rooms-snapshot
 ```
 
-Pipeline (`seed = 42`; data Mamikos dan berkas env berada di luar repo):
+Pipeline dijalankan di repo kerja analisis (`seed = 42`; data Mamikos dan berkas env berada di luar repo itu):
 
 ```powershell
 cd ml
