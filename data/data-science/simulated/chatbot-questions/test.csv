@@ -1,0 +1,49 @@
+id,text,intent,paraphrase_group,answerable,source_type,review_status,reviewed_by
+Q012,Harga kamar paling murah di sini berapa?,price,PG_PRICE_04,yes,team_authored,reviewed,Abhista
+Q013,Tarif kost termurah mulai dari berapaan kak?,price,PG_PRICE_04,yes,team_authored,reviewed,Abhista
+Q014,Sing paling murah sewa kamarnya piro ya?,price,PG_PRICE_04,yes,team_authored,reviewed,Abhista
+Q024,Selisih harga kamar AC dan non-AC berapa per bulan?,price,PG_PRICE_08,yes,team_authored,reviewed,Abhista
+Q025,Kmr ac sama non ac beda hrgnya jauh gak kak?,price,PG_PRICE_08,yes,team_authored,reviewed,Abhista
+Q026,Perbandingan tarif kamar ber-AC dengan tanpa AC berapa?,price,PG_PRICE_08,yes,team_authored,reviewed,Abhista
+Q042,Apakah kamar sudah dapat kasur dan lemari pakaian?,facilities,PG_FACILITIES_04,yes,team_authored,reviewed,Abhista
+Q043,Di kmr udah dpt kasur sama lemari blm kak?,facilities,PG_FACILITIES_04,yes,team_authored,reviewed,Abhista
+Q044,Isi kamar sudah termasuk tempat tidur dan lemari?,facilities,PG_FACILITIES_04,yes,team_authored,reviewed,Abhista
+Q245,Tempat tidur sama lemari itu masuk nggak ya?,facilities,PG_FACILITIES_04,yes,interview_informed,reviewed,Abhista
+Q246,Kamarnya udah dikasih kasur sama lemari belum kak?,facilities,PG_FACILITIES_04,yes,interview_informed,reviewed,Abhista
+Q045,Apakah setiap kamar menyediakan meja belajar dan kursi?,facilities,PG_FACILITIES_05,yes,team_authored,reviewed,Abhista
+Q046,Ada meja belajar buat nugas kuliah gak di kamarnya?,facilities,PG_FACILITIES_05,yes,team_authored,reviewed,Abhista
+Q047,Kmr sudah dpt meja sama kursi belajar blm ya?,facilities,PG_FACILITIES_05,yes,team_authored,reviewed,Abhista
+Q065,Ada berapa kamar yang masih kosong saat ini?,availability,PG_AVAILABILITY_02,yes,team_authored,reviewed,Abhista
+Q066,Sisa kmr yg msh tersedia tinggal brp ya kak?,availability,PG_AVAILABILITY_02,yes,team_authored,reviewed,Abhista
+Q067,Jumlah kamar kosong sekarang ada berapa unit?,availability,PG_AVAILABILITY_02,yes,team_authored,reviewed,Abhista
+Q068,Tinggal piro kamar sing kosong saiki?,availability,PG_AVAILABILITY_02,yes,team_authored,reviewed,Abhista
+Q078,Di rumah belakang apakah masih ada kamar yang kosong?,availability,PG_AVAILABILITY_06,yes,team_authored,reviewed,Abhista
+Q079,Kmr rumah belakang msh ada yg kosong gak ya?,availability,PG_AVAILABILITY_06,yes,team_authored,reviewed,Abhista
+Q080,Rumah belakang sisa berapa kamar tersedia?,availability,PG_AVAILABILITY_06,yes,team_authored,reviewed,Abhista
+Q102,Share lokasinya dong kak,location_and_contact,PG_LOCATION_04,yes,team_authored,reviewed,Abhista
+Q103,Minta link Google Maps-nya kak,location_and_contact,PG_LOCATION_04,yes,team_authored,reviewed,Abhista
+Q104,"Kirimin titik lokasinya biar gampang dicari, bisa kak?",location_and_contact,PG_LOCATION_04,yes,team_authored,reviewed,Abhista
+Q237,Pengelola kost bisa dihubungi jam berapa saja?,location_and_contact,PG_LOCATION_12,yes,team_authored,reviewed,Abhista
+Q238,Kalau chat WA ke pengelola biasanya dibalas jam berapa kak?,location_and_contact,PG_LOCATION_12,yes,team_authored,reviewed,Abhista
+Q239,Jam piro iso takon langsung nang pengelola?,location_and_contact,PG_LOCATION_12,yes,team_authored,reviewed,Abhista
+Q129,Ada rekomendasi kamar yang enak di sini?,ambiguous_or_general,PG_AMBIGUOUS_03,clarify,team_authored,reviewed,Abhista
+Q130,Menurut kakak kamar yg paling bagus yg mana ya?,ambiguous_or_general,PG_AMBIGUOUS_03,clarify,team_authored,reviewed,Abhista
+Q131,Kamar sing paling nyaman yang mana kak?,ambiguous_or_general,PG_AMBIGUOUS_03,clarify,team_authored,reviewed,Abhista
+Q144,Kalau yang itu gimana kak?,ambiguous_or_general,PG_AMBIGUOUS_08,clarify,team_authored,reviewed,Abhista
+Q145,Yang kamar sebelah situ keterangannya gimana ya?,ambiguous_or_general,PG_AMBIGUOUS_08,clarify,team_authored,reviewed,Abhista
+Q146,Info lengkap buat kamar yg tadi dong,ambiguous_or_general,PG_AMBIGUOUS_08,clarify,team_authored,reviewed,Abhista
+Q159,Apakah penghuni boleh membawa tamu atau teman ke dalam kamar?,house_rules,PG_RULES_03,no,team_authored,reviewed,Abhista
+Q160,Aturan bawa tamu atau temen nginep di kost ini gimana kak?,house_rules,PG_RULES_03,no,team_authored,reviewed,Abhista
+Q161,Tamu lawan jenis boleh masuk area kamar tidak?,house_rules,PG_RULES_03,no,team_authored,reviewed,Abhista
+Q174,Apakah penghuni boleh memasak sendiri di area kost?,house_rules,PG_RULES_08,no,team_authored,reviewed,Abhista
+Q176,Ada dapur bersama buat masak-masak gak kak?,house_rules,PG_RULES_08,no,team_authored,reviewed,Abhista
+Q250,Penghuni boleh pakai dapur buat masak sendiri gak kak?,house_rules,PG_RULES_08,no,team_authored,reviewed,Abhista
+Q227,Kalau satu kamar dipakai berdua apakah disediakan dua kasur atau satu kasur dipakai bersama?,house_rules,PG_RULES_14,no,interview_informed,reviewed,Abhista
+Q228,Misal sekamar berdua nanti bisa dapat tambahan kasur atau tetap satu tempat tidur kak?,house_rules,PG_RULES_14,no,interview_informed,reviewed,Abhista
+Q181,Kamar AC yang kosong bisa langsung saya booking dan bayar DP sekarang?,out_of_scope,PG_OOS_01,no,team_authored,reviewed,Abhista
+Q182,Tolong bokking satu kamar atas nama saya untuk bulan depan ya,out_of_scope,PG_OOS_01,no,team_authored,reviewed,Abhista
+Q183,Bisa pesan dan tahan kamar lewat chat ini sekarang gak kak?,out_of_scope,PG_OOS_01,no,team_authored,reviewed,Abhista
+Q184,Saya mau langsung booking kamar rumah depan dari sini,out_of_scope,PG_OOS_01,no,team_authored,reviewed,Abhista
+Q195,Saya penghuni lama mau lapor keran kamar mandi bocor minta diperbaiki,out_of_scope,PG_OOS_05,no,team_authored,reviewed,Abhista
+Q196,Keluhan AC kamar tidak dingin lapor lewat chat ini ya?,out_of_scope,PG_OOS_05,no,team_authored,reviewed,Abhista
+Q197,Tolong catat laporan lampu koridor mati dari kemarin malam,out_of_scope,PG_OOS_05,no,team_authored,reviewed,Abhista
