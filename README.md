@@ -56,7 +56,7 @@ Katalog online uji coba lokal dan layanan AI untuk 20 kamar **Kost Umik Susi**, 
 ### Hubungan Antar-Project (Cross-Project Relationship)
 
 | Project | Peran | Hubungan dengan `kost-umik-susi-ai` |
-|---|---|---|
+| --- | --- | --- |
 | [`../kost-umik-be/`](../kost-umik-be/) | Backend REST API (Express 5 + PostgreSQL) | Dirancang sebagai perantara menuju layanan FastAPI ini (`X-Internal-Key` opsional & `ROOMS_SOURCE=api` via `ROOMS_API_URL`). **Catatan ketidakcocokan kontrak:** `kost-umik-be` memanggil `POST {FASTAPI_URL}/chat` dengan `{ message, rooms, property }` dan mengharapkan `{ answer }`, sedangkan service ini mengekspos `POST /api/v1/chat` dengan envelope `{ success, data: { reply, ... }, error, meta }`. Integrasi *live* belum dijalankan. |
 | [`../kost-umik-susi-fe/`](../kost-umik-susi-fe/) | Frontend SPA publik & admin (React 19 + Vite 8) | Belum memanggil endpoint AI secara langsung maupun menampilkan widget chatbot. |
 | [`../asah-capstone-kost/`](../asah-capstone-kost/) | Implementasi referensi terpadu (Next.js + Firestore + Vertex AI) | **Independen** — berjalan terpisah dan tidak memanggil layanan ini. |
